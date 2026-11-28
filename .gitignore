@@ -1,0 +1,5 @@
+# 履歷草稿與原始資料：獨立的私有 repo（resume-notes），不進這個 repo
+notes/
+
+# Agent skills 的本機 issue tracker（spec / tickets），不進 git
+.scratch/
