@@ -1,21 +1,44 @@
-import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { RouterTestingHarness } from '@angular/router/testing';
-import { routes } from '../app.routes';
+import { fakeSiteContent } from '../../testing/fake-site-content';
+import { openRoute } from '../../testing/open-route';
 
-// 路由層級渲染測試的範本：用真實路由表開啟路由，再檢查使用者看得到的畫面。
-describe('主頁路由', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [provideRouter(routes)],
-    });
+// 路由層級渲染測試的範本：用 fakeSiteContent() 準備假內容、用 openRoute() 開啟路由，
+// 再只檢查使用者看得到的畫面。後續區塊的測試照這個寫法。
+describe('主頁路由：抬頭', () => {
+  it('顯示假內容的姓名、職稱與定位', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(page.querySelector('h1')?.textContent?.trim()).toBe('王小明 Ming Wang');
+    expect(page.textContent).toContain('測試用前端工程師');
+    expect(page.textContent).toContain('這是一句測試用的定位。');
   });
 
-  it('開啟 / 時顯示姓名標題', async () => {
-    const harness = await RouterTestingHarness.create('/');
+  it('Email 是 mailto 連結，GitHub 連到個人頁', async () => {
+    const page = await openRoute('/', fakeSiteContent());
 
-    const heading = harness.routeNativeElement?.querySelector('h1');
+    const email = page.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
+    expect(email?.getAttribute('href')).toBe('mailto:ming@example.com');
+    expect(email?.textContent?.trim()).toBe('ming@example.com');
 
-    expect(heading?.textContent?.trim()).toBe('蘇志傑 Jay Su');
+    const github = page.querySelector<HTMLAnchorElement>('a[href*="github.com"]');
+    expect(github?.getAttribute('href')).toBe('https://github.com/ming-wang');
+    expect(github?.textContent?.trim()).toBe('github.com/ming-wang');
+  });
+
+  it('有個人照時顯示圖片與替代文字', async () => {
+    const content = fakeSiteContent();
+    const page = await openRoute('/', {
+      ...content,
+      profile: { ...content.profile, portrait: { src: 'portrait.jpg', alt: '王小明的大頭照' } },
+    });
+
+    const portrait = page.querySelector('img');
+    expect(portrait?.getAttribute('src')).toBe('portrait.jpg');
+    expect(portrait?.getAttribute('alt')).toBe('王小明的大頭照');
+  });
+
+  it('沒有個人照時不出現照片元素', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(page.querySelector('img, [role="img"]')).toBeNull();
   });
 });

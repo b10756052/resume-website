@@ -1,0 +1,25 @@
+<section class="hero two" aria-label="抬頭">
+  <div class="side">
+    <span class="chip">履歷</span>
+    <span class="chip">用證據說話</span>
+  </div>
+  <div class="main">
+    <div>
+      <!-- &ngsp; 保留中英文名之間的空格，螢幕閱讀器才不會讀成一個詞。 -->
+      <h1>
+        <span class="name">{{ profile().name }}</span>&ngsp;<span class="en">{{ profile().englishName }}</span>
+      </h1>
+      <p class="role">{{ profile().title }}</p>
+      <p class="pos">{{ profile().positioning }}</p>
+      <ul class="contact">
+        <li><a [href]="emailHref()">{{ profile().email }}</a></li>
+        <li><a [href]="githubHref()">{{ githubLabel() }}</a></li>
+      </ul>
+    </div>
+    @if (profile().portrait; as portrait) {
+      <div class="frame">
+        <img class="photo" [src]="portrait.src" [alt]="portrait.alt" width="230" height="307" />
+      </div>
+    }
+  </div>
+</section>
