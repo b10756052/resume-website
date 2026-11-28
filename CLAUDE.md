@@ -15,3 +15,28 @@ Issues 與 spec 以 local markdown 存放在 `.scratch/`（已列入 .gitignore�
 ### Domain docs
 
 Single-context：根目錄 `GLOSSARY.md` + `docs/adr/`。See `docs/agents/domain.md`.
+
+## UI 設計 skills
+
+已安裝且保留：
+
+| Skill | 範圍 | 用途 |
+| --- | --- | --- |
+| `huashu-design` | 全域（`~/.claude/skills/`） | 三方向門：先出方向卡與初稿給使用者選；只用於原型，不用於正式網站實作 |
+| `impeccable` | 全域 plugin | 設計 hook（每次 Edit／Write UI 檔都會掃描）、`audit`、`polish`、`critique` 等指令；也有自己的出方向流程（`init`、new-work） |
+| `frontend-design` | 全域 plugin | 動工前規劃配色、字體、版面，避開 AI 預設外觀 |
+| `web-design-guidelines` | 全域 | 依 Web Interface Guidelines 審查 UI |
+| `angular-developer`、`angular-new-app` | 全域 | Angular 實作與建立專案 |
+
+### 衝突處理規則
+
+- **開始任何會產出新視覺設計、或改變畫面風格的工作前，先用選項式問答詢問使用者由哪個 skill 主導。** 每個選項都要說明：
+  - 優點與缺點
+  - 預期效果：大概會產出什麼風格，會寫出哪些檔案，流程要多久、多耗 token
+  - 和其他設計 skill 的衝突，以及會怎麼處理
+  不自行決定，也不同時讓兩個 skill 決定方向。
+- `huashu-design`、`impeccable`、`frontend-design` 都會自己決定設計方向；同一階段只能有一個主導。
+- **先看草圖再選方向**：不論由哪個 skill 主導，每個候選方向都先做成首屏草圖（真實內容）並截圖，使用者看過後才選要做成完整版的方向，不只憑文字方向卡決定（2026-11-28 決定）。
+- **設計文件的唯一依據是 `DESIGN.md`。** 原型階段照 `huashu-design` 寫 `direction-approved.md`、`polish-log.md`；使用者選定方向後，整理成根目錄的 `DESIGN.md`（可用 `/impeccable document`），之後實作只看 `DESIGN.md`。spec 的「視覺方向」段只寫「以 DESIGN.md 為準」，huashu 的檔案隨原型保存當紀錄。改設計時同步更新 `DESIGN.md`。
+- **Angular 實作階段**：用 `frontend-design` 加 `angular-developer`，依 `DESIGN.md` 落地。`frontend-design` 只負責落地品質，不重新選方向；Impeccable hook 在旁即時掃描；上線前跑 `/impeccable audit`，再跑 `/impeccable polish`；`web-design-guidelines` 選用。
+- Impeccable hook 回報的問題：真的有問題就修；確定是誤判才用最窄範圍的 ignore，並在回覆中說明；不確定就保留並說明原因。
