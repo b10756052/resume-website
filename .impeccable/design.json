@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00+08:00",
+  "title": "Design System: 蘇志傑 Jay Su 履歷網站",
+  "extensions": {
+    "colorMeta": {
+      "corkboard-sand": { "role": "neutral", "displayName": "布告欄米 Corkboard Sand", "tonalRamp": ["#3B352A", "#5C5341", "#7F735B", "#A39677", "#C4B797", "#DACDB1", "#EBE1CB", "#F6F1E5"] },
+      "paper-cream": { "role": "neutral", "displayName": "紙片米白 Paper Cream", "tonalRamp": ["#3E3A31", "#615B4D", "#87806D", "#ADA58F", "#CFC8B2", "#E7E0CB", "#F7F0E1", "#FCF9F2"] },
+      "press-ink": { "role": "neutral", "displayName": "印刷墨 Press Ink", "tonalRamp": ["#1E1B18", "#2E2A26", "#423D37", "#5A544C", "#777066", "#9A9387", "#C2BCB1", "#E6E2DA"] },
+      "faded-ink": { "role": "neutral", "displayName": "褪墨 Faded Ink", "tonalRamp": ["#26231F", "#36322C", "#4F4A42", "#6A645A", "#8A8478", "#ADA79C", "#D0CBC2", "#EEEBE5"] },
+      "kraft-rule": { "role": "neutral", "displayName": "牛皮紙線 Kraft Rule", "tonalRamp": ["#3D3628", "#5E5440", "#81755A", "#A59776", "#CDBF9F", "#DDD2B9", "#EAE2D1", "#F6F2E9"] },
+      "result-red": { "role": "primary", "displayName": "結果紅 Result Red", "tonalRamp": ["#3E140D", "#621F14", "#8A2C1E", "#BE3E2B", "#D26150", "#E2897B", "#EFB5AB", "#F9E1DC"] },
+      "mustard-marker": { "role": "secondary", "displayName": "芥末螢光筆 Mustard Marker", "tonalRamp": ["#46320A", "#6B4C0F", "#946A15", "#BE891C", "#E2A824", "#ECC05E", "#F4D899", "#FBF0D5"] },
+      "cobalt-pin": { "role": "secondary", "displayName": "鈷藍圖釘 Cobalt Pin", "tonalRamp": ["#0C1739", "#142659", "#1C377F", "#2445A8", "#4A67C0", "#7A91D4", "#ADBDE6", "#DFE5F6"] },
+      "olive-moss": { "role": "tertiary", "displayName": "橄欖苔 Olive Moss", "tonalRamp": ["#232710", "#363C19", "#4D5623", "#6E7A2E", "#8B9750", "#AAB47D", "#CAD1AE", "#E9ECDD"] },
+      "plum-press": { "role": "tertiary", "displayName": "梅紫 Plum Press", "tonalRamp": ["#22132F", "#351D49", "#4E2B6A", "#6C3E91", "#8A60AC", "#A98AC4", "#CAB6DC", "#EAE1F2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "只有抬頭的姓名；墨字加芥末螢光筆塊。" },
+      "headline": { "displayName": "Headline", "purpose": "公司名稱與區塊大標。" },
+      "title": { "displayName": "Title", "purpose": "成果卡、作品卡、成長歷程階段的標題。" },
+      "number": { "displayName": "Number", "purpose": "標價籤上優化後的數字；只排數字，單位交給宋體。" },
+      "body": { "displayName": "Body", "purpose": "成果摘要與敘事，放在紙片米白上。" },
+      "label": { "displayName": "Label", "purpose": "日期、區塊標籤、職稱與聯絡資訊。" }
+    },
+    "shadows": [
+      { "name": "paper-lift", "value": "6px 6px 0 #1E1B18", "purpose": "成果卡、作品卡、成長歷程卡。" },
+      { "name": "pinned-backdrop", "value": "6px 6px 0 #1E1B18, -9px -8px 0 var(--node-color)", "purpose": "工作經歷的成果卡；底板色和時間軌節點同色。" },
+      { "name": "tag-lift", "value": "5px 5px 0 #1E1B18", "purpose": "標價籤、定位語卡。" },
+      { "name": "sticker-lift", "value": "4px 4px 0 #1E1B18", "purpose": "工作方式貼紙。" },
+      { "name": "button-offset", "value": "3px 3px 0 #E2A824", "purpose": "30 秒模式按鈕；開啟時改成墨色。" },
+      { "name": "number-shadow", "value": "4px 4px 0 #1E1B18 (text-shadow)", "purpose": "標價籤上的巨字數字。" }
+    ],
+    "motion": [
+      { "name": "scroll-smooth", "value": "scroll-behavior: smooth（prefers-reduced-motion 時關閉）", "purpose": "導覽錨點捲動；全站沒有其他動畫。" }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "860px" },
+      { "name": "narrow", "value": "480px" },
+      { "name": "print", "value": "A4, margin 12mm 13mm, max 2 pages" }
+    ]
+  },
+  "components": [
+    {
+      "name": "成果卡",
+      "kind": "card",
+      "refersTo": "achievement-card",
+      "description": "釘在布告欄上的紙片：2px 墨線、硬陰影、微歪，後面墊一塊和時間軌節點同色的色塊。",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">架構整合與程式碼品質</h3><p class=\"ds-card-body\">把表單欄位間分散的多條溝通資料流，整合成統一的溝通邏輯層。</p></div>",
+      "css": ".ds-card { background: #F7F0E1; color: #1E1B18; border: 2px solid #1E1B18; padding: 22px 26px; box-shadow: 6px 6px 0 #1E1B18, -9px -8px 0 #6C3E91; transform: rotate(-1.2deg); max-width: 520px; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-card-title { margin: 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 24px; line-height: 1.35; } .ds-card-body { margin: 8px 0 0; font-size: 16px; line-height: 1.65; }"
+    },
+    {
+      "name": "標價籤",
+      "kind": "custom",
+      "refersTo": "price-tag",
+      "description": "優化前後的數字；全頁唯一大面積的紅，只給帶證據的成果。",
+      "html": "<div class=\"ds-price\"><div class=\"ds-price-lbl\">初始載入</div><s class=\"ds-price-was\">15 秒</s><b class=\"ds-price-now\">0.5<small>秒</small></b><span class=\"ds-price-delta\">縮短約 96%</span></div>",
+      "css": ".ds-price { display: inline-block; background: #BE3E2B; color: #F7F0E1; border: 2px solid #1E1B18; padding: 14px 20px 16px; min-width: 240px; box-shadow: 5px 5px 0 #1E1B18; transform: rotate(3deg); font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-price-lbl { font-size: 13px; font-weight: 700; } .ds-price-was { display: block; font-weight: 700; font-size: 20px; margin-top: 4px; color: rgba(247,240,225,.88); text-decoration-thickness: 2px; } .ds-price-now { display: block; font-family: 'Bungee', sans-serif; font-weight: 400; font-size: 76px; line-height: 1; text-shadow: 4px 4px 0 #1E1B18; white-space: nowrap; } .ds-price-now small { font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: .4em; margin-left: .1em; text-shadow: none; } .ds-price-delta { display: inline-block; margin-top: 8px; background: #F7F0E1; color: #1E1B18; font-weight: 700; font-size: 13.5px; padding: 1px 8px; border: 2px solid #1E1B18; }"
+    },
+    {
+      "name": "證據展開列",
+      "kind": "custom",
+      "refersTo": "evidence-row",
+      "description": "卡片下緣可展開的一列；芥末方塊在展開時變墨色。",
+      "html": "<div class=\"ds-rows\"><button class=\"ds-row\" aria-expanded=\"true\">證據</button><dl class=\"ds-ev\"><dt>條件</dt><dd>約 2,100 筆行程</dd><dt>量測方式</dt><dd>正式產品環境，DevTools Performance</dd><dt>本人負責</dt><dd>獨立完成</dd></dl><button class=\"ds-row\" aria-expanded=\"false\">怎麼做到的</button></div>",
+      "css": ".ds-rows { border-top: 2px dashed #1E1B18; max-width: 560px; background: #F7F0E1; padding: 0 16px; font-family: 'Noto Sans TC', system-ui, sans-serif; color: #1E1B18; } .ds-row { font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0; background: none; border: 0; border-bottom: 1px solid #CDBF9F; font-weight: 700; cursor: pointer; text-align: left; color: inherit; } .ds-row::before { content: ''; width: 14px; height: 14px; flex: none; background: #E2A824; border: 2px solid #1E1B18; } .ds-row[aria-expanded='true']::before { background: #1E1B18; } .ds-row::after { content: '＋'; margin-left: auto; font-weight: 400; } .ds-row[aria-expanded='true']::after { content: '－'; } .ds-row:focus-visible { outline: 3px solid #2445A8; outline-offset: 3px; } .ds-ev { display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 14px; margin: 0; padding: 8px 0 14px; font-size: 15px; } .ds-ev dt { font-weight: 700; } .ds-ev dd { margin: 0; }"
+    },
+    {
+      "name": "30 秒模式按鈕",
+      "kind": "button",
+      "refersTo": "button-mode",
+      "description": "頂欄唯一的按鈕；墨底加芥末硬陰影，開啟後變鈷藍。",
+      "html": "<button class=\"ds-mode\" aria-pressed=\"false\">30 秒模式</button> <button class=\"ds-mode\" aria-pressed=\"true\">回到完整版</button>",
+      "css": ".ds-mode { white-space: nowrap; font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 14px; font-weight: 700; background: #1E1B18; color: #F7F0E1; border: 0; padding: 0 14px; min-height: 44px; cursor: pointer; box-shadow: 3px 3px 0 #E2A824; transition: transform .15s; } .ds-mode:hover { transform: translate(-1px,-1px); } .ds-mode[aria-pressed='true'] { background: #2445A8; box-shadow: 3px 3px 0 #1E1B18; } .ds-mode:focus-visible { outline: 3px solid #2445A8; outline-offset: 3px; }"
+    },
+    {
+      "name": "技能標籤",
+      "kind": "chip",
+      "refersTo": "skill-chip",
+      "description": "分層名稱是歪的色票，項目是墨框小標籤。",
+      "html": "<div><span class=\"ds-tier\">主力</span><ul class=\"ds-chips\"><li>Angular</li><li>TypeScript</li><li>前端效能分析與優化</li></ul></div>",
+      "css": ".ds-tier { display: inline-block; font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 16px; font-weight: 700; padding: 3px 12px; border: 2px solid #1E1B18; background: #1E1B18; color: #F7F0E1; transform: rotate(-2deg); } .ds-chips { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; } .ds-chips li { font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 14.5px; background: #F7F0E1; color: #1E1B18; border: 2px solid #1E1B18; padding: 2px 10px; }"
+    },
+    {
+      "name": "證照票根",
+      "kind": "custom",
+      "refersTo": "cert-stub",
+      "description": "印刷品的票根：虛線撕口加芥末存根。",
+      "html": "<div class=\"ds-stub\"><div class=\"ds-stub-main\"><b>Microsoft Certified: Azure AI Engineer Associate</b><span>2025-08 取得・線上驗證</span></div><div class=\"ds-stub-side\">AI<br>102</div></div>",
+      "css": ".ds-stub { display: grid; grid-template-columns: 1fr 104px; background: #F7F0E1; color: #1E1B18; border: 2px solid #1E1B18; max-width: 560px; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-stub-main { padding: 16px 20px; } .ds-stub-main b { display: block; font-family: 'Noto Serif TC', serif; font-size: 18px; line-height: 1.4; } .ds-stub-main span { font-size: 14.5px; color: #4F4A42; } .ds-stub-side { display: grid; place-items: center; border-left: 3px dashed #1E1B18; background: #E2A824; font-family: 'Bungee', sans-serif; font-size: 20px; text-align: center; line-height: 1.15; }"
+    },
+    {
+      "name": "工作方式貼紙",
+      "kind": "chip",
+      "refersTo": "sticker",
+      "description": "各自歪一點的貼紙，帶硬陰影。",
+      "html": "<ul class=\"ds-stickers\"><li class=\"a\">先量測再優化</li><li class=\"b\">最小且正確</li><li class=\"c\">不為了共用而共用</li></ul>",
+      "css": ".ds-stickers { display: flex; flex-wrap: wrap; gap: 14px; list-style: none; padding: 0; margin: 0; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-stickers li { font-weight: 700; font-size: 18px; padding: 8px 16px; border: 2px solid #1E1B18; box-shadow: 4px 4px 0 #1E1B18; color: #1E1B18; } .ds-stickers .a { background: #E2A824; transform: rotate(-3deg); } .ds-stickers .b { background: #F7F0E1; transform: rotate(2deg); } .ds-stickers .c { background: #2445A8; color: #F7F0E1; transform: rotate(3deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "證據布告欄（The Evidence Board）",
+    "overview": "這個網站是一面布告欄：每項成果是一張釘上去的紙片，微微歪斜、帶著墨色的硬陰影，紙片上貼著印刷出來的紅色標價籤，寫著優化前後的數字；翻開紙片下緣的「證據」，就看得到量測條件、量測方式與本人負責範圍。左側一條時間軌把所有紙片照時間排好，讓熱鬧的拼貼仍然有秩序。\n\n氣質是大膽、可信、有玩心。大膽來自米色底上的撞色與巨大的標價數字；可信來自「每個數字都附證據」以及「長文字一律放在米色紙片上」的閱讀紀律；玩心來自微歪的卡片、貼紙與幾何節點。它是履歷，招募者 30 秒內要讀到工作經歷與最強的成果，所以拼貼永遠不擋閱讀。",
+    "keyCharacteristics": [
+      "兩欄骨架：左 22% 時間欄，右邊內容；工作經歷與成長歷程共用一條墨色時間軌。",
+      "紙片卡：2px 墨線、6px 硬陰影、旋轉 -1.2° 或 1°，後面墊一塊和時間軌節點同色的色塊。",
+      "標價籤：紅底、Bungee 巨字數字配宋體單位，是全頁唯一大面積的紅。",
+      "每個帶數字的成果都有一列可展開的「證據」。",
+      "撞色各有一件事做，顏色不當裝飾亂用。"
+    ],
+    "rules": [
+      { "name": "The Red Means Result Rule（紅色只代表結果）", "body": "紅色只出現在優化後的結果與通往它的案例研究箭頭。姓名、技能分層、貼紙、時間軌節點、成長歷程階段都不用紅。違反這條，標價籤就不再是全頁第一眼。", "section": "colors" },
+      { "name": "The One Job Per Color Rule（一色一職）", "body": "每個撞色都有固定職責（見上方）。新增畫面時先問「這個顏色在這裡做什麼事」，答不出來就用墨色或米白。", "section": "colors" },
+      { "name": "The Paper Under Words Rule（字下有紙）", "body": "超過一行的文字一律放在紙片米白上，不直接放在撞色或布告欄米上；撞色上只放短標籤與巨字數字。", "section": "colors" },
+      { "name": "The Bungee Digits Only Rule（Bungee 只寫數字）", "body": "Bungee 只有大寫，所以只排數字；單位一律交給宋體，避免出現「0.5S」。", "section": "typography" },
+      { "name": "The No Faux Italic Rule（不合成斜體）", "body": "全站 font-synthesis: none，中文不用斜體；強調用字重、螢光筆或標籤。", "section": "typography" },
+      { "name": "The Hard Shadow Only Rule（只用硬陰影）", "body": "陰影一律 0 模糊、純色偏移。不要用 blur 的柔和陰影、玻璃擬態或發光。", "section": "elevation" },
+      { "name": "The Slight Tilt Rule（微歪）", "body": "卡片旋轉 -1.2° 或 1°（相鄰卡片交錯），標價籤 3° 與 -2°，貼紙 -3°～3°。歪的是紙，不是字：長文字所在的卡片角度不超過 1.2°。列印時全部歸零。", "section": "elevation" }
+    ],
+    "dos": [
+      "Do 把紅色（#BE3E2B）留給優化後的結果與案例研究箭頭。",
+      "Do 讓每張成果卡的底板顏色和它在時間軌上的節點同色。",
+      "Do 把超過一行的文字放在紙片米白（#F7F0E1）上。",
+      "Do 用 0 模糊的硬陰影與 2px 墨線表現深度與邊界。",
+      "Do 讓帶數字的成果同時有標價籤與「證據」展開列；沒有證據就不放數字。",
+      "Do 在列印時拿掉旋轉、陰影與裝飾，保持最多 2 頁 A4。",
+      "Do 標籤最小 12px、正文最小 16px（手機）、可點元素至少 44px 高。"
+    ],
+    "donts": [
+      "Don't 把紅色用在姓名、技能分層、貼紙、時間軌節點或階段色。",
+      "Don't 用 Bungee 排單位或中文；Bungee 只寫數字。",
+      "Don't 用柔和的模糊陰影、玻璃擬態、發光或漸層。",
+      "Don't 把長文字直接放在撞色上，或放在橄欖苔（#6E7A2E）上。",
+      "Don't 做成「冷灰底＋白卡片＋側邊控制面板」的儀表板外觀。",
+      "Don't 用民國書衣、書封這類東亞復古道具化的外觀。",
+      "Don't 讓卡片旋轉超過 1.2°，或讓相鄰卡片朝同一個方向歪。"
+    ]
+  }
+}

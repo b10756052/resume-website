@@ -1,0 +1,258 @@
+---
+name: 蘇志傑 Jay Su 履歷網站
+description: 用證據說話的工程師：時間軌上的證據布告欄，每個數字都附量測條件與本人負責範圍。
+colors:
+  corkboard-sand: "#EBE1CB"
+  paper-cream: "#F7F0E1"
+  press-ink: "#1E1B18"
+  faded-ink: "#4F4A42"
+  kraft-rule: "#CDBF9F"
+  result-red: "#BE3E2B"
+  cobalt-pin: "#2445A8"
+  mustard-marker: "#E2A824"
+  olive-moss: "#6E7A2E"
+  plum-press: "#6C3E91"
+typography:
+  display:
+    fontFamily: "Noto Serif TC, serif"
+    fontSize: "clamp(56px, 7vw, 96px)"
+    fontWeight: 900
+    lineHeight: 1.05
+  headline:
+    fontFamily: "Noto Serif TC, serif"
+    fontSize: "clamp(32px, 4vw, 46px)"
+    fontWeight: 900
+    lineHeight: 1.15
+  title:
+    fontFamily: "Noto Serif TC, serif"
+    fontSize: "24px"
+    fontWeight: 900
+    lineHeight: 1.35
+  number:
+    fontFamily: "Bungee, sans-serif"
+    fontSize: "76px"
+    fontWeight: 400
+    lineHeight: 1
+  body:
+    fontFamily: "Noto Sans TC, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.65
+  label:
+    fontFamily: "Space Mono, ui-monospace, monospace"
+    fontSize: "13px"
+    fontWeight: 700
+    letterSpacing: "0.02em"
+rounded:
+  sharp: "0px"
+  node: "50%"
+spacing:
+  xs: "8px"
+  sm: "14px"
+  md: "22px"
+  lg: "40px"
+  xl: "72px"
+components:
+  achievement-card:
+    backgroundColor: "{colors.paper-cream}"
+    textColor: "{colors.press-ink}"
+    rounded: "{rounded.sharp}"
+    padding: "22px 26px"
+  price-tag:
+    backgroundColor: "{colors.result-red}"
+    textColor: "{colors.paper-cream}"
+    typography: "{typography.number}"
+    rounded: "{rounded.sharp}"
+    padding: "14px 20px 16px"
+  button-mode:
+    backgroundColor: "{colors.press-ink}"
+    textColor: "{colors.paper-cream}"
+    rounded: "{rounded.sharp}"
+    padding: "0 14px"
+    height: "44px"
+  button-mode-active:
+    backgroundColor: "{colors.cobalt-pin}"
+    textColor: "{colors.paper-cream}"
+  evidence-row:
+    textColor: "{colors.press-ink}"
+    height: "46px"
+  skill-chip:
+    backgroundColor: "{colors.paper-cream}"
+    textColor: "{colors.press-ink}"
+    rounded: "{rounded.sharp}"
+    padding: "2px 10px"
+  sticker:
+    backgroundColor: "{colors.mustard-marker}"
+    textColor: "{colors.press-ink}"
+    rounded: "{rounded.sharp}"
+    padding: "8px 16px"
+  cert-stub:
+    backgroundColor: "{colors.paper-cream}"
+    textColor: "{colors.press-ink}"
+    rounded: "{rounded.sharp}"
+    padding: "16px 20px"
+---
+
+# Design System: 蘇志傑 Jay Su 履歷網站
+
+> 來源：比較六個視覺方向後的定案版（方向 4 的架構＋方向 5 的設計）。Angular 實作以本檔為準。
+
+## Overview
+
+**Creative North Star: "證據布告欄"（The Evidence Board）**
+
+這個網站是一面布告欄：每項成果是一張釘上去的紙片，微微歪斜、帶著墨色的硬陰影，紙片上貼著印刷出來的紅色標價籤，寫著優化前後的數字；翻開紙片下緣的「證據」，就看得到量測條件、量測方式與本人負責範圍。左側一條時間軌把所有紙片照時間排好，讓熱鬧的拼貼仍然有秩序。
+
+氣質是**大膽、可信、有玩心**。大膽來自米色底上的撞色與巨大的標價數字；可信來自「每個數字都附證據」以及「長文字一律放在米色紙片上」的閱讀紀律；玩心來自微歪的卡片、貼紙與幾何節點。它是履歷，招募者 30 秒內要讀到工作經歷與最強的成果，所以拼貼永遠不擋閱讀。
+
+已確認不要的方向：民國書衣類的東亞復古道具化外觀；「冷灰底＋白卡片＋側邊控制面板」這種 SaaS 儀表板外觀；姓名用冷藍。
+
+**Key Characteristics:**
+- 兩欄骨架：左 22% 時間欄，右邊內容；工作經歷與成長歷程共用一條墨色時間軌。
+- 紙片卡：2px 墨線、6px 硬陰影、旋轉 -1.2° 或 1°，後面墊一塊和時間軌節點同色的色塊。
+- 標價籤：紅底、Bungee 巨字數字配宋體單位，是全頁唯一大面積的紅。
+- 每個帶數字的成果都有一列可展開的「證據」。
+- 撞色各有一件事做，顏色不當裝飾亂用。
+
+## Colors
+
+米色布告欄上，墨色是骨架，五個壓過彩度的印刷撞色各有固定職責。
+
+### Primary
+- **Result Red 結果紅** (#BE3E2B)：只用在「優化後的結果」：成果的標價籤，以及通往案例研究的紅色三角箭頭。列印時變成紅框與紅字。
+
+### Secondary
+- **Mustard Marker 芥末螢光筆** (#E2A824)：姓名的螢光筆塊、「證據」與「怎麼做到的」列首的小方塊、證照票根的存根、30 秒模式按鈕的硬陰影、貼紙。
+- **Cobalt Pin 鈷藍圖釘** (#2445A8)：時間軌節點與卡片底板、照片後的色塊、30 秒模式開啟時的按鈕底色、聯絡區塊、技能「DevOps 與工具」。
+
+### Tertiary
+- **Olive Moss 橄欖苔** (#6E7A2E)：時間軌節點與卡片底板、照片旁的圓、2021–22 階段色。只當底板或線條，不直接放文字（對比不足）。
+- **Plum Press 梅紫** (#6C3E91)：時間軌節點與卡片底板、2025 階段色、結尾段落的硬陰影。
+
+### Neutral
+- **Corkboard Sand 布告欄米** (#EBE1CB)：頁面底色。
+- **Paper Cream 紙片米白** (#F7F0E1)：所有卡片、標籤、票根的紙面；長文字一律放在這上面。
+- **Press Ink 印刷墨** (#1E1B18)：文字、2px 框線、硬陰影、時間軌、2026 階段色、技能「主力」。
+- **Faded Ink 褪墨** (#4F4A42)：次要文字、時間欄的小字、演講的日期。
+- **Kraft Rule 牛皮紙線** (#CDBF9F)：卡片內的分隔細線。
+
+### Named Rules
+**The Red Means Result Rule（紅色只代表結果）.** 紅色只出現在優化後的結果與通往它的案例研究箭頭。姓名、技能分層、貼紙、時間軌節點、成長歷程階段都不用紅。違反這條，標價籤就不再是全頁第一眼。
+
+**The One Job Per Color Rule（一色一職）.** 每個撞色都有固定職責（見上方）。新增畫面時先問「這個顏色在這裡做什麼事」，答不出來就用墨色或米白。
+
+**The Paper Under Words Rule（字下有紙）.** 超過一行的文字一律放在紙片米白上，不直接放在撞色或布告欄米上；撞色上只放短標籤與巨字數字。
+
+## Typography
+
+**Display Font:** Noto Serif TC（宋體粗）
+**Body Font:** Noto Sans TC（with system-ui）
+**Label/Mono Font:** Space Mono；數字字體 Bungee
+
+**Character:** 粗宋體標題像報紙與海報的鉛字標題，黑體正文確保中文長文好讀；Space Mono 用在日期與標籤，帶一點工程師的味道；Bungee 只負責標價籤上的巨字數字。
+
+### Hierarchy
+- **Display**（900，clamp(56px, 7vw, 96px)，1.05）：只有抬頭的姓名。姓名是墨字加芥末螢光筆塊（螢光筆佔字身 58%–92% 的高度），英文名在下方，字級 0.42em。
+- **Headline**（900，clamp(32px, 4vw, 46px)，1.15）：公司名稱與區塊大標（工作以外做的東西、成長歷程、寄封信來）。
+- **Title**（900，24px，1.35）：成果卡、作品卡的標題；成長歷程階段標題 22px。
+- **Number**（Bungee 400，76px，1；手機 52px）：標價籤上優化後的數字，帶 4px 墨色硬陰影。單位（秒、毫秒、分鐘）用 Noto Serif TC 900、0.4em。優化前的數字用 Noto Sans TC 700、20px、細刪除線。
+- **Body**（400，16px，1.65；摘要 19px）：成果摘要、成長歷程敘事。一行最多約 40em。
+- **Label**（Space Mono 700，13px，0.02em）：時間欄的日期、區塊標籤、職稱、聯絡資訊。時間欄下方的小字最小 12px。
+
+### Named Rules
+**The Bungee Digits Only Rule（Bungee 只寫數字）.** Bungee 只有大寫，所以只排數字；單位一律交給宋體，避免出現「0.5S」。
+
+**The No Faux Italic Rule（不合成斜體）.** 全站 `font-synthesis: none`，中文不用斜體；強調用字重、螢光筆或標籤。
+
+## Layout
+
+- **骨架**：內容最大寬 1240px，左右留白 44px。每個區塊都是兩欄格線：左欄 22% 放時間或區塊標籤，右欄放內容，欄距 40px。
+- **時間軌**：工作經歷與成長歷程是同一種 rail：左欄 2px 墨色直線，節點是 16px 的方形、圓形或三角形，顏色和右側卡片底板相同。時間欄的日期用 Label 字級。
+- **區塊順序**（依 spec）：抬頭 → 工作經歷 → 作品 → 技能 → 證照與學歷 → 關於我（成長歷程 → 工作方式 → 結尾）→ 聯絡。
+- **節奏**：一般區塊上方 72px；時間軌每個節點上方約 40px；卡片內距 22px／26px。
+- **頂欄**：sticky，高 60px，米色半透明加模糊，底部 2px 墨線；右側是區塊導覽與 30 秒模式按鈕。
+- **30 秒模式**：只顯示抬頭、工作經歷標頭、亮點排序前 3 項成果與聯絡，其他區塊與導覽項目隱藏；關閉後回到原本的捲動位置。
+- **響應式**（≤860px）：兩欄改成單欄；照片 170px 移到姓名上方；時間軌保留，卡片縮排 32px；標價籤數字 52px；導覽連結隱藏，只留 30 秒模式按鈕。≤480px 時技能改成單欄。
+- **列印**（A4，最多 2 頁）：邊界 12mm／13mm，時間欄 24mm；只印抬頭（加網站網址）、工作經歷與全部成果、演講、作品、技能、證照與學歷（含驗證網址）；不印關於我、工作方式、頁尾聯絡、互動元件與裝飾。紙上不歪、不加陰影，標價籤變成紅框單行，證據精簡成一段「證據｜條件：…；量測方式：…；本人負責：…」。
+
+## Elevation & Depth
+
+沒有柔和的模糊陰影。深度全部來自**硬偏移陰影**與**疊在後面的色塊**，像紙片疊在布告欄上，而且帶著些微旋轉。
+
+### Shadow Vocabulary
+- **Paper lift**（`box-shadow: 6px 6px 0 #1E1B18`）：成果卡、作品卡、成長歷程卡。
+- **Pinned backdrop**（`box-shadow: 6px 6px 0 #1E1B18, -9px -8px 0 <節點色>`）：工作經歷的成果卡；左上方墊一塊和時間軌節點同色的色塊。
+- **Tag lift**（`box-shadow: 5px 5px 0 #1E1B18`）：標價籤、定位語卡。
+- **Sticker lift**（`box-shadow: 4px 4px 0 #1E1B18`）：工作方式貼紙。
+- **Button offset**（`box-shadow: 3px 3px 0 #E2A824`）：30 秒模式按鈕；開啟時改成墨色陰影。
+- **Number shadow**（`text-shadow: 4px 4px 0 #1E1B18`）：標價籤上的巨字數字。
+
+### Named Rules
+**The Hard Shadow Only Rule（只用硬陰影）.** 陰影一律 0 模糊、純色偏移。不要用 `blur` 的柔和陰影、玻璃擬態或發光。
+
+**The Slight Tilt Rule（微歪）.** 卡片旋轉 -1.2° 或 1°（相鄰卡片交錯），標價籤 3° 與 -2°，貼紙 -3°～3°。歪的是紙，不是字：長文字所在的卡片角度不超過 1.2°。列印時全部歸零。
+
+## Shapes
+
+全部直角（0px 圓角），邊框一律 2px 墨線。圓只出現在兩個地方：時間軌的圓形節點，與照片旁的橄欖色圓。幾何語彙是方、圓、三角：時間軌節點輪流使用；展開列的列首是 14px 方塊，案例研究是紅色三角箭頭。證照票根用 3px 墨色虛線當撕口。
+
+## Components
+
+### Buttons（30 秒模式）
+- **Shape:** 直角（0px），高 44px，左右內距 14px，不換行。
+- **Default:** 墨底、米白字、700 字重，芥末硬陰影 3px。
+- **Active（aria-pressed="true"）:** 鈷藍底、墨色硬陰影 3px，文字變成「回到完整版」。
+- **Focus:** 3px 鈷藍 outline，偏移 3px。
+
+### Chips（技能標籤）
+- **分層名稱:** 2px 墨框、歪 -2°，底色依分層：主力墨底米白字、熟悉芥末、DevOps 與工具鈷藍米白字、延伸中米白。
+- **項目:** 米白底、2px 墨框、內距 2px／10px、14.5px，不歪。
+
+### Cards / Containers（成果卡）
+- **Corner Style:** 直角。
+- **Background:** 紙片米白。
+- **Shadow Strategy:** Paper lift；工作經歷裡加 Pinned backdrop（見 Elevation）。
+- **Border:** 2px 墨線。
+- **Internal Padding:** 22px 26px（手機 18px）。
+- **內部結構:** 標題（Title）→ 摘要 → 標價籤列 → 展開列。只有一個數字時，標價籤放在摘要右邊；兩個以上時，在摘要下方橫排。
+
+### 標價籤（Signature）
+紅底、2px 墨框、Tag lift、最小寬 240px、旋轉 3°／-2°。由上而下：13px 標籤（初始載入）→ 優化前數字（黑體 20px、細刪除線）→ 優化後巨字（Bungee 76px＋宋體單位）→ 米白小牌寫幅度（縮短約 96%）。只有「帶數字且附證據」的成果可以有標價籤。
+
+### 證據展開列（Signature）
+卡片內以 2px 墨色虛線開頭，每列高 46px：列首 14px 芥末方塊（展開時變墨色）、粗體標題、右端「＋／－」。「證據」展開後是三列定義：條件、量測方式、本人負責。案例研究那列用紅色三角與「→」。按鈕要有 `aria-expanded` 與 `aria-controls`。
+
+### 時間軌節點
+16px 方形、圓形或三角形，2px 墨框，顏色依序取鈷藍、芥末、橄欖、梅紫，和右側卡片的底板同色；工作經歷起點用墨色方形。
+
+### 證照票根
+米白底、2px 墨框，右側 104px 存根是芥末底、3px 虛線撕口，存根上用 Bungee 寫代號或年份（AI 102、2018 2022）。
+
+### 成長歷程里程碑標籤
+Space Mono 12.5px 粗體，墨底米白字，左側 5px 階段色邊（橄欖、鈷藍、梅紫、墨）。commit 風格的標籤（`perf(calendar)`）放在左邊，白話摘要接在右邊。
+
+### 工作方式貼紙
+2px 墨框、Sticker lift、各自歪 -3°～3°，底色在芥末、米白、墨、鈷藍、梅紫之間輪替，18px 粗體。
+
+### Navigation
+頂欄左側是宋體粗的姓名，右側 14px 區塊連結（hover 時出現 2px 底線）與 30 秒模式按鈕。30 秒模式開啟時，被隱藏區塊的連結也一起隱藏。手機只留 30 秒模式按鈕。
+
+## Do's and Don'ts
+
+### Do:
+- **Do** 把紅色（#BE3E2B）留給優化後的結果與案例研究箭頭。
+- **Do** 讓每張成果卡的底板顏色和它在時間軌上的節點同色。
+- **Do** 把超過一行的文字放在紙片米白（#F7F0E1）上。
+- **Do** 用 0 模糊的硬陰影與 2px 墨線表現深度與邊界。
+- **Do** 讓帶數字的成果同時有標價籤與「證據」展開列；沒有證據就不放數字。
+- **Do** 在列印時拿掉旋轉、陰影與裝飾，保持最多 2 頁 A4。
+- **Do** 標籤最小 12px、正文最小 16px（手機）、可點元素至少 44px 高。
+
+### Don't:
+- **Don't** 把紅色用在姓名、技能分層、貼紙、時間軌節點或階段色。
+- **Don't** 用 Bungee 排單位或中文；Bungee 只寫數字。
+- **Don't** 用柔和的模糊陰影、玻璃擬態、發光或漸層。
+- **Don't** 把長文字直接放在撞色上，或放在橄欖苔（#6E7A2E）上。
+- **Don't** 做成「冷灰底＋白卡片＋側邊控制面板」的儀表板外觀。
+- **Don't** 用民國書衣、書封這類東亞復古道具化的外觀。
+- **Don't** 讓卡片旋轉超過 1.2°，或讓相鄰卡片朝同一個方向歪。
