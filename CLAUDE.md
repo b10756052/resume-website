@@ -1,5 +1,7 @@
 # resume-website
 
+寫或審查程式碼前，先讀 `CODING_STANDARDS.md`。
+
 ## Agent skills
 
 ### Issue tracker
