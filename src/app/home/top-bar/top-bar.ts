@@ -62,7 +62,7 @@ export class TopBar {
   private readonly menu = viewChild.required<ElementRef<HTMLElement>>('menu');
 
   protected readonly menuOpen = signal(false);
-  protected readonly menuButtonLabel = computed(() => (this.menuOpen() ? '關閉' : '目錄'));
+  protected readonly menuButtonLabel = computed(() => (this.menuOpen() ? '關閉目錄' : '目錄'));
 
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);

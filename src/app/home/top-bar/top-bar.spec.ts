@@ -60,21 +60,23 @@ describe('主頁路由：頂欄', () => {
   });
 
   describe('手機目錄', () => {
-    it('按鈕預設收合、寫「目錄」，點了展開並改寫「關閉」，再點收合', async () => {
+    // 按鈕只有圖示，名稱放在 aria-label；畫面上不出現文字。
+    it('按鈕預設收合、名稱是「目錄」，點了展開並改成「關閉目錄」，再點收合', async () => {
       const page = await openRoute('/', fakeSiteContent());
       const button = menuButton(page);
       expect(button.getAttribute('aria-expanded')).toBe('false');
-      expect(button.textContent?.trim()).toBe('目錄');
+      expect(button.getAttribute('aria-label')).toBe('目錄');
+      expect(button.textContent?.trim()).toBe('');
 
       button.click();
       await settle();
       expect(button.getAttribute('aria-expanded')).toBe('true');
-      expect(button.textContent?.trim()).toBe('關閉');
+      expect(button.getAttribute('aria-label')).toBe('關閉目錄');
 
       button.click();
       await settle();
       expect(button.getAttribute('aria-expanded')).toBe('false');
-      expect(button.textContent?.trim()).toBe('目錄');
+      expect(button.getAttribute('aria-label')).toBe('目錄');
     });
 
     it('點目錄裡的連結後收合', async () => {

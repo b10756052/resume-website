@@ -31,22 +31,19 @@
   font-size: 17px;
 }
 
-/* 手機「目錄」按鈕（DESIGN.md Buttons（手機目錄））：桌機不出現。 */
+/* 手機「目錄」按鈕（DESIGN.md Buttons（手機目錄））：44px 方塊只放圖示，桌機不出現。 */
 .menu-button {
   display: none;
+  justify-content: center;
   align-items: center;
-  gap: 10px;
   flex: none;
-  min-height: 44px;
-  padding: 0 var(--space-sm);
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: var(--press-ink);
   color: var(--paper-cream);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
   cursor: pointer;
   box-shadow: 3px 3px 0 var(--mustard-marker);
 
