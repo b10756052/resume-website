@@ -1,37 +1,12 @@
-import { AchievementKind, Experience, SiteContent } from '../../content/content.model';
-import { fakeSiteContent } from '../../../testing/fake-site-content';
+import { AchievementKind, SiteContent } from '../../content/content.model';
+import { fakeSiteContent, fakeTwoExperienceContent } from '../../../testing/fake-site-content';
 import { openRoute, settle } from '../../../testing/open-route';
-
-function experienceArticles(page: HTMLElement): HTMLElement[] {
-  return Array.from(page.querySelectorAll<HTMLElement>('section[aria-label="工作經歷"] article'));
-}
-
-function textsOf(root: ParentNode, selector: string): string[] {
-  return Array.from(
-    root.querySelectorAll(selector),
-    (element) => element.textContent?.trim() ?? '',
-  );
-}
-
-function achievementCard(page: HTMLElement, title: string): HTMLElement {
-  const heading = Array.from(page.querySelectorAll('h3')).find(
-    (element) => element.textContent?.trim() === title,
-  );
-  const card = heading?.closest<HTMLElement>('li');
-  if (!card) {
-    throw new Error(`找不到成果「${title}」`);
-  }
-  return card;
-}
-
-// 成果卡下緣的展開列（證據、怎麼做到的）都是按鈕，用按鈕文字找。
-function rowButton(card: HTMLElement, label: string): HTMLButtonElement | null {
-  return (
-    Array.from(card.querySelectorAll('button')).find(
-      (button) => button.textContent?.trim() === label,
-    ) ?? null
-  );
-}
+import {
+  achievementCard,
+  experienceArticles,
+  rowButton,
+  textsOf,
+} from '../../../testing/page-queries';
 
 describe('主頁路由：工作經歷', () => {
   it('顯示公司、職稱與期間，未結束的期間顯示「至今」', async () => {
@@ -52,35 +27,15 @@ describe('主頁路由：工作經歷', () => {
   });
 
   it('兩段工作經歷時依期間由新到舊，各自列出自己的成果', async () => {
-    const content = fakeSiteContent();
-    const earlier: Experience = {
-      company: '舊公司',
-      title: '舊職稱',
-      startMonth: '2021-01',
-      endMonth: '2024-02',
-      achievements: [
-        {
-          kind: AchievementKind.Qualitative,
-          id: 'earlier-achievement',
-          highlightRank: 9,
-          title: '舊公司的成果',
-          summary: '舊摘要。',
-          period: '2022',
-        },
-      ],
-    };
-    const page = await openRoute('/', {
-      ...content,
-      experiences: [earlier, ...content.experiences],
-    });
+    const page = await openRoute('/', fakeTwoExperienceContent());
 
     const experiences = experienceArticles(page);
     expect(
       experiences.map((experience) => experience.querySelector('h2')?.textContent?.trim()),
     ).toEqual(['測試科技', '舊公司']);
     expect(experiences[1].textContent).toContain('2021-01 — 2024-02');
-    expect(textsOf(experiences[1], 'h3')).toEqual(['舊公司的成果']);
-    expect(textsOf(experiences[0], 'h3')).not.toContain('舊公司的成果');
+    expect(textsOf(experiences[1], 'h3')).toEqual(['舊公司成果一', '舊公司成果二']);
+    expect(textsOf(experiences[0], 'h3')).toEqual(['測試成果甲', '測試成果乙', '測試成果丙']);
   });
 
   it('每項成果以資料裡的 id 當錨點，不受亮點排序影響', async () => {

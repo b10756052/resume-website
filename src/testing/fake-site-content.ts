@@ -1,5 +1,6 @@
 import {
   AchievementKind,
+  Experience,
   MilestoneKind,
   SiteContent,
   SkillTier,
@@ -141,4 +142,37 @@ export function fakeSiteContent(): SiteContent {
     ],
     closing: '這是測試用的結尾。',
   };
+}
+
+/**
+ * 兩段工作經歷的假內容：舊公司排在陣列前面，證明畫面依期間由新到舊排列；
+ * 舊公司的成果陣列順序和亮點排序相反，證明每段工作經歷各自依亮點排序。
+ */
+export function fakeTwoExperienceContent(): SiteContent {
+  const content = fakeSiteContent();
+  const earlier: Experience = {
+    company: '舊公司',
+    title: '舊職稱',
+    startMonth: '2021-01',
+    endMonth: '2024-02',
+    achievements: [
+      {
+        kind: AchievementKind.Qualitative,
+        id: 'earlier-achievement-two',
+        highlightRank: 5,
+        title: '舊公司成果二',
+        summary: '舊公司成果二的摘要。',
+        period: '2023',
+      },
+      {
+        kind: AchievementKind.Qualitative,
+        id: 'earlier-achievement-one',
+        highlightRank: 4,
+        title: '舊公司成果一',
+        summary: '舊公司成果一的摘要。',
+        period: '2022',
+      },
+    ],
+  };
+  return { ...content, experiences: [earlier, ...content.experiences] };
 }

@@ -49,7 +49,7 @@ nav {
       text-decoration-line: underline;
     }
 
-    /* 手機只留 30 秒模式按鈕（ticket 08），導覽連結隱藏。 */
+    /* 手機導覽的形式由 ticket 08 定案，先隱藏導覽連結。 */
     @media (max-width: breakpoints.$mobile-max) {
       display: none;
     }

@@ -18,7 +18,7 @@ interface SectionLink {
 
 type SectionLinkView = SectionLink & { readonly href: string };
 
-/** sticky 頂欄：左側姓名，右側區塊導覽；30 秒模式按鈕在 ticket 08 加到導覽右端。 */
+/** sticky 頂欄：左側姓名，右側區塊導覽；手機導覽在 ticket 08 定案。 */
 @Component({
   selector: 'app-top-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
