@@ -12,7 +12,7 @@ import { DisclosureRow } from '../disclosure-row/disclosure-row';
 export class HowItWasDonePanel {
   readonly text = input.required<string>();
   /** 只用來組 `aria-controls` 的 id；前綴和證據列不同，同一項成果的兩列 id 才不會撞。 */
-  readonly highlightRank = input.required<number>();
+  readonly achievementId = input.required<string>();
 
-  protected readonly panelId = computed(() => `how-it-was-done-${this.highlightRank()}`);
+  protected readonly panelId = computed(() => `how-it-was-done-${this.achievementId()}`);
 }

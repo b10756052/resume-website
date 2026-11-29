@@ -61,6 +61,7 @@ describe('主頁路由：工作經歷', () => {
       achievements: [
         {
           kind: AchievementKind.Qualitative,
+          id: 'earlier-achievement',
           highlightRank: 9,
           title: '舊公司的成果',
           summary: '舊摘要。',
@@ -80,6 +81,13 @@ describe('主頁路由：工作經歷', () => {
     expect(experiences[1].textContent).toContain('2021-01 — 2024-02');
     expect(textsOf(experiences[1], 'h3')).toEqual(['舊公司的成果']);
     expect(textsOf(experiences[0], 'h3')).not.toContain('舊公司的成果');
+  });
+
+  it('每項成果以資料裡的 id 當錨點，不受亮點排序影響', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(page.querySelector('#test-achievement-b h3')?.textContent?.trim()).toBe('測試成果乙');
+    expect(page.querySelector('#test-achievement-c h3')?.textContent?.trim()).toBe('測試成果丙');
   });
 
   it('演講列在對應成果底下，每筆標示「公司內部」', async () => {

@@ -1,4 +1,4 @@
-import { AchievementKind, SiteContent, SkillTier } from './content.model';
+import { AchievementKind, MilestoneKind, SiteContent, SkillTier } from './content.model';
 
 // 內容只取自 notes/content/ 已確認的草稿，並遵守其去識別化規則（這個檔案會進公開 repo）。
 export const siteContent: SiteContent = {
@@ -20,6 +20,7 @@ export const siteContent: SiteContent = {
       achievements: [
         {
           kind: AchievementKind.Metric,
+          id: 'calendar-performance',
           highlightRank: 1,
           title: '行事曆效能優化與重構',
           summary: '2,100 筆行程的行事曆，打開不用再等 15 秒；點日期格子也不再卡頓。',
@@ -47,6 +48,7 @@ export const siteContent: SiteContent = {
         },
         {
           kind: AchievementKind.Metric,
+          id: 'release-branch-pipeline',
           highlightRank: 2,
           title: '共用套件切版流程自動化',
           summary: '原本要有人盯著約 60 分鐘的例行切版，現在按一下就在背景跑完。',
@@ -68,6 +70,7 @@ export const siteContent: SiteContent = {
         },
         {
           kind: AchievementKind.Metric,
+          id: 'app-dev-build',
           highlightRank: 3,
           title: 'App 開發的打包流程自動化',
           summary:
@@ -92,6 +95,7 @@ export const siteContent: SiteContent = {
         },
         {
           kind: AchievementKind.Qualitative,
+          id: 'form-communication-layer',
           highlightRank: 4,
           title: '架構整合與程式碼品質',
           summary: '把表單欄位間分散的多條溝通資料流，整合成統一的溝通邏輯層，降低重複與維護成本。',
@@ -101,6 +105,7 @@ export const siteContent: SiteContent = {
         },
         {
           kind: AchievementKind.Qualitative,
+          id: 'knowledge-sharing',
           highlightRank: 5,
           title: '知識分享與團隊影響力',
           summary:
@@ -123,6 +128,7 @@ export const siteContent: SiteContent = {
         },
         {
           kind: AchievementKind.Qualitative,
+          id: 'backend',
           highlightRank: 6,
           title: '往後端延伸',
           summary: '開始處理後端議題，以 C# 修正商業邏輯為主，並建好本機後端整合環境。',
@@ -181,4 +187,124 @@ export const siteContent: SiteContent = {
   education: [
     { school: '國立屏東科技大學', department: '資訊管理系', startYear: 2018, endYear: 2022 },
   ],
+  // 敘事講轉變，不逐項重列工作經歷的成果；帶數字的里程碑連到成果，讓讀者去看證據。
+  growthStory: [
+    {
+      years: '2021–22',
+      title: '自學起步',
+      story:
+        '大三準備專題時，被組員做出的網頁吸引，開始透過線上資源自學 React，也做過 Node.js + Express + MongoDB 的全端練習專案。',
+      milestones: [
+        {
+          kind: MilestoneKind.Qualitative,
+          label: 'feat(web)',
+          summary: '全端練習專案：JWT 登入與 RESTful API',
+          date: '2021–22',
+        },
+      ],
+    },
+    {
+      years: '2023–24',
+      title: '站穩腳步',
+      story: '在流程、訂單、文件控管等企業應用中累積 Angular 實戰經驗。',
+      milestones: [
+        {
+          kind: MilestoneKind.Qualitative,
+          label: 'feat(enterprise)',
+          summary: '加入一等一科技，擔任 Angular 前端工程師',
+          date: '2023-08',
+        },
+      ],
+    },
+    {
+      years: '2025',
+      title: '從完成任務到承擔責任',
+      story:
+        '開始負責相對複雜的流程與表單起單功能；從被指導的角色變成協助夥伴、負責新人教育訓練，也把關鍵機制寫成文件，降低團隊的交接成本。',
+      milestones: [
+        {
+          kind: MilestoneKind.Qualitative,
+          label: 'docs(team)',
+          summary: '機制說明與本機環境指南',
+          date: '2025',
+        },
+        {
+          kind: MilestoneKind.Qualitative,
+          label: 'talk(share)',
+          summary: '公司月會分享共用元件的設計',
+          date: '2025-05',
+        },
+        {
+          kind: MilestoneKind.Qualitative,
+          label: 'cert(azure)',
+          summary: '取得 Azure AI Engineer Associate',
+          date: '2025-08',
+        },
+      ],
+    },
+    {
+      years: '2026',
+      title: '從穩定交付到創造長期價值',
+      story:
+        '日常功能已能穩定交付後，我開始主動找出專案的核心痛點，不再只做被指派的需求；也透過 Code Review 與開發協助，把經驗傳給新人與初階工程師，從被引導的人慢慢變成引導者。',
+      // 2026 以月份呈現（衝刺約 3 週推算）。
+      milestones: [
+        {
+          kind: MilestoneKind.Metric,
+          label: 'perf(build)',
+          summary: 'App 開發改碼後的等待：約 1 分鐘以上 → 25–30 秒',
+          date: '2026-02',
+          achievementId: 'app-dev-build',
+        },
+        {
+          kind: MilestoneKind.Metric,
+          label: 'perf(calendar)',
+          summary: '行事曆初始載入：15 秒 → 0.5 秒',
+          date: '2026-04',
+          achievementId: 'calendar-performance',
+        },
+        {
+          kind: MilestoneKind.Metric,
+          label: 'ci(pipeline)',
+          summary: '例行切版的人工投入：約 60 分鐘 → 0 分鐘',
+          date: '2026-09～11',
+          achievementId: 'release-branch-pipeline',
+        },
+        {
+          kind: MilestoneKind.Qualitative,
+          label: 'feat(agent)',
+          summary: '把 AI Agent 工作流導入日常開發，並在團隊分享開發 skill',
+          date: '2026-09～11',
+        },
+      ],
+    },
+  ],
+  workingPrinciples: [
+    {
+      title: '先量測再優化',
+      detail: '先說清楚瓶頸與指標，優化後用同樣的方式比較前後差異。',
+    },
+    {
+      title: '最小且正確',
+      detail: '不重複保存可推導的資料，不為了抽象而抽象，改共用程式時顧及向下相容。',
+    },
+    {
+      title: '以官方文件與原始碼為依據',
+      detail: '技術判斷以官方文件、release notes 與原始碼為準，不憑印象。',
+    },
+    {
+      title: '不為了共用而共用',
+      detail: '日期選擇在全站表單大量出現、各場景需求一致，確認有共用價值才抽成共用日期元件。',
+    },
+    {
+      title: '把經驗變成文件',
+      detail: '把機制說明、本機環境指南與規則寫成文件，讓團隊少走冤枉路。',
+    },
+    {
+      title: 'AI 協作有核准節點',
+      detail: '先形成規格共識、經核准再實作，commit、push、deploy 由人決定。',
+    },
+  ],
+  closing:
+    '2023 年求職時，我寫下「先深再廣」：先把前端練到精熟，再往後端延伸。現在前端已經能主導效能與架構，也開始處理後端，正在兌現當年的計畫。',
 };

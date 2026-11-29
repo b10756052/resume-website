@@ -11,6 +11,66 @@ export interface SiteContent {
   readonly certifications: readonly Certification[];
   /** 陣列順序就是顯示順序。 */
   readonly education: readonly Education[];
+  /** 關於我的主體；陣列順序就是顯示順序（由早到晚）。 */
+  readonly growthStory: readonly GrowthStage[];
+  /** 陣列順序就是顯示順序。 */
+  readonly workingPrinciples: readonly WorkingPrinciple[];
+  /** 關於我的結尾段落：「先深再廣」的前後呼應。 */
+  readonly closing: string;
+}
+
+/** 一條工作方式：短標題做成貼紙，一句說明放在紙片上（撞色上只放短標籤）。 */
+export interface WorkingPrinciple {
+  /** 例如「先量測再優化」。 */
+  readonly title: string;
+  /** 一句話說明。 */
+  readonly detail: string;
+}
+
+/** 成長歷程的一個階段：一段白話敘事，底下附 commit 風格的里程碑。 */
+export interface GrowthStage {
+  /** 例如 `2021–22`、`2026`。 */
+  readonly years: string;
+  readonly title: string;
+  /** 白話敘事；不重複列出工作經歷裡的每項成果。 */
+  readonly story: string;
+  /** 陣列順序就是顯示順序。 */
+  readonly milestones: readonly Milestone[];
+}
+
+/** 里程碑的種類：帶數字的里程碑必須指向一項帶證據的成果，定性里程碑不能有數字。 */
+export enum MilestoneKind {
+  Metric = 'metric',
+  Qualitative = 'qualitative',
+}
+
+/**
+ * 成長歷程裡的一筆里程碑。和成果一樣用 discriminated union 表達「數字要有出處」：
+ * 帶數字卻沒有指向成果、或定性里程碑指向成果，都會編譯失敗（見 content.model.spec.ts）。
+ * 指向的成果存在且帶證據，由真實內容完整性測試檢查。
+ */
+export type Milestone = MetricMilestone | QualitativeMilestone;
+
+/** 摘要帶數字的里程碑；畫面上連到對應成果的錨點，讀者可以去看證據。 */
+export interface MetricMilestone extends MilestoneBase {
+  readonly kind: MilestoneKind.Metric;
+  /** 對應成果的 `id`，該成果必須是帶數字、附證據的成果。 */
+  readonly achievementId: string;
+}
+
+/** 只有定性描述的里程碑；摘要不寫數字，也不連到成果。 */
+export interface QualitativeMilestone extends MilestoneBase {
+  readonly kind: MilestoneKind.Qualitative;
+  readonly achievementId?: never;
+}
+
+interface MilestoneBase {
+  /** commit 風格的標籤，例如 `perf(calendar)`。 */
+  readonly label: string;
+  /** 白話摘要，接在標籤右邊。 */
+  readonly summary: string;
+  /** `YYYY-MM` 或 `YYYY`；跨一段期間時寫範圍（`2026-09～11`、`2021–22`）。2026 的里程碑寫到月份。 */
+  readonly date: string;
 }
 
 /** 附官方驗證連結的證照，讓讀者自己確認真實且仍有效。 */
@@ -138,6 +198,11 @@ export interface Evidence {
 }
 
 interface AchievementBase {
+  /**
+   * 穩定的錨點 id（英文 kebab-case），在全部成果中不重複；成長歷程的里程碑用它連過來，
+   * 展開列的 id 也用它組成。公開後不要改，改了會讓外部連到這項成果的網址失效。
+   */
+  readonly id: string;
   /** 亮點排序：數字越小越前面，決定成果在工作經歷內的顯示順序；在全部成果中不重複。 */
   readonly highlightRank: number;
   readonly title: string;

@@ -12,8 +12,9 @@
         </div>
       </div>
       <ol class="achievements">
-        @for (achievement of experience.achievements; track achievement.highlightRank) {
-          <li class="row two achievement">
+        @for (achievement of experience.achievements; track achievement.id) {
+          <!-- id 是成長歷程里程碑連過來的錨點。 -->
+          <li class="row two achievement" [id]="achievement.id">
             <p class="when">{{ achievement.period }}</p>
             <div class="what">
               <div class="card">
@@ -47,7 +48,7 @@
                   <app-evidence-panel
                     class="disclosure"
                     [evidence]="achievement.evidence"
-                    [highlightRank]="achievement.highlightRank"
+                    [achievementId]="achievement.id"
                   />
                 }
                 <!-- 「怎麼做到的」是選填：帶數字的成果排在證據下面，定性成果只有這一列。 -->
@@ -55,7 +56,7 @@
                   <app-how-it-was-done-panel
                     class="disclosure"
                     [text]="howItWasDone"
-                    [highlightRank]="achievement.highlightRank"
+                    [achievementId]="achievement.id"
                   />
                 }
                 @if (achievement.talks; as talks) {

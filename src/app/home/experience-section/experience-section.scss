@@ -1,20 +1,11 @@
 @use 'breakpoints';
+@use 'card';
+@use 'rail';
 @use 'typography';
 
-/* 時間軌：左欄一條 2px 墨色直線，節點和右側卡片底板同色（DESIGN.md Layout、時間軌節點）。 */
+/* 時間軌：和成長歷程共用（src/styles/_rail.scss），節點和右側卡片底板同色（DESIGN.md Layout、時間軌節點）。 */
 .rail {
-  position: relative;
-  padding-bottom: 12px;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 7px;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--press-ink);
-  }
+  @include rail.track;
 }
 
 .achievements {
@@ -25,33 +16,12 @@
 /* --node 是節點與卡片底板的顏色；工作經歷起點維持墨色，成果列的顏色見下方 .achievement。 */
 .row {
   --node: var(--press-ink);
-  padding-top: var(--space-lg);
-
-  @media (max-width: breakpoints.$mobile-max) {
-    padding-top: 34px;
-  }
+  @include rail.row;
 }
 
+/* 節點預設是方形；圓形與三角形見下方 .achievement。 */
 .when {
-  @include typography.label;
-  position: relative;
-  padding-left: 32px;
-
-  /* 節點：16px 方形，2px 墨框；圓形與三角形見下方 .achievement。 */
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 3px;
-    width: 16px;
-    height: 16px;
-  }
-
-  &::before {
-    background: var(--node);
-    border: 2px solid var(--press-ink);
-  }
+  @include rail.when;
 
   small {
     display: block;
@@ -62,12 +32,7 @@
 }
 
 .what {
-  min-width: 0;
-
-  /* 單欄時保留時間軌，卡片縮排 32px。 */
-  @media (max-width: breakpoints.$mobile-max) {
-    padding: 10px 0 0 32px;
-  }
+  @include rail.what;
 }
 
 h2 {
@@ -79,19 +44,15 @@ h2 {
   margin-top: 6px;
 }
 
-/* 成果卡：紙片、硬陰影，左上墊一塊和節點同色的底板。 */
+/* 成果卡：紙片卡加上 Pinned backdrop，左上墊一塊和節點同色的底板。 */
 .card {
-  background: var(--paper-cream);
-  border: 2px solid var(--press-ink);
-  padding: 22px 26px;
-  box-shadow:
-    6px 6px 0 var(--press-ink),
-    -9px -8px 0 var(--node);
   transform: rotate(-1.2deg);
-
-  @media (max-width: breakpoints.$mobile-max) {
-    padding: 18px;
-  }
+  @include card.paper(
+    $shadow: (
+      6px 6px 0 var(--press-ink),
+      -9px -8px 0 var(--node),
+    )
+  );
 }
 
 h3 {
@@ -271,20 +232,12 @@ h3 {
     --node: var(--plum-press);
   }
 
-  &:nth-child(3n + 2) .when::before {
-    border-radius: 50%;
+  &:nth-child(3n + 2) .when {
+    @include rail.circle-node;
   }
 
-  /* 三角形沒辦法用 border 畫框：底層墨色三角當框，上層節點色三角內縮。 */
-  &:nth-child(3n) .when::before {
-    border: 0;
-    background: var(--press-ink);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  }
-
-  &:nth-child(3n) .when::after {
-    background: var(--node);
-    clip-path: polygon(50% 28%, 86% 88%, 14% 88%);
+  &:nth-child(3n) .when {
+    @include rail.triangle-node;
   }
 
   &:nth-child(even) .card {

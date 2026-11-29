@@ -1,0 +1,50 @@
+<section aria-label="關於我">
+  <div class="block two">
+    <p class="block-label">關於我</p>
+    <h2 class="section-title">成長歷程</h2>
+  </div>
+  <ol class="rail">
+    @for (stage of stages(); track stage.years) {
+      <li class="row two stage">
+        <p class="when">{{ stage.years }}</p>
+        <div class="what">
+          <div class="card">
+            <h3>{{ stage.title }}</h3>
+            <p class="story">{{ stage.story }}</p>
+            <ul class="milestones">
+              @for (milestone of stage.milestones; track $index) {
+                <li>
+                  <code>{{ milestone.label }}</code>
+                  <span>
+                    <!-- 只有帶數字的里程碑有 href：數字一定連得到證據，定性里程碑只是文字。 -->
+                    @if (milestone.href; as href) {
+                      <a [href]="href">{{ milestone.summary }}</a>
+                    } @else {
+                      {{ milestone.summary }}
+                    }
+                    <small>{{ milestone.date }}</small>
+                  </span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </li>
+    }
+  </ol>
+  <div class="block two">
+    <h2 class="block-label">工作方式</h2>
+    <div>
+      <!-- 標題做成撞色貼紙，說明放在紙片上：撞色上只放短標籤（DESIGN.md The Paper Under Words Rule）。 -->
+      <ul class="principles">
+        @for (principle of workingPrinciples(); track principle.title) {
+          <li>
+            <span class="sticker">{{ principle.title }}</span>
+            <p>{{ principle.detail }}</p>
+          </li>
+        }
+      </ul>
+      <p class="closing">{{ closing() }}</p>
+    </div>
+  </div>
+</section>

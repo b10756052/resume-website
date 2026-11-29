@@ -1,0 +1,15 @@
+@use 'breakpoints';
+
+// DESIGN.md 的紙片卡（作品卡、成果卡、成長歷程卡、工作方式、結尾）：米白紙面、2px 墨線、Paper lift 硬陰影。
+// 歪斜角度由各區塊決定（相鄰卡片交錯微歪）；成果卡的底板、結尾的梅紫陰影用 $shadow 換掉陰影。
+// 內含 @media，各區塊自己的宣告寫在 include 之前。
+@mixin paper($shadow: 6px 6px 0 var(--press-ink)) {
+  background: var(--paper-cream);
+  border: 2px solid var(--press-ink);
+  padding: 22px 26px;
+  box-shadow: $shadow;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding: 18px;
+  }
+}

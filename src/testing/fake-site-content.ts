@@ -1,4 +1,9 @@
-import { AchievementKind, SiteContent, SkillTier } from '../app/content/content.model';
+import {
+  AchievementKind,
+  MilestoneKind,
+  SiteContent,
+  SkillTier,
+} from '../app/content/content.model';
 
 /**
  * 路由測試用的假內容。刻意和真實內容不同，才能證明畫面上的字來自注入的內容。
@@ -24,6 +29,7 @@ export function fakeSiteContent(): SiteContent {
         achievements: [
           {
             kind: AchievementKind.Qualitative,
+            id: 'test-achievement-c',
             highlightRank: 3,
             title: '測試成果丙',
             summary: '丙的摘要。',
@@ -32,6 +38,7 @@ export function fakeSiteContent(): SiteContent {
           },
           {
             kind: AchievementKind.Qualitative,
+            id: 'test-achievement-a',
             highlightRank: 1,
             title: '測試成果甲',
             summary: '甲的摘要。',
@@ -43,6 +50,7 @@ export function fakeSiteContent(): SiteContent {
           },
           {
             kind: AchievementKind.Metric,
+            id: 'test-achievement-b',
             highlightRank: 2,
             title: '測試成果乙',
             summary: '乙的摘要。',
@@ -91,5 +99,46 @@ export function fakeSiteContent(): SiteContent {
       },
     ],
     education: [{ school: '測試大學', department: '測試學系', startYear: 2016, endYear: 2020 }],
+    // 帶數字的里程碑指向帶數字的「測試成果乙」，其他是定性里程碑。
+    growthStory: [
+      {
+        years: '2019–20',
+        title: '測試階段一',
+        story: '階段一的敘事。',
+        milestones: [
+          {
+            kind: MilestoneKind.Qualitative,
+            label: 'feat(test)',
+            summary: '階段一的定性里程碑',
+            date: '2019',
+          },
+        ],
+      },
+      {
+        years: '2024',
+        title: '測試階段二',
+        story: '階段二的敘事。',
+        milestones: [
+          {
+            kind: MilestoneKind.Metric,
+            label: 'perf(test)',
+            summary: '測試載入 20 秒 → 2 秒',
+            date: '2024-09',
+            achievementId: 'test-achievement-b',
+          },
+          {
+            kind: MilestoneKind.Qualitative,
+            label: 'docs(test)',
+            summary: '階段二的定性里程碑',
+            date: '2024-11',
+          },
+        ],
+      },
+    ],
+    workingPrinciples: [
+      { title: '測試原則一', detail: '原則一的說明。' },
+      { title: '測試原則二', detail: '原則二的說明。' },
+    ],
+    closing: '這是測試用的結尾。',
   };
 }

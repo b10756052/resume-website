@@ -1,0 +1,194 @@
+@use 'breakpoints';
+@use 'card';
+@use 'rail';
+@use 'typography';
+
+.section-title {
+  @include typography.headline;
+}
+
+/* 成長歷程：和工作經歷共用時間軌（src/styles/_rail.scss），節點、卡片上緣與里程碑標籤用同一個階段色。 */
+.rail {
+  list-style: none;
+  padding-left: 0;
+  @include rail.track;
+}
+
+.row {
+  @include rail.row;
+}
+
+.when {
+  @include rail.when;
+}
+
+.what {
+  @include rail.what;
+}
+
+/* 成長歷程卡：紙片卡，上緣一道 10px 階段色。 */
+.card {
+  transform: rotate(-1.2deg);
+  @include card.paper;
+}
+
+/* 紙片卡 mixin 會寫入 2px 墨框；上緣寫在另一條規則，才蓋得過它（mixin 內含 @media，宣告不能接在 include 後面）。 */
+.stage .card {
+  border-top: 10px solid var(--node);
+}
+
+h3 {
+  @include typography.title;
+  font-size: 22px;
+}
+
+.story {
+  margin-top: var(--space-xs);
+  max-width: 40em;
+}
+
+.milestones {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  border-top: 2px dashed var(--press-ink);
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    padding: 7px 0;
+    font-size: 15px;
+  }
+
+  small {
+    @include typography.label;
+    margin-left: 6px;
+    font-size: 12px;
+    color: var(--faded-ink);
+    white-space: nowrap;
+  }
+}
+
+/* 里程碑標籤：墨底米白字，左側 5px 階段色邊；字不直接放在橄欖等低對比色上（DESIGN.md 成長歷程里程碑標籤）。 */
+code {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--press-ink);
+  color: var(--paper-cream);
+  padding: 1px 7px;
+  border-left: 5px solid var(--node);
+}
+
+/* 階段色依序橄欖、鈷藍、梅紫、墨（現在最重）；節點形狀圓→方→三角，相鄰卡片交錯微歪。 */
+.stage {
+  &:nth-child(4n + 1) {
+    --node: var(--olive-moss);
+  }
+
+  &:nth-child(4n + 2) {
+    --node: var(--cobalt-pin);
+  }
+
+  &:nth-child(4n + 3) {
+    --node: var(--plum-press);
+  }
+
+  &:nth-child(4n) {
+    --node: var(--press-ink);
+  }
+
+  &:nth-child(3n + 1) .when {
+    @include rail.circle-node;
+  }
+
+  &:nth-child(3n) .when {
+    @include rail.triangle-node;
+  }
+
+  &:nth-child(even) .card {
+    transform: rotate(1deg);
+  }
+}
+
+/* 工作方式：標題是撞色貼紙，說明放在同一張紙片上（DESIGN.md 工作方式貼紙、The Paper Under Words Rule）。 */
+.principles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md) 28px;
+  transform: rotate(1deg);
+  @include card.paper;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  p {
+    margin-top: 12px;
+    max-width: 40em;
+  }
+}
+
+/* 貼紙底色與角度依位置輪替：芥末、米白、墨、鈷藍、米白、梅紫，各自歪 -3°～3°。 */
+.sticker {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border: 2px solid var(--press-ink);
+  box-shadow: 4px 4px 0 var(--press-ink);
+  background: var(--sticker);
+  color: var(--sticker-ink, var(--press-ink));
+  transform: rotate(var(--sticker-tilt));
+}
+
+.principles > li {
+  &:nth-child(6n + 1) {
+    --sticker: var(--mustard-marker);
+    --sticker-tilt: -3deg;
+  }
+
+  &:nth-child(6n + 2) {
+    --sticker: var(--paper-cream);
+    --sticker-tilt: 2deg;
+  }
+
+  &:nth-child(6n + 3) {
+    --sticker: var(--press-ink);
+    --sticker-ink: var(--paper-cream);
+    --sticker-tilt: -1deg;
+  }
+
+  &:nth-child(6n + 4) {
+    --sticker: var(--cobalt-pin);
+    --sticker-ink: var(--paper-cream);
+    --sticker-tilt: 3deg;
+  }
+
+  &:nth-child(6n + 5) {
+    --sticker: var(--paper-cream);
+    --sticker-tilt: -2deg;
+  }
+
+  &:nth-child(6n) {
+    --sticker: var(--plum-press);
+    --sticker-ink: var(--paper-cream);
+    --sticker-tilt: 1.5deg;
+  }
+}
+
+/* 結尾：「先深再廣」的前後呼應，紙片卡上的宋體段落配梅紫硬陰影。宋體只載入 900，不另外載入字重。 */
+.closing {
+  max-width: 30em;
+  margin-top: var(--space-lg);
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.1vw, 25px);
+  font-weight: 900;
+  line-height: 1.65;
+  transform: rotate(-1.2deg);
+  @include card.paper($shadow: 8px 8px 0 var(--plum-press));
+}

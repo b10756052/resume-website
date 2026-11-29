@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SITE_CONTENT } from '../content/site-content.token';
+import { AboutSection } from './about-section/about-section';
 import { CredentialsSection } from './credentials-section/credentials-section';
 import { ExperienceSection } from './experience-section/experience-section';
 import { ProjectsSection } from './projects-section/projects-section';
@@ -9,7 +10,14 @@ import { SkillsSection } from './skills-section/skills-section';
 @Component({
   selector: 'app-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ResumeHeader, ExperienceSection, ProjectsSection, SkillsSection, CredentialsSection],
+  imports: [
+    ResumeHeader,
+    ExperienceSection,
+    ProjectsSection,
+    SkillsSection,
+    CredentialsSection,
+    AboutSection,
+  ],
   template: `
     <main class="wrap">
       <app-resume-header [profile]="content.profile" />
@@ -19,6 +27,11 @@ import { SkillsSection } from './skills-section/skills-section';
       <app-credentials-section
         [certifications]="content.certifications"
         [education]="content.education"
+      />
+      <app-about-section
+        [growthStory]="content.growthStory"
+        [workingPrinciples]="content.workingPrinciples"
+        [closing]="content.closing"
       />
     </main>
   `,

@@ -1,4 +1,5 @@
 @use 'breakpoints';
+@use 'card';
 @use 'typography';
 
 h2 {
@@ -16,20 +17,13 @@ h2 {
   }
 }
 
-/* 作品卡：紙片、Paper lift 硬陰影，相鄰卡片交錯微歪（DESIGN.md Elevation、The Slight Tilt Rule）。 */
+/* 作品卡：紙片卡，相鄰卡片交錯微歪（DESIGN.md Elevation、The Slight Tilt Rule）。 */
 .card {
-  background: var(--paper-cream);
-  border: 2px solid var(--press-ink);
-  padding: 22px 26px;
-  box-shadow: 6px 6px 0 var(--press-ink);
   transform: rotate(-1.2deg);
+  @include card.paper;
 
   &:nth-child(even) {
     transform: rotate(1deg);
-  }
-
-  @media (max-width: breakpoints.$mobile-max) {
-    padding: 18px;
   }
 
   p {

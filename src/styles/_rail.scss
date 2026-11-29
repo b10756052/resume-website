@@ -1,0 +1,82 @@
+@use 'breakpoints';
+@use 'typography';
+
+// DESIGN.md Layout 的時間軌：工作經歷與成長歷程是同一種 rail。
+// 結構是「容器 > 列（.two）> 時間欄 + 內容」；節點與卡片底板的顏色由使用端在列上設定 --node。
+
+// 容器：左欄一條 2px 墨色直線。
+@mixin track {
+  position: relative;
+  padding-bottom: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--press-ink);
+  }
+}
+
+// 時間軌上的一列：節點上方約 40px。
+@mixin row {
+  padding-top: var(--space-lg);
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding-top: 34px;
+  }
+}
+
+// 時間欄：Label 字級的日期，左邊是 16px 方形節點（2px 墨框，填 --node）；圓形與三角形見下方。
+@mixin when {
+  @include typography.label;
+  position: relative;
+  padding-left: 32px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &::before {
+    background: var(--node);
+    border: 2px solid var(--press-ink);
+  }
+}
+
+// 內容欄：單欄時保留時間軌，內容縮排 32px。
+@mixin what {
+  min-width: 0;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding: 10px 0 0 32px;
+  }
+}
+
+// 圓形節點，套在時間欄上。
+@mixin circle-node {
+  &::before {
+    border-radius: 50%;
+  }
+}
+
+// 三角形節點，套在時間欄上。三角形沒辦法用 border 畫框：底層墨色三角當框，上層節點色三角內縮。
+@mixin triangle-node {
+  &::before {
+    border: 0;
+    background: var(--press-ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  &::after {
+    background: var(--node);
+    clip-path: polygon(50% 28%, 86% 88%, 14% 88%);
+  }
+}

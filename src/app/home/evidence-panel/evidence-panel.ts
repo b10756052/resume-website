@@ -12,8 +12,8 @@ import { DisclosureRow } from '../disclosure-row/disclosure-row';
 })
 export class EvidencePanel {
   readonly evidence = input.required<Evidence>();
-  /** 只用來組 `aria-controls` 的 id；亮點排序在全部成果中不重複，id 才不會撞。 */
-  readonly highlightRank = input.required<number>();
+  /** 只用來組 `aria-controls` 的 id；成果 id 在全部成果中不重複，id 才不會撞。 */
+  readonly achievementId = input.required<string>();
 
-  protected readonly panelId = computed(() => `evidence-${this.highlightRank()}`);
+  protected readonly panelId = computed(() => `evidence-${this.achievementId()}`);
 }
