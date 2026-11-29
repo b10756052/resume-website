@@ -3,6 +3,49 @@ export interface SiteContent {
   readonly profile: Profile;
   /** 資料順序不影響顯示：頁面依期間由新到舊排列。 */
   readonly experiences: readonly Experience[];
+  /** 陣列順序就是顯示順序；新增或移除一個作品只需要改這裡。 */
+  readonly projects: readonly Project[];
+  /** 每一層都要列；資料裡的順序不影響顯示，頁面依固定順序排列。 */
+  readonly skills: Readonly<Record<SkillTier, readonly string[]>>;
+  /** 陣列順序就是顯示順序。 */
+  readonly certifications: readonly Certification[];
+  /** 陣列順序就是顯示順序。 */
+  readonly education: readonly Education[];
+}
+
+/** 附官方驗證連結的證照，讓讀者自己確認真實且仍有效。 */
+export interface Certification {
+  readonly name: string;
+  /** 測驗代號，例如 `AI-102`；寫在票根的存根上。 */
+  readonly examCode: string;
+  /** `YYYY-MM`。 */
+  readonly earnedMonth: string;
+  /** `YYYY-MM`。 */
+  readonly expiresMonth: string;
+  /** 發證單位的官方驗證頁。 */
+  readonly verificationUrl: string;
+}
+
+export interface Education {
+  readonly school: string;
+  readonly department: string;
+  readonly startYear: number;
+  readonly endYear: number;
+}
+
+/** 技能分層，依熟練度區分深度與廣度。 */
+export enum SkillTier {
+  Core = 'core',
+  Familiar = 'familiar',
+  DevOpsAndTools = 'devops-and-tools',
+  Growing = 'growing',
+}
+
+/** 工作以外由本人建立、可以公開展示的東西；不是公司的專案。 */
+export interface Project {
+  readonly title: string;
+  /** 一兩句話說明它是什麼、展示了什麼。 */
+  readonly description: string;
 }
 
 /** 抬頭與列印版抬頭使用的基本資料。刻意不含地點與求職條件。 */

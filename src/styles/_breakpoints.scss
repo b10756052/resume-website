@@ -1,2 +1,4 @@
 // DESIGN.md 響應式：≤860px 改成單欄。media query 不能用 CSS 變數，斷點集中寫在這裡。
 $mobile-max: 860px;
+// ≤480px 技能改成單欄、證照票根的存根變窄。
+$narrow-max: 480px;

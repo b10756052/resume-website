@@ -1,0 +1,15 @@
+<section class="block two" aria-label="技能">
+  <h2 class="block-label">技能</h2>
+  <ul class="tiers">
+    @for (tier of tiers(); track tier.tier) {
+      <li>
+        <h3 class="tier-name" [attr.data-tier]="tier.tier">{{ tier.label }}</h3>
+        <ul class="chips">
+          @for (item of tier.items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </li>
+    }
+  </ul>
+</section>

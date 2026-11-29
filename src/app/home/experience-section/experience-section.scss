@@ -71,10 +71,7 @@
 }
 
 h2 {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(32px, 4vw, 46px);
-  line-height: 1.15;
+  @include typography.headline;
 }
 
 .role {
@@ -98,10 +95,7 @@ h2 {
 }
 
 h3 {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 24px;
-  line-height: 1.35;
+  @include typography.title;
 }
 
 .summary {

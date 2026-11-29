@@ -1,4 +1,4 @@
-import { AchievementKind, SiteContent } from '../app/content/content.model';
+import { AchievementKind, SiteContent, SkillTier } from '../app/content/content.model';
 
 /**
  * 路由測試用的假內容。刻意和真實內容不同，才能證明畫面上的字來自注入的內容。
@@ -68,5 +68,26 @@ export function fakeSiteContent(): SiteContent {
         ],
       },
     ],
+    projects: [
+      { title: '測試作品一', description: '作品一的說明。' },
+      { title: '測試作品二', description: '作品二的說明。' },
+    ],
+    // 鍵的順序刻意和固定順序相反，證明畫面依固定順序排列。
+    skills: {
+      [SkillTier.Growing]: ['測試延伸技能'],
+      [SkillTier.DevOpsAndTools]: ['測試工具甲', '測試工具乙'],
+      [SkillTier.Familiar]: ['測試熟悉技能'],
+      [SkillTier.Core]: ['測試主力甲', '測試主力乙'],
+    },
+    certifications: [
+      {
+        name: '測試雲端認證',
+        examCode: 'TS-900',
+        earnedMonth: '2024-05',
+        expiresMonth: '2026-05',
+        verificationUrl: 'https://example.com/verify/123',
+      },
+    ],
+    education: [{ school: '測試大學', department: '測試學系', startYear: 2016, endYear: 2020 }],
   };
 }

@@ -1,4 +1,4 @@
-import { AchievementKind, SiteContent } from './content.model';
+import { AchievementKind, SiteContent, SkillTier } from './content.model';
 
 // 內容只取自 notes/content/ 已確認的草稿，並遵守其去識別化規則（這個檔案會進公開 repo）。
 export const siteContent: SiteContent = {
@@ -125,5 +125,55 @@ export const siteContent: SiteContent = {
         },
       ],
     },
+  ],
+  // 案例研究連結在 ticket 10 加上；「看原始碼」連結等 repo 公開後在 ticket 12 加上。
+  // Agent skill 的 repo 維持私有，不附連結。
+  projects: [
+    {
+      title: '這個網站',
+      description:
+        '用 Angular 與 Signals 建置、和 AI Agent 協作完成的履歷網站；從規格、tickets、TDD 到 code review 的過程都留在 repo 裡。',
+    },
+    {
+      title: 'Frontend Development Workflow Skill',
+      description:
+        '把 AI Agent 開發 Angular 功能與修 Bug 的過程，變成有核准關卡、可驗證、可追溯的工程流程，已用在日常開發。',
+    },
+  ],
+  // 不列 NgRx、Tailwind（還沒實際用過）；後端只輕描淡寫，不作為主要定位。
+  skills: {
+    [SkillTier.Core]: [
+      'Angular（Standalone、Signals、變更偵測調校）',
+      'TypeScript',
+      '前端效能分析與優化',
+    ],
+    [SkillTier.Familiar]: [
+      'Ionic、Capacitor',
+      'PrimeNG',
+      'JointJS',
+      'App shell 與 plugin 模組架構',
+      '共用元件庫開發與發佈',
+    ],
+    [SkillTier.DevOpsAndTools]: [
+      'Azure Pipelines YAML',
+      'Git',
+      'Playwright',
+      'Claude Code、GitHub Copilot Agent mode',
+    ],
+    [SkillTier.Growing]: ['C# 後端（修正商業邏輯）', 'Chrome Built-in AI'],
+  },
+  // 到期前要在 Microsoft Learn 免費線上續證。
+  certifications: [
+    {
+      name: 'Microsoft Certified: Azure AI Engineer Associate',
+      examCode: 'AI-102',
+      earnedMonth: '2025-08',
+      expiresMonth: '2027-08',
+      verificationUrl:
+        'https://learn.microsoft.com/zh-tw/users/jaysu-5215/credentials/b1a6630caabe059f',
+    },
+  ],
+  education: [
+    { school: '國立屏東科技大學', department: '資訊管理系', startYear: 2018, endYear: 2022 },
   ],
 };

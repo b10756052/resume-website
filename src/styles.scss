@@ -1,4 +1,5 @@
 @use 'breakpoints';
+@use 'typography';
 
 /* 全站設計基礎，數值依 DESIGN.md（證據布告欄）。 */
 :root {
@@ -79,5 +80,20 @@ img {
 
   @media (max-width: breakpoints.$mobile-max) {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 工作經歷之後的一般區塊（作品、技能、證照與學歷…）：上方 72px，左欄放區塊標籤。 */
+.block {
+  padding-top: var(--space-xl);
+}
+
+.block-label {
+  @include typography.label;
+  padding-top: 10px;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding-top: 0;
+    margin-bottom: 10px;
   }
 }

@@ -1,0 +1,17 @@
+<!-- 作品清單完全由資料決定：一個作品都沒有時整個區塊不出現，不留空標題或「規劃中」的空位。 -->
+@if (projects().length > 0) {
+  <section class="block two" aria-label="作品">
+    <p class="block-label">作品</p>
+    <div>
+      <h2>工作以外做的東西</h2>
+      <div class="cards">
+        @for (project of projects(); track project.title) {
+          <article class="card">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+}

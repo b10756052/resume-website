@@ -42,3 +42,14 @@ describe('主頁路由：抬頭', () => {
     expect(page.querySelector('img, [role="img"]')).toBeNull();
   });
 });
+
+describe('主頁路由：區塊順序', () => {
+  it('依序是抬頭 → 工作經歷 → 作品 → 技能 → 證照與學歷', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const sections = Array.from(page.querySelectorAll('section[aria-label]'), (section) =>
+      section.getAttribute('aria-label'),
+    );
+    expect(sections).toEqual(['抬頭', '工作經歷', '作品', '技能', '證照與學歷']);
+  });
+});

@@ -1,0 +1,43 @@
+@use 'breakpoints';
+@use 'typography';
+
+h2 {
+  @include typography.headline;
+  margin-bottom: var(--space-md);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 作品卡：紙片、Paper lift 硬陰影，相鄰卡片交錯微歪（DESIGN.md Elevation、The Slight Tilt Rule）。 */
+.card {
+  background: var(--paper-cream);
+  border: 2px solid var(--press-ink);
+  padding: 22px 26px;
+  box-shadow: 6px 6px 0 var(--press-ink);
+  transform: rotate(-1.2deg);
+
+  &:nth-child(even) {
+    transform: rotate(1deg);
+  }
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding: 18px;
+  }
+
+  p {
+    margin-top: var(--space-xs);
+    max-width: 40em;
+  }
+}
+
+h3 {
+  @include typography.title;
+}

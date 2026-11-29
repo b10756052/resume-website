@@ -5,3 +5,19 @@
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+
+// DESIGN.md Typography 的 Headline：公司名稱與區塊大標。
+@mixin headline {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+// DESIGN.md Typography 的 Title：成果卡、作品卡的標題。
+@mixin title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.35;
+}
