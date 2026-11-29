@@ -21,9 +21,10 @@
 
 ## SCSS
 
+巢狀深度、`@import`、`&-suffix` 這類機械性規則由 `npm run lint`（stylelint）檢查，下面只列需要判斷的部分。
+
 - 設計 token（色彩、字體、間距）維持 `src/styles.scss` 的 CSS 變數，只有一份來源。media query 不能用 CSS 變數，所以斷點用 `src/styles/_breakpoints.scss` 的 SCSS 變數。
-- 重複出現的字級組合寫成 `src/styles/` 裡的 mixin（例如 `typography.label`），用 `@use` 引入，不用 `@import`。
-- 巢狀最多 2 層。`&` 只用來寫狀態、偽元素與變體（`&:hover`、`&::before`、`& + .chip`），不用 `&-suffix` 拼接 class 名稱。
+- 重複出現的字級組合寫成 `src/styles/` 裡的 mixin（例如 `typography.label`），用 `@use` 引入。
 - 斷點寫在對應的規則裡（巢狀 `@media`），不集中到檔案尾端。
 
 ## 硬性規則
