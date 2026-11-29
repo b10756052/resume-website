@@ -288,7 +288,12 @@ export const siteContent: SiteContent = {
     {
       title: 'AI 協作有護欄',
       detail:
-        '重複的事盡量自動化，例行切版、App 打包都改成按一下就跑完；交給 AI Agent 的開發也一樣，用規格、測試與核准關卡降低隨機性、確保正確，commit、push、deploy 由人決定。',
+        '交給 AI Agent 的開發，用規格、測試與核准關卡降低隨機性、確保正確；commit、push、deploy 由人決定。',
+    },
+    {
+      title: '重複的事交給自動化',
+      detail:
+        '例行切版、App 打包都改成按一下就跑完；不把時間耗在重複的手動步驟上，專心處理需要判斷的工作，產出效率也跟著提升。',
     },
     {
       title: '對程式碼龜毛',
