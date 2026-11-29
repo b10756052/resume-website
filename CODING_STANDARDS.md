@@ -19,6 +19,13 @@
 - template 只綁定已算好的值（signal、`computed`），計算放在 class。
 - 型別明確：用具名型別、`unknown` 加型別收窄，取代 `any`。
 
+## SCSS
+
+- 設計 token（色彩、字體、間距）維持 `src/styles.scss` 的 CSS 變數，只有一份來源。media query 不能用 CSS 變數，所以斷點用 `src/styles/_breakpoints.scss` 的 SCSS 變數。
+- 重複出現的字級組合寫成 `src/styles/` 裡的 mixin（例如 `typography.label`），用 `@use` 引入，不用 `@import`。
+- 巢狀最多 2 層。`&` 只用來寫狀態、偽元素與變體（`&:hover`、`&::before`、`& + .chip`），不用 `&-suffix` 拼接 class 名稱。
+- 斷點寫在對應的規則裡（巢狀 `@media`），不集中到檔案尾端。
+
 ## 硬性規則
 
 職責分三類：**分類篩選**、**資料轉換與組裝**（含訊息文字）、**副作用**（顯示訊息、更新狀態、停用或啟用控制項、導頁）。每條規則後的「自查」是對照 diff 的是非題，回答「是」且不是已同意的例外，就是違規。
