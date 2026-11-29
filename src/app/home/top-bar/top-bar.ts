@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Profile, Project } from '../../content/content.model';
 
 /** 主頁各區塊的錨點 id，和各區塊 template 上的 `id` 一致（路由測試檢查每個連結都找得到區塊）。 */
@@ -18,12 +26,16 @@ interface SectionLink {
 
 type SectionLinkView = SectionLink & { readonly href: string };
 
-/** sticky 頂欄：左側姓名，右側區塊導覽；手機導覽在 ticket 08 定案。 */
+/** sticky 頂欄：左側姓名，右側區塊導覽；手機（≤860px）把導覽收進「目錄」按鈕展開的目錄紙片。 */
 @Component({
   selector: 'app-top-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './top-bar.html',
   styleUrl: './top-bar.scss',
+  host: {
+    '(document:keydown.escape)': 'closeMenuByEscape()',
+    '(document:click)': 'closeMenuByOutsideClick($event)',
+  },
 })
 export class TopBar {
   /** 導覽順序和主頁區塊順序一致（抬頭不列）。 */
@@ -45,4 +57,40 @@ export class TopBar {
       (link) => link.id !== SectionId.Projects || this.projects().length > 0,
     ).map((link) => ({ ...link, href: `#${link.id}` })),
   );
+
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly menu = viewChild.required<ElementRef<HTMLElement>>('menu');
+
+  protected readonly menuOpen = signal(false);
+  protected readonly menuButtonLabel = computed(() => (this.menuOpen() ? '關閉' : '目錄'));
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  protected closeMenuByEscape(): void {
+    // 目錄沒展開時按 Esc 不該把焦點從別處搶到按鈕上。
+    if (!this.menuOpen()) {
+      return;
+    }
+    this.closeMenu();
+    this.menuButton().nativeElement.focus();
+  }
+
+  // 按鈕與目錄裡的點擊由它們自己處理（開合、點連結收合），這裡只管目錄以外的地方。
+  protected closeMenuByOutsideClick(event: MouseEvent): void {
+    const target = event.target;
+    if (
+      target instanceof Node &&
+      (this.menuButton().nativeElement.contains(target) ||
+        this.menu().nativeElement.contains(target))
+    ) {
+      return;
+    }
+    this.closeMenu();
+  }
 }

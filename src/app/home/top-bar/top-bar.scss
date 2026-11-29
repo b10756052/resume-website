@@ -8,8 +8,9 @@
   display: block;
 }
 
-/* 米色半透明加模糊，底部 2px 墨線（DESIGN.md Layout 頂欄）。 */
+/* 米色半透明加模糊，底部 2px 墨線（DESIGN.md Layout 頂欄）。手機的目錄紙片以它定位。 */
 .top {
+  position: relative;
   background: color-mix(in srgb, var(--corkboard-sand) 95%, transparent);
   backdrop-filter: blur(6px);
   border-bottom: 2px solid var(--press-ink);
@@ -30,28 +31,173 @@
   font-size: 17px;
 }
 
+/* 手機「目錄」按鈕（DESIGN.md Buttons（手機目錄））：桌機不出現。 */
+.menu-button {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: 0;
+  background: var(--press-ink);
+  color: var(--paper-cream);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--mustard-marker);
+
+  @media (max-width: breakpoints.$mobile-max) {
+    display: inline-flex;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.16s ease-out,
+      box-shadow 0.16s ease-out;
+  }
+
+  &[aria-expanded='true'] {
+    background: var(--cobalt-pin);
+    box-shadow: 3px 3px 0 var(--press-ink);
+  }
+}
+
+/* 三條線，展開時上下兩條轉成 ×、中間那條淡出。 */
+.menu-icon {
+  position: relative;
+  width: 16px;
+  height: 12px;
+
+  span {
+    position: absolute;
+    left: 0;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.16s ease-out,
+        opacity 0.16s ease-out;
+    }
+  }
+
+  span:nth-child(1) {
+    top: 0;
+  }
+
+  span:nth-child(2) {
+    top: 5px;
+  }
+
+  span:nth-child(3) {
+    top: 10px;
+  }
+}
+
+[aria-expanded='true'] .menu-icon {
+  span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  span:nth-child(2) {
+    opacity: 0;
+  }
+
+  span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+}
+
+/* 桌機是頂欄右側的一排連結；手機變成頂欄下方的目錄紙片（DESIGN.md 目錄紙片），
+   收合時 visibility: hidden，鍵盤也跳不進去。 */
 nav {
+  @media (max-width: breakpoints.$mobile-max) {
+    position: absolute;
+    /* .top 的定位框不含 2px 底線，底線之下再留 12px。 */
+    top: calc(100% + 2px + 12px);
+    left: 18px;
+    right: 18px;
+    background: var(--paper-cream);
+    border: 2px solid var(--press-ink);
+    box-shadow: 6px 6px 0 var(--press-ink);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px) rotate(-1.2deg);
+
+    &.open {
+      visibility: visible;
+      opacity: 1;
+      transform: rotate(-1.2deg);
+    }
+  }
+
+  /* 淡入並由上方 8px 滑到定位；收合時等淡出結束才切 visibility。 */
+  @media (max-width: breakpoints.$mobile-max) and (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.16s ease-out,
+      visibility 0s linear 0.16s;
+
+    &.open {
+      transition:
+        opacity 0.16s ease-out,
+        transform 0.16s ease-out,
+        visibility 0s;
+    }
+  }
+}
+
+nav ol {
   display: flex;
   align-items: center;
   gap: 18px;
+  padding: 0;
+  list-style: none;
   font-size: 14px;
 
-  /* 可點高度至少 44px；底線畫在文字下緣而不是 44px 的框底，hover 才出現。 */
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
+  @media (max-width: breakpoints.$mobile-max) {
+    display: block;
+    padding: 6px 0;
+    font-size: inherit;
+  }
+}
 
-    &:hover {
-      text-decoration-line: underline;
-    }
+nav li + li {
+  @media (max-width: breakpoints.$mobile-max) {
+    border-top: 1px solid var(--kraft-rule);
+  }
+}
 
-    /* 手機導覽的形式由 ticket 08 定案，先隱藏導覽連結。 */
-    @media (max-width: breakpoints.$mobile-max) {
-      display: none;
+/* 可點高度至少 44px（手機的目錄列 52px）；桌機的底線畫在文字下緣，hover 才出現。 */
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+
+  @media (max-width: breakpoints.$mobile-max) {
+    display: flex;
+    min-height: 52px;
+    padding: 0 20px;
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 20px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--corkboard-sand);
+      text-decoration-line: none;
     }
   }
 }

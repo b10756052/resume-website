@@ -1,10 +1,27 @@
 <header class="top">
   <div class="wrap bar">
     <span class="me">{{ profile().name }} {{ profile().englishName }}</span>
-    <nav aria-label="區塊">
-      @for (link of links(); track link.id) {
-        <a [href]="link.href">{{ link.label }}</a>
-      }
+    <!-- 只在手機出現；原生 button，Enter 與空白鍵就能開合。 -->
+    <button
+      #menuButton
+      type="button"
+      class="menu-button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="section-menu"
+      (click)="toggleMenu()"
+    >
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      {{ menuButtonLabel() }}
+    </button>
+    <!-- 桌機是一排連結，手機是按鈕展開的目錄紙片：同一份連結清單，只換樣式。 -->
+    <nav #menu id="section-menu" aria-label="區塊" [class.open]="menuOpen()">
+      <ol>
+        @for (link of links(); track link.id) {
+          <li>
+            <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+          </li>
+        }
+      </ol>
     </nav>
   </div>
 </header>

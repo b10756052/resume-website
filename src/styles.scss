@@ -32,6 +32,11 @@
 /* 錨點跳轉（導覽、里程碑連到成果）後，目標不被 sticky 頂欄遮住。 */
 html {
   scroll-padding-top: calc(var(--top-bar-height) + var(--space-sm));
+
+  /* 錨點跳轉順滑捲動；偏好減少動態效果時直接跳轉。 */
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 *,
