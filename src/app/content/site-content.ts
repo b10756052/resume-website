@@ -147,7 +147,7 @@ export const siteContent: SiteContent = {
     {
       title: 'Frontend Development Workflow Skill',
       description:
-        '把 AI Agent 開發 Angular 功能與修 Bug 的過程，變成有核准關卡、可驗證、可追溯的工程流程，已用在日常開發。',
+        '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 必須照著走的關卡：先調查並分清前後端責任，規格與實作計畫都經人核准才動程式，實作前先讀完團隊的程式規範，交付時附自查與審查報告。Agent 的產出因此穩定、可審查，已用在日常的 Story 與 Bug 開發。',
     },
   ],
   // 不列 NgRx、Tailwind（還沒實際用過）；後端只輕描淡寫，不作為主要定位。
@@ -161,13 +161,14 @@ export const siteContent: SiteContent = {
       'Ionic、Capacitor',
       'PrimeNG',
       'JointJS',
-      'App shell 與 plugin 模組架構',
-      '共用元件庫開發與發佈',
+      'RxJS（資料流整合）',
+      '單元測試與 TDD',
     ],
     [SkillTier.DevOpsAndTools]: [
       'Azure Pipelines YAML',
       'Git',
       'Claude Code、GitHub Copilot Agent mode',
+      'AI Agent 工作流設計',
     ],
     [SkillTier.Growing]: ['C# 後端（修正商業邏輯）'],
   },
@@ -280,29 +281,23 @@ export const siteContent: SiteContent = {
   workingPrinciples: [
     {
       title: '用證據說話',
-      detail: '先量測再優化：說清楚瓶頸與指標，優化後用同樣的方式比較前後差異。',
-    },
-    {
-      title: '最小且正確',
-      detail: '不重複保存可推導的資料，不為了抽象而抽象，改共用程式時顧及向下相容。',
-    },
-    {
-      title: '以官方文件與原始碼為依據',
-      detail: '技術判斷以官方文件、release notes 與原始碼為準，不憑印象。',
-    },
-    {
-      title: '不為了共用而共用',
-      detail: '日期選擇在全站表單大量出現、各場景需求一致，確認有共用價值才抽成共用日期元件。',
-    },
-    {
-      title: '把經驗變成文件',
-      detail: '把機制說明、本機環境指南與規則寫成文件，讓團隊少走冤枉路。',
+      detail:
+        '先量測再優化：說清楚瓶頸與指標，優化後用同樣的方式比較前後差異；技術判斷以官方文件、release notes 與原始碼為準，不憑印象。',
     },
     {
       title: 'AI 協作有護欄',
       detail: '用規格、測試與核准節點約束 Agent，降低產出的隨機性；commit、push、deploy 由人決定。',
     },
+    {
+      title: '對程式碼龜毛',
+      detail:
+        '在意可讀性、職責清楚與低耦合：一個方法只做一件事，不為了抽象而抽象，改共用程式維持向下相容；Code Review 時具體指出，也把這套標準寫進 Agent 的關卡，讓 AI 的產出一樣守規矩。',
+    },
+    {
+      title: '把經驗變成文件',
+      detail: '把機制說明、本機環境指南與規則寫成文件，讓團隊少走冤枉路。',
+    },
   ],
   closing:
-    '2023 年求職時，我寫下「先深再廣」：先把前端練到精熟，再往後端延伸。現在前端已經能主導效能與架構，也開始處理後端，正在兌現當年的計畫。',
+    '2023 年求職時，我寫下「先深再廣」：先把前端練到精熟，再往後端延伸。現在前端已經能主導效能與架構，也開始處理後端，持續往當初的方向前進。',
 };
