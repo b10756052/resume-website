@@ -89,8 +89,7 @@ export const siteContent: SiteContent = {
           evidence: {
             condition:
               'App 專案日常開發：修改程式碼後，從開始建置到壓縮完成、可以在模擬器或實機載入',
-            method:
-              '本機開發環境，用碼錶實際計時；原本是每次刪除建置結果、從頭完整建置再壓縮，改寫後是 watch 增量建置加自動壓縮',
+            method: '本機開發環境，用碼錶實際計時',
           },
         },
         {
@@ -155,7 +154,7 @@ export const siteContent: SiteContent = {
   skills: {
     [SkillTier.Core]: [
       'Angular（Standalone、Signals、變更偵測調校）',
-      'TypeScript',
+      'TypeScript（嚴格型別）',
       '前端效能分析與優化',
     ],
     [SkillTier.Familiar]: [
@@ -168,10 +167,9 @@ export const siteContent: SiteContent = {
     [SkillTier.DevOpsAndTools]: [
       'Azure Pipelines YAML',
       'Git',
-      'Playwright',
       'Claude Code、GitHub Copilot Agent mode',
     ],
-    [SkillTier.Growing]: ['C# 後端（修正商業邏輯）', 'Chrome Built-in AI'],
+    [SkillTier.Growing]: ['C# 後端（修正商業邏輯）'],
   },
   // 到期前要在 Microsoft Learn 免費線上續證。
   certifications: [
@@ -206,7 +204,7 @@ export const siteContent: SiteContent = {
     {
       years: '2023–24',
       title: '站穩腳步',
-      story: '在流程、訂單、文件控管等企業應用中累積 Angular 實戰經驗。',
+      story: '在流程、文件控管等企業應用中累積 Angular 實戰經驗。',
       milestones: [
         {
           kind: MilestoneKind.Qualitative,
@@ -220,7 +218,7 @@ export const siteContent: SiteContent = {
       years: '2025',
       title: '從完成任務到承擔責任',
       story:
-        '開始負責相對複雜的流程與表單起單功能；從被指導的角色變成協助夥伴、負責新人教育訓練，也把關鍵機制寫成文件，降低團隊的交接成本。',
+        '開始負責相對複雜的流程與表單起單功能；也開始從被指導的角色轉為協助夥伴，負責新人教育訓練，並把關鍵機制寫成文件，降低團隊的交接成本。',
       milestones: [
         {
           kind: MilestoneKind.Qualitative,
@@ -246,7 +244,7 @@ export const siteContent: SiteContent = {
       years: '2026',
       title: '從穩定交付到創造長期價值',
       story:
-        '日常功能已能穩定交付後，我開始主動找出專案的核心痛點，不再只做被指派的需求；也透過 Code Review 與開發協助，把經驗傳給新人與初階工程師，從被引導的人慢慢變成引導者。',
+        '日常功能已能穩定交付後，我開始主動找出專案的核心痛點，不再只做被指派的需求；協助新人與初階工程師也成了固定承擔的責任，透過 Code Review 與開發協助把經驗傳下去。',
       // 2026 以月份呈現（衝刺約 3 週推算）。
       milestones: [
         {
@@ -281,8 +279,8 @@ export const siteContent: SiteContent = {
   ],
   workingPrinciples: [
     {
-      title: '先量測再優化',
-      detail: '先說清楚瓶頸與指標，優化後用同樣的方式比較前後差異。',
+      title: '用證據說話',
+      detail: '先量測再優化：說清楚瓶頸與指標，優化後用同樣的方式比較前後差異。',
     },
     {
       title: '最小且正確',
@@ -301,8 +299,8 @@ export const siteContent: SiteContent = {
       detail: '把機制說明、本機環境指南與規則寫成文件，讓團隊少走冤枉路。',
     },
     {
-      title: 'AI 協作有核准節點',
-      detail: '先形成規格共識、經核准再實作，commit、push、deploy 由人決定。',
+      title: 'AI 協作有護欄',
+      detail: '用規格、測試與核准節點約束 Agent，降低產出的隨機性；commit、push、deploy 由人決定。',
     },
   ],
   closing:

@@ -53,12 +53,19 @@ h3 {
   margin-top: 12px;
   border-top: 2px dashed var(--press-ink);
 
+  /* 標籤在左、摘要在右；手機寬度不夠，標籤改放在摘要上方。 */
   li {
     display: flex;
     gap: 12px;
     align-items: baseline;
     padding: 7px 0;
     font-size: 15px;
+
+    @media (max-width: breakpoints.$mobile-max) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
   }
 
   small {
