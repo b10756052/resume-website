@@ -52,10 +52,10 @@ export const siteContent: SiteContent = {
           period: '2026-09～11',
           metrics: [
             {
-              label: '每衝刺的人工投入',
+              label: '每次切版的人工投入',
               before: '約 60 分鐘',
               after: { value: '0', unit: '分鐘' },
-              change: '每衝刺省下約 1 小時人力',
+              change: '每次切版省下約 1 小時人力',
             },
           ],
           evidence: {
