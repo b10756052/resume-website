@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T00:00:00+08:00",
+  "generatedAt": "2026-11-29T09:40:00+08:00",
   "title": "Design System: 蘇志傑 Jay Su 履歷網站",
   "extensions": {
     "colorMeta": {
@@ -25,7 +25,7 @@
     },
     "shadows": [
       { "name": "paper-lift", "value": "6px 6px 0 #1E1B18", "purpose": "成果卡、作品卡、成長歷程卡。" },
-      { "name": "pinned-backdrop", "value": "6px 6px 0 #1E1B18, -9px -8px 0 var(--node-color)", "purpose": "工作經歷的成果卡；底板色和時間軌節點同色。" },
+      { "name": "pinned-backdrop", "value": "6px 6px 0 #1E1B18, -9px -8px 0 var(--node)", "purpose": "工作經歷的成果卡；底板色和時間軌節點同色。" },
       { "name": "tag-lift", "value": "5px 5px 0 #1E1B18", "purpose": "標價籤、定位語卡。" },
       { "name": "sticker-lift", "value": "4px 4px 0 #1E1B18", "purpose": "工作方式貼紙。" },
       { "name": "button-offset", "value": "3px 3px 0 #E2A824", "purpose": "30 秒模式按鈕；開啟時改成墨色。" },
