@@ -10,7 +10,7 @@ interface ExperienceView extends Experience {
   selector: 'app-experience-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience-section.html',
-  styleUrl: './experience-section.css',
+  styleUrl: './experience-section.scss',
 })
 export class ExperienceSection {
   readonly experiences = input.required<readonly Experience[]>();

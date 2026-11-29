@@ -5,7 +5,7 @@ import { Profile } from '../../content/content.model';
   selector: 'app-resume-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './resume-header.html',
-  styleUrl: './resume-header.css',
+  styleUrl: './resume-header.scss',
 })
 export class ResumeHeader {
   readonly profile = input.required<Profile>();

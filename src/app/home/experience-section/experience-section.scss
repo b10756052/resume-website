@@ -1,0 +1,183 @@
+@use 'breakpoints';
+@use 'typography';
+
+/* 時間軌：左欄一條 2px 墨色直線，節點和右側卡片底板同色（DESIGN.md Layout、時間軌節點）。 */
+.rail {
+  position: relative;
+  padding-bottom: 12px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--press-ink);
+  }
+}
+
+.achievements {
+  list-style: none;
+  padding: 0;
+}
+
+/* --node 是節點與卡片底板的顏色；工作經歷起點維持墨色，成果列的顏色見下方 .achievement。 */
+.row {
+  --node: var(--press-ink);
+  padding-top: var(--space-lg);
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding-top: 34px;
+  }
+}
+
+.when {
+  @include typography.label;
+  position: relative;
+  padding-left: 32px;
+
+  /* 節點：16px 方形，2px 墨框；圓形與三角形見下方 .achievement。 */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &::before {
+    background: var(--node);
+    border: 2px solid var(--press-ink);
+  }
+
+  small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--faded-ink);
+  }
+}
+
+.what {
+  min-width: 0;
+
+  /* 單欄時保留時間軌，卡片縮排 32px。 */
+  @media (max-width: breakpoints.$mobile-max) {
+    padding: 10px 0 0 32px;
+  }
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.15;
+}
+
+.role {
+  @include typography.label;
+  margin-top: 6px;
+}
+
+/* 成果卡：紙片、硬陰影，左上墊一塊和節點同色的底板。 */
+.card {
+  background: var(--paper-cream);
+  border: 2px solid var(--press-ink);
+  padding: 22px 26px;
+  box-shadow:
+    6px 6px 0 var(--press-ink),
+    -9px -8px 0 var(--node);
+  transform: rotate(-1.2deg);
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding: 18px;
+  }
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.summary {
+  margin-top: var(--space-xs);
+  max-width: 40em;
+}
+
+.talks {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  border-top: 2px dashed var(--press-ink);
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--kraft-rule);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @media (max-width: breakpoints.$mobile-max) {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  small {
+    @include typography.label;
+    flex: none;
+    color: var(--faded-ink);
+
+    @media (max-width: breakpoints.$mobile-max) {
+      flex: initial;
+    }
+  }
+}
+
+/* 成果依位置輪替：節點顏色鈷藍→芥末→橄欖→梅紫，形狀方→圓→三角，相鄰卡片交錯微歪。 */
+.achievement {
+  &:nth-child(4n + 1) {
+    --node: var(--cobalt-pin);
+  }
+
+  &:nth-child(4n + 2) {
+    --node: var(--mustard-marker);
+  }
+
+  &:nth-child(4n + 3) {
+    --node: var(--olive-moss);
+  }
+
+  &:nth-child(4n) {
+    --node: var(--plum-press);
+  }
+
+  &:nth-child(3n + 2) .when::before {
+    border-radius: 50%;
+  }
+
+  /* 三角形沒辦法用 border 畫框：底層墨色三角當框，上層節點色三角內縮。 */
+  &:nth-child(3n) .when::before {
+    border: 0;
+    background: var(--press-ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  &:nth-child(3n) .when::after {
+    background: var(--node);
+    clip-path: polygon(50% 28%, 86% 88%, 14% 88%);
+  }
+
+  &:nth-child(even) .card {
+    transform: rotate(1deg);
+  }
+}

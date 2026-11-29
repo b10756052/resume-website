@@ -1,0 +1,7 @@
+// DESIGN.md Typography 的 Label：時間欄日期、區塊標籤、職稱、聯絡資訊共用。
+@mixin label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

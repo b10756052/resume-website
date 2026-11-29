@@ -1,3 +1,5 @@
+@use 'breakpoints';
+
 /* 全站設計基礎，數值依 DESIGN.md（證據布告欄）。 */
 :root {
   --corkboard-sand: #ebe1cb;
@@ -63,6 +65,10 @@ img {
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 44px;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    padding: 0 18px;
+  }
 }
 
 /* 每個區塊共用的兩欄骨架：左 22% 放時間或區塊標籤，右欄放內容。 */
@@ -70,14 +76,8 @@ img {
   display: grid;
   grid-template-columns: 22% minmax(0, 1fr);
   column-gap: var(--space-lg);
-}
 
-@media (max-width: 860px) {
-  .wrap {
-    padding: 0 18px;
-  }
-
-  .two {
+  @media (max-width: breakpoints.$mobile-max) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
