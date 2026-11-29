@@ -1,4 +1,4 @@
-import { SiteContent } from '../app/content/content.model';
+import { AchievementKind, SiteContent } from '../app/content/content.model';
 
 /**
  * 路由測試用的假內容。刻意和真實內容不同，才能證明畫面上的字來自注入的內容。
@@ -19,10 +19,17 @@ export function fakeSiteContent(): SiteContent {
         company: '測試科技',
         title: '測試用職稱',
         startMonth: '2024-03',
-        // 陣列順序刻意和亮點排序不同，證明畫面依亮點排序排列。
+        // 陣列順序刻意和亮點排序不同，證明畫面依亮點排序排列；帶數字（乙）與定性成果混排。
         achievements: [
-          { highlightRank: 3, title: '測試成果丙', summary: '丙的摘要。', period: '2025-01' },
           {
+            kind: AchievementKind.Qualitative,
+            highlightRank: 3,
+            title: '測試成果丙',
+            summary: '丙的摘要。',
+            period: '2025-01',
+          },
+          {
+            kind: AchievementKind.Qualitative,
             highlightRank: 1,
             title: '測試成果甲',
             summary: '甲的摘要。',
@@ -32,7 +39,32 @@ export function fakeSiteContent(): SiteContent {
               { title: '測試演講二', venue: '測試讀書會', date: '2025-04' },
             ],
           },
-          { highlightRank: 2, title: '測試成果乙', summary: '乙的摘要。', period: '2024-09' },
+          {
+            kind: AchievementKind.Metric,
+            highlightRank: 2,
+            title: '測試成果乙',
+            summary: '乙的摘要。',
+            period: '2024-09',
+            metrics: [
+              {
+                label: '測試載入',
+                before: '20 秒',
+                after: { value: '2', unit: '秒' },
+                change: '縮短約 90%',
+              },
+              {
+                label: '測試互動',
+                before: '900 毫秒',
+                after: { value: '90', unit: '毫秒' },
+                change: '縮短約 90%',
+              },
+            ],
+            evidence: {
+              condition: '測試用條件：1,000 筆資料',
+              method: '測試用量測方式',
+              scope: '測試用本人負責範圍',
+            },
+          },
         ],
       },
     ],

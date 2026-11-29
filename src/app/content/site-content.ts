@@ -1,4 +1,4 @@
-import { SiteContent } from './content.model';
+import { AchievementKind, SiteContent } from './content.model';
 
 // 內容只取自 notes/content/ 已確認的草稿，並遵守其去識別化規則（這個檔案會進公開 repo）。
 export const siteContent: SiteContent = {
@@ -16,10 +16,79 @@ export const siteContent: SiteContent = {
       company: '一等一科技',
       title: 'Angular 前端工程師',
       startMonth: '2023-08',
-      // 亮點排序 1～3 留給帶數字的成果（行事曆效能、切版自動化、App 打包），見 ticket 04。
       // 共用日期元件不列為成果，只在「工作方式」當例證。
       achievements: [
         {
+          kind: AchievementKind.Metric,
+          highlightRank: 1,
+          title: '行事曆效能優化與重構',
+          summary: '2,100 筆行程的行事曆，打開不用再等 15 秒；點日期格子也不再卡頓。',
+          period: '2026-04～06',
+          metrics: [
+            {
+              label: '初始載入',
+              before: '15 秒',
+              after: { value: '0.5', unit: '秒' },
+              change: '縮短約 96%',
+            },
+            {
+              label: '點選日期的回應',
+              before: '1.75 秒',
+              after: { value: '240', unit: '毫秒' },
+              change: '縮短約 86%',
+            },
+          ],
+          evidence: {
+            condition: '初始載入約 2,100 筆行程（約 70 筆 × 31 天）；互動約 3,100 筆行程',
+            method: '正式產品環境，DevTools Performance；Chrome、Edge、Firefox 都能重現',
+            scope: '兩個階段都由本人獨立完成：找出瓶頸、修正並量測',
+          },
+        },
+        {
+          kind: AchievementKind.Metric,
+          highlightRank: 2,
+          title: '共用套件切版流程自動化',
+          summary: '原本要有人盯著約 60 分鐘的例行切版，現在按一下就在背景跑完。',
+          period: '2026-09～11',
+          metrics: [
+            {
+              label: '每衝刺的人工投入',
+              before: '約 60 分鐘',
+              after: { value: '0', unit: '分鐘' },
+              change: '每衝刺省下約 1 小時人力',
+            },
+          ],
+          evidence: {
+            condition: '每個衝刺固定執行的「開發 → 測試」切版',
+            method: '對照手動流程與 pipeline 的人工投入；pipeline 在背景執行約 30 分鐘',
+            scope: '本人設計並實作 pipeline',
+          },
+        },
+        {
+          kind: AchievementKind.Metric,
+          highlightRank: 3,
+          title: 'App 開發的打包流程自動化',
+          summary:
+            '在 App 專案開發時，每改一次程式碼都要等重新打包才看得到效果。改寫成 watch 增量建置加自動壓縮後，改碼到看見結果的等待約減半，提升整個前端團隊的開發效率；列入團隊 OKR 成果。',
+          period: '2026-02',
+          metrics: [
+            {
+              label: '每次改碼後的建置＋壓縮',
+              before: '約 1 分鐘以上',
+              after: { value: '25–30', unit: '秒' },
+              change: '等待約減半',
+            },
+          ],
+          evidence: {
+            condition:
+              'App 專案日常開發：修改程式碼後，從開始建置到壓縮完成、可以在模擬器或實機載入',
+            method:
+              '本機開發環境，用碼錶實際計時；原本是每次刪除建置結果、從頭完整建置再壓縮，改寫後是 watch 增量建置加自動壓縮',
+            scope: '本人重寫整套流程',
+          },
+        },
+        {
+          kind: AchievementKind.Qualitative,
           highlightRank: 4,
           title: '架構整合與程式碼品質',
           summary:
@@ -27,6 +96,7 @@ export const siteContent: SiteContent = {
           period: '2026-07～09',
         },
         {
+          kind: AchievementKind.Qualitative,
           highlightRank: 5,
           title: '知識分享與團隊影響力',
           summary:
@@ -48,6 +118,7 @@ export const siteContent: SiteContent = {
           ],
         },
         {
+          kind: AchievementKind.Qualitative,
           highlightRank: 6,
           title: '往後端延伸',
           summary: '開始處理後端議題，以 C# 修正商業邏輯為主，並建好本機後端整合環境。',

@@ -1,4 +1,6 @@
-import { Experience } from '../../content/content.model';
+import { ApplicationRef } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { AchievementKind, Experience } from '../../content/content.model';
 import { fakeSiteContent } from '../../../testing/fake-site-content';
 import { openRoute } from '../../../testing/open-route';
 
@@ -35,7 +37,15 @@ describe('主頁路由：工作經歷', () => {
       title: '舊職稱',
       startMonth: '2021-01',
       endMonth: '2024-02',
-      achievements: [{ highlightRank: 9, title: '舊公司的成果', summary: '舊摘要。', period: '2022' }],
+      achievements: [
+        {
+          kind: AchievementKind.Qualitative,
+          highlightRank: 9,
+          title: '舊公司的成果',
+          summary: '舊摘要。',
+          period: '2022',
+        },
+      ],
     };
     const page = await openRoute('/', { ...content, experiences: [earlier, ...content.experiences] });
 
@@ -68,5 +78,96 @@ describe('主頁路由：工作經歷', () => {
     for (const other of others) {
       expect(other?.querySelector('ul')).toBeNull();
     }
+  });
+});
+
+describe('主頁路由：帶數字的成果與證據', () => {
+  function achievementCard(page: HTMLElement, title: string): HTMLElement {
+    const heading = Array.from(page.querySelectorAll('h3')).find(
+      (element) => element.textContent?.trim() === title,
+    );
+    const card = heading?.closest<HTMLElement>('li');
+    if (!card) {
+      throw new Error(`找不到成果「${title}」`);
+    }
+    return card;
+  }
+
+  function evidenceButton(card: HTMLElement): HTMLButtonElement | null {
+    return (
+      Array.from(card.querySelectorAll('button')).find(
+        (button) => button.textContent?.trim() === '證據',
+      ) ?? null
+    );
+  }
+
+  // zoneless：點擊後要等變更偵測跑完，畫面才會更新。
+  async function settle(): Promise<void> {
+    await TestBed.inject(ApplicationRef).whenStable();
+  }
+
+  it('帶數字的成果顯示每一組標價籤（優化前 → 優化後與幅度）與證據標籤', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const card = achievementCard(page, '測試成果乙');
+    const tags = Array.from(card.querySelectorAll('.price-tag'), (tag) => tag.textContent ?? '');
+    expect(tags).toHaveLength(2);
+    expect(tags[0]).toContain('測試載入');
+    expect(tags[0]).toContain('20 秒');
+    expect(tags[0]).toContain('2秒');
+    expect(tags[0]).toContain('縮短約 90%');
+    expect(tags[1]).toContain('測試互動');
+    expect(tags[1]).toContain('90毫秒');
+    expect(evidenceButton(card)).not.toBeNull();
+  });
+
+  it('定性成果沒有標價籤，也沒有證據標籤', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    for (const title of ['測試成果甲', '測試成果丙']) {
+      const card = achievementCard(page, title);
+      expect(card.querySelector('.price-tag')).toBeNull();
+      expect(evidenceButton(card)).toBeNull();
+    }
+  });
+
+  it('證據預設收合，點擊後展開顯示條件、量測方式與本人負責，再點一次收合', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const button = evidenceButton(achievementCard(page, '測試成果乙'));
+    const panel = page.querySelector<HTMLElement>(`#${button?.getAttribute('aria-controls')}`);
+    expect(panel).not.toBeNull();
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    expect(panel?.hidden).toBe(true);
+
+    button?.click();
+    await settle();
+    expect(button?.getAttribute('aria-expanded')).toBe('true');
+    expect(panel?.hidden).toBe(false);
+    expect(panel?.textContent).toContain('測試用條件：1,000 筆資料');
+    expect(panel?.textContent).toContain('測試用量測方式');
+    expect(panel?.textContent).toContain('測試用本人負責範圍');
+
+    button?.click();
+    await settle();
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    expect(panel?.hidden).toBe(true);
+  });
+
+  it('證據標籤是原生按鈕，鍵盤（Enter、空白鍵）可以操作', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const button = evidenceButton(achievementCard(page, '測試成果乙'));
+    expect(button?.tagName).toBe('BUTTON');
+    expect(button?.type).toBe('button');
+    expect(button?.disabled).toBe(false);
+  });
+
+  it('帶數字與定性成果混排時，仍依亮點排序', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const titles = textsOf(experienceArticles(page)[0], 'h3');
+    expect(titles).toEqual(['測試成果甲', '測試成果乙', '測試成果丙']);
+    expect(achievementCard(page, '測試成果乙').querySelector('.price-tag')).not.toBeNull();
   });
 });

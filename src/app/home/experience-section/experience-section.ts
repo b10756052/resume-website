@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Achievement, Experience } from '../../content/content.model';
+import { Achievement, AchievementKind, Experience } from '../../content/content.model';
+import { EvidencePanel } from '../evidence-panel/evidence-panel';
 
 /** 畫面用的工作經歷：成果已依亮點排序，期間已組成顯示文字。 */
 interface ExperienceView extends Experience {
@@ -9,11 +10,15 @@ interface ExperienceView extends Experience {
 @Component({
   selector: 'app-experience-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [EvidencePanel],
   templateUrl: './experience-section.html',
   styleUrl: './experience-section.scss',
 })
 export class ExperienceSection {
   readonly experiences = input.required<readonly Experience[]>();
+
+  /** template 依成果種類決定要不要顯示標價籤與證據。 */
+  protected readonly AchievementKind = AchievementKind;
 
   protected readonly experienceViews = computed(() =>
     this.sortByNewest(this.experiences()).map((experience) => this.toView(experience)),

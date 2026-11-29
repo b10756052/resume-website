@@ -36,9 +36,63 @@ export interface Experience {
   readonly achievements: readonly Achievement[];
 }
 
-/** 在某段工作經歷中達成的貢獻。目前只有定性成果；帶數字的成果與證據見 ticket 04。 */
-export interface Achievement {
-  /** 亮點排序：數字越小越前面，決定成果在工作經歷內的顯示順序。 */
+/** 成果的種類：帶數字的成果必須附證據，定性成果不能有數字。 */
+export enum AchievementKind {
+  Metric = 'metric',
+  Qualitative = 'qualitative',
+}
+
+/**
+ * 在某段工作經歷中達成的貢獻。用 discriminated union 表達「沒有證據就不能有數字」：
+ * 帶數字的成果少了證據、或定性成果帶了數字，都會編譯失敗（見 content.model.spec.ts）。
+ */
+export type Achievement = MetricAchievement | QualitativeAchievement;
+
+/** 有數字、附證據的成果；畫面上顯示標價籤與證據標籤。 */
+export interface MetricAchievement extends AchievementBase {
+  readonly kind: AchievementKind.Metric;
+  /** 至少一組；一項成果可以有多組數字（例如行事曆的初始載入與互動）。 */
+  readonly metrics: readonly [Metric, ...Metric[]];
+  readonly evidence: Evidence;
+}
+
+/** 只有文字描述的成果；欄位設成 `never`，帶了數字或證據就編譯失敗。 */
+export interface QualitativeAchievement extends AchievementBase {
+  readonly kind: AchievementKind.Qualitative;
+  readonly metrics?: never;
+  readonly evidence?: never;
+}
+
+/** 標價籤上的一組數字：優化前 → 優化後與幅度。 */
+export interface Metric {
+  /** 例如「初始載入」。 */
+  readonly label: string;
+  /** 例如「約 1 分鐘以上」。 */
+  readonly before: string;
+  /** 優化後的數字用 Bungee 顯示，它只排得了數字，所以數值和單位分開存。 */
+  readonly after: MetricValue;
+  /** 幅度，例如「縮短約 96%」「每衝刺省下約 1 小時人力」。 */
+  readonly change: string;
+}
+
+export interface MetricValue {
+  /** 只放數字與標點；Bungee 沒有全形「～」，範圍用「–」，例如 `25–30`。 */
+  readonly value: string;
+  /** 例如「秒」「毫秒」「分鐘」，用宋體顯示。 */
+  readonly unit: string;
+}
+
+/** 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。 */
+export interface Evidence {
+  /** 資料量或測試條件。 */
+  readonly condition: string;
+  readonly method: string;
+  /** 本人負責的範圍，與團隊貢獻的界線。 */
+  readonly scope: string;
+}
+
+interface AchievementBase {
+  /** 亮點排序：數字越小越前面，決定成果在工作經歷內的顯示順序；在全部成果中不重複。 */
   readonly highlightRank: number;
   readonly title: string;
   /** 白話的結果摘要，顯示在標題下方。 */

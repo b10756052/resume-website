@@ -1,0 +1,62 @@
+/* 證據展開列（DESIGN.md Components）：2px 墨色虛線開頭，列高 46px，列首 14px 芥末方塊，展開時變墨色。 */
+:host {
+  display: block;
+  margin-top: 16px;
+  border-top: 2px dashed var(--press-ink);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  color: var(--press-ink);
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background: var(--mustard-marker);
+    border: 2px solid var(--press-ink);
+  }
+
+  /* 「＋／－」只是視覺提示，替代文字留空，讀屏只讀 aria-expanded。 */
+  &::after {
+    content: '＋' / '';
+    margin-left: auto;
+    font-weight: 400;
+  }
+
+  &[aria-expanded='true']::before {
+    background: var(--press-ink);
+  }
+
+  &[aria-expanded='true']::after {
+    content: '－' / '';
+  }
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 6px 14px;
+  padding: 2px 0 14px;
+  font-size: 15px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+dt {
+  font-weight: 700;
+}

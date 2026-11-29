@@ -17,8 +17,38 @@
             <p class="when">{{ achievement.period }}</p>
             <div class="what">
               <div class="card">
-                <h3>{{ achievement.title }}</h3>
-                <p class="summary">{{ achievement.summary }}</p>
+                <div class="deal">
+                  <div>
+                    <h3>{{ achievement.title }}</h3>
+                    <p class="summary">{{ achievement.summary }}</p>
+                  </div>
+                  <!-- 標價籤只給帶數字的成果；定性成果沒有數字，也就沒有標價籤。 -->
+                  @if (achievement.kind === AchievementKind.Metric) {
+                    <div class="price-tags">
+                      @for (metric of achievement.metrics; track metric.label) {
+                        <div class="price-tag">
+                          <p class="price-label">{{ metric.label }}</p>
+                          <!-- 刪除線與巨字只是視覺，讀屏另外念出「優化前／優化後」。 -->
+                          <p class="price-before">
+                            <span class="visually-hidden">優化前</span><s>{{ metric.before }}</s>
+                          </p>
+                          <p class="price-after">
+                            <span class="visually-hidden">優化後</span>{{ metric.after.value
+                            }}<small>{{ metric.after.unit }}</small>
+                          </p>
+                          <p class="price-change">{{ metric.change }}</p>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+                <!-- 帶數字的成果在型別上一定附證據，這裡不需要再檢查證據是否存在。 -->
+                @if (achievement.kind === AchievementKind.Metric) {
+                  <app-evidence-panel
+                    [evidence]="achievement.evidence"
+                    [highlightRank]="achievement.highlightRank"
+                  />
+                }
                 @if (achievement.talks; as talks) {
                   <ul class="talks">
                     @for (talk of talks; track talk.title) {

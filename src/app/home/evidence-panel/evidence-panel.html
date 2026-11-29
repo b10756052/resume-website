@@ -1,0 +1,18 @@
+<!-- 原生 button：Enter 與空白鍵就能展開或收合，不另外處理鍵盤事件。 -->
+<button
+  type="button"
+  [attr.aria-expanded]="expanded()"
+  [attr.aria-controls]="panelId()"
+  (click)="toggle()"
+>
+  證據
+</button>
+<!-- 收合時用 hidden 而不是移除，aria-controls 才一直指得到元素。 -->
+<dl [id]="panelId()" [hidden]="!expanded()">
+  <dt>條件</dt>
+  <dd>{{ evidence().condition }}</dd>
+  <dt>量測方式</dt>
+  <dd>{{ evidence().method }}</dd>
+  <dt>本人負責</dt>
+  <dd>{{ evidence().scope }}</dd>
+</dl>

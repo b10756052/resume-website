@@ -109,6 +109,111 @@ h3 {
   max-width: 40em;
 }
 
+/* 標題與摘要在上；只有一個數字時，標價籤放在摘要右邊，兩個以上時在摘要下方橫排（DESIGN.md 成果卡）。 */
+.deal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+
+  &:has(.price-tag:only-child) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 28px;
+  }
+
+  @media (max-width: breakpoints.$mobile-max) {
+    &:has(.price-tag:only-child) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+  }
+}
+
+.price-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+  margin-top: 4px;
+}
+
+/* 標價籤：紅底、2px 墨框、Tag lift，旋轉 3° 與 -2° 交錯；全頁唯一大面積的紅。 */
+.price-tag {
+  background: var(--result-red);
+  color: var(--paper-cream);
+  border: 2px solid var(--press-ink);
+  box-shadow: 5px 5px 0 var(--press-ink);
+  padding: 14px 20px 16px;
+  min-width: 240px;
+  transform: rotate(3deg);
+
+  &:nth-child(even) {
+    transform: rotate(-2deg);
+  }
+
+  @media (max-width: breakpoints.$mobile-max) {
+    min-width: 0;
+  }
+}
+
+.price-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.price-before {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  margin-top: 4px;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--paper-cream) 88%, transparent);
+
+  s {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Bungee 只寫數字，單位交給宋體（DESIGN.md The Bungee Digits Only Rule）。 */
+.price-after {
+  font-family: var(--font-number);
+  font-size: 76px;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 4px 4px 0 var(--press-ink);
+
+  small {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 0.4em;
+    margin-left: 0.1em;
+    text-shadow: none;
+  }
+
+  @media (max-width: breakpoints.$mobile-max) {
+    font-size: 52px;
+  }
+}
+
+.price-change {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--paper-cream);
+  color: var(--press-ink);
+  border: 2px solid var(--press-ink);
+  padding: 1px 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .talks {
   list-style: none;
   padding: 0;
