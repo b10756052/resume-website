@@ -1,0 +1,40 @@
+<section class="rail" aria-label="工作經歷">
+  @for (experience of experienceViews(); track experience.startMonth) {
+    <article>
+      <div class="row two">
+        <p class="when">
+          {{ experience.periodLabel }}
+          <small>工作經歷</small>
+        </p>
+        <div class="what">
+          <h2>{{ experience.company }}</h2>
+          <p class="role">{{ experience.title }}</p>
+        </div>
+      </div>
+      <ol class="achievements">
+        @for (achievement of experience.achievements; track achievement.highlightRank) {
+          <li class="row two achievement">
+            <p class="when">{{ achievement.period }}</p>
+            <div class="what">
+              <div class="card">
+                <h3>{{ achievement.title }}</h3>
+                <p class="summary">{{ achievement.summary }}</p>
+                @if (achievement.talks; as talks) {
+                  <ul class="talks">
+                    @for (talk of talks; track talk.title) {
+                      <li>
+                        <!-- 標題與備註之間不留空白，括號才會緊接在標題後面。 -->
+                        <span>{{ talk.title }}@if (talk.note) {（{{ talk.note }}）}</span>
+                        <small>{{ talk.venue }}（公司內部）・{{ talk.date }}</small>
+                      </li>
+                    }
+                  </ul>
+                }
+              </div>
+            </div>
+          </li>
+        }
+      </ol>
+    </article>
+  }
+</section>
