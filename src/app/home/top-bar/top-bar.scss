@@ -1,0 +1,57 @@
+@use 'breakpoints';
+
+/* sticky 要放在 host：header 的父層只有它自己那麼高，貼在 header 上會黏不住。 */
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  display: block;
+}
+
+/* 米色半透明加模糊，底部 2px 墨線（DESIGN.md Layout 頂欄）。 */
+.top {
+  background: color-mix(in srgb, var(--corkboard-sand) 95%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--press-ink);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  /* 扣掉 .top 的 2px 底線，整條頂欄才是 --top-bar-height。 */
+  min-height: calc(var(--top-bar-height) - 2px);
+}
+
+.me {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 17px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+
+  /* 可點高度至少 44px；底線畫在文字下緣而不是 44px 的框底，hover 才出現。 */
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+
+    /* 手機只留 30 秒模式按鈕（ticket 08），導覽連結隱藏。 */
+    @media (max-width: breakpoints.$mobile-max) {
+      display: none;
+    }
+  }
+}

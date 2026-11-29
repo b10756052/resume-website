@@ -24,6 +24,14 @@
   --space-md: 22px;
   --space-lg: 40px;
   --space-xl: 72px;
+
+  /* 頂欄高度（含 2px 底線）；錨點跳轉的留白也依它計算。 */
+  --top-bar-height: 62px;
+}
+
+/* 錨點跳轉（導覽、里程碑連到成果）後，目標不被 sticky 頂欄遮住。 */
+html {
+  scroll-padding-top: calc(var(--top-bar-height) + var(--space-sm));
 }
 
 *,

@@ -15,10 +15,10 @@
       <p class="pos">{{ profile().positioning }}</p>
       <ul class="contact">
         <li>
-          <a [href]="emailHref()">{{ profile().email }}</a>
+          <a [href]="links().emailHref">{{ profile().email }}</a>
         </li>
         <li>
-          <a [href]="githubHref()">{{ githubLabel() }}</a>
+          <a [href]="links().githubHref">{{ links().githubLabel }}</a>
         </li>
       </ul>
     </div>

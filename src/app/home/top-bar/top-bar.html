@@ -1,0 +1,10 @@
+<header class="top">
+  <div class="wrap bar">
+    <span class="me">{{ profile().name }} {{ profile().englishName }}</span>
+    <nav aria-label="區塊">
+      @for (link of links(); track link.id) {
+        <a [href]="link.href">{{ link.label }}</a>
+      }
+    </nav>
+  </div>
+</header>
