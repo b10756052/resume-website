@@ -91,8 +91,7 @@ export const siteContent: SiteContent = {
           kind: AchievementKind.Qualitative,
           highlightRank: 4,
           title: '架構整合與程式碼品質',
-          summary:
-            '把表單欄位間分散的多條溝通資料流，整合成統一的溝通邏輯層，降低重複與維護成本。',
+          summary: '把表單欄位間分散的多條溝通資料流，整合成統一的溝通邏輯層，降低重複與維護成本。',
           period: '2026-07～09',
         },
         {

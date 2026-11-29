@@ -53,7 +53,8 @@
                   <ul class="talks">
                     @for (talk of talks; track talk.title) {
                       <li>
-                        <!-- 標題與備註之間不留空白，括號才會緊接在標題後面。 -->
+                        <!-- 標題與備註之間不留空白，括號才會緊接在標題後面；Prettier 會加空白，所以略過這行。 -->
+                        <!-- prettier-ignore -->
                         <span>{{ talk.title }}@if (talk.note) {（{{ talk.note }}）}</span>
                         <small>{{ talk.venue }}（公司內部）・{{ talk.date }}</small>
                       </li>
