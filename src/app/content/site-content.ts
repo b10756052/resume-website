@@ -92,10 +92,22 @@ export const siteContent: SiteContent = {
             method: '本機開發環境，用碼錶實際計時',
           },
         },
+        // 案例研究連結在 ticket 10 加上；skill 的 repo 維持私有，不附連結。
+        {
+          kind: AchievementKind.Qualitative,
+          id: 'agent-workflow-skill',
+          highlightRank: 4,
+          title: 'AI Agent 前端開發流程',
+          summary:
+            '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 必須照著走的關卡：過去需求都靠人工描述給 Agent，現在改用 Azure DevOps MCP 直接讀取 Story 與 SD 等關聯文件；流程盡量自動化，再用核准關卡降低隨機性。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
+          period: '2026-09～11',
+          howItWasDone:
+            '規格與實作計畫都經人核准才動程式；每個階段開始前先讀完指定的團隊規範，context 壓縮後第一件事就是重讀；交付時附自查清單與 Standards／Spec 雙軸審查。實際使用時，規格關卡在實作前就抓出後端設計文件少列的一組 API。',
+        },
         {
           kind: AchievementKind.Qualitative,
           id: 'form-communication-layer',
-          highlightRank: 4,
+          highlightRank: 5,
           title: '架構整合與程式碼品質',
           summary: '把表單欄位間分散的多條溝通資料流，整合成統一的溝通邏輯層，降低重複與維護成本。',
           period: '2026-07～09',
@@ -105,7 +117,7 @@ export const siteContent: SiteContent = {
         {
           kind: AchievementKind.Qualitative,
           id: 'knowledge-sharing',
-          highlightRank: 5,
+          highlightRank: 6,
           title: '知識分享與團隊影響力',
           summary:
             '為新人與初階工程師做 Code Review 與開發協助；負責新人教育訓練；把本機環境與機制寫成團隊文件。',
@@ -128,7 +140,7 @@ export const siteContent: SiteContent = {
         {
           kind: AchievementKind.Qualitative,
           id: 'backend',
-          highlightRank: 6,
+          highlightRank: 7,
           title: '往後端延伸',
           summary: '開始處理後端議題，以 C# 修正商業邏輯為主，並建好本機後端整合環境。',
           period: '2026 下半年起',
@@ -136,18 +148,12 @@ export const siteContent: SiteContent = {
       ],
     },
   ],
-  // 案例研究連結在 ticket 10 加上；「看原始碼」連結等 repo 公開後在 ticket 12 加上。
-  // Agent skill 的 repo 維持私有，不附連結。
+  // 「看原始碼」連結等 repo 公開後在 ticket 12 加上。
   projects: [
     {
       title: '這個網站',
       description:
-        '用 Angular 與 Signals 建置、和 AI Agent 協作完成的履歷網站；從規格、tickets、TDD 到 code review 的過程都留在 repo 裡。',
-    },
-    {
-      title: 'Frontend Development Workflow Skill',
-      description:
-        '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 必須照著走的關卡：先調查並分清前後端責任，規格與實作計畫都經人核准才動程式，實作前先讀完團隊的程式規範，交付時附自查與審查報告。Agent 的產出因此穩定、可審查，已用在日常的 Story 與 Bug 開發。',
+        '用 Angular 與 Signals 建置的履歷網站，和 AI Agent 協作完成。我替 Agent 搭了一套 harness：專案規則與程式規範、skills、lint 與測試關卡；從規格、tickets、TDD 到 code review 的過程都留在 repo 裡。',
     },
   ],
   // 不列 NgRx、Tailwind（還沒實際用過）；後端只輕描淡寫，不作為主要定位。
@@ -280,18 +286,19 @@ export const siteContent: SiteContent = {
   ],
   workingPrinciples: [
     {
-      title: '用證據說話',
-      detail:
-        '先量測再優化：說清楚瓶頸與指標，優化後用同樣的方式比較前後差異；技術判斷以官方文件、release notes 與原始碼為準，不憑印象。',
-    },
-    {
       title: 'AI 協作有護欄',
-      detail: '用規格、測試與核准節點約束 Agent，降低產出的隨機性；commit、push、deploy 由人決定。',
+      detail:
+        '重複的事盡量自動化，例行切版、App 打包都改成按一下就跑完；交給 AI Agent 的開發也一樣，用規格、測試與核准關卡降低隨機性、確保正確，commit、push、deploy 由人決定。',
     },
     {
       title: '對程式碼龜毛',
       detail:
         '在意可讀性、職責清楚與低耦合：一個方法只做一件事，不為了抽象而抽象，改共用程式維持向下相容；Code Review 時具體指出，也把這套標準寫進 Agent 的關卡，讓 AI 的產出一樣守規矩。',
+    },
+    {
+      title: '持續吸收新知',
+      detail:
+        '用 AI 排程定期整理前端與 LLM 的最新消息、熱門 Agent skills 榜單，挑值得的實際試用，再轉化成自己的做法：例如研究 Matt Pocock 的 skills 後，把 Standards／Spec 雙軸審查改寫進公司的 Agent 開發流程。',
     },
     {
       title: '把經驗變成文件',

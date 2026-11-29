@@ -101,7 +101,7 @@ export enum SkillTier {
   Growing = 'growing',
 }
 
-/** 本人主動建立、可以公開展示的東西；可以是用在公司開發上的工具，描述寫明用途。 */
+/** 工作以外由本人建立、可以公開展示的東西；不是公司的專案（用在公司開發的工具放工作經歷）。 */
 export interface Project {
   readonly title: string;
   /** 一兩句話說明它是什麼、展示了什麼。 */
