@@ -47,6 +47,8 @@ h2 {
 /* 成果卡：紙片卡加上 Pinned backdrop，左上墊一塊和節點同色的底板。 */
 .card {
   transform: rotate(-1.2deg);
+  /* 以上緣為旋轉中心：展開列改變卡片高度時，標題與虛線不會跟著橫移、閃一下。 */
+  transform-origin: top center;
   @include card.paper(
     $shadow: (
       6px 6px 0 var(--press-ink),

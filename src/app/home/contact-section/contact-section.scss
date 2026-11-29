@@ -25,14 +25,15 @@ h2 {
     padding: 24px 20px;
   }
 
-  /* 手機字級 22px 時，可點高度仍至少 44px（DESIGN.md Do's）。 */
+  /* 手機字級 22px 時，可點高度仍至少 44px（DESIGN.md Do's）。
+     桌機上限 36px：Email 與 GitHub 網址才能各佔一行，不從字中間折斷。 */
   a {
     display: flex;
     align-items: center;
     min-height: 44px;
     font-family: var(--font-serif);
     font-weight: 900;
-    font-size: clamp(24px, 3.6vw, 46px);
+    font-size: clamp(24px, 3.6vw, 36px);
     line-height: 1.35;
     text-decoration: none;
     overflow-wrap: anywhere;
