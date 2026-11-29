@@ -1,0 +1,13 @@
+<!-- 原生 button：Enter 與空白鍵就能展開或收合，不另外處理鍵盤事件。 -->
+<button
+  type="button"
+  [attr.aria-expanded]="expanded()"
+  [attr.aria-controls]="panelId()"
+  (click)="toggle()"
+>
+  {{ label() }}
+</button>
+<!-- 收合時用 hidden 而不是移除，aria-controls 才一直指得到元素。 -->
+<div [id]="panelId()" [hidden]="!expanded()">
+  <ng-content />
+</div>

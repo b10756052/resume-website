@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Achievement, AchievementKind, Experience } from '../../content/content.model';
 import { EvidencePanel } from '../evidence-panel/evidence-panel';
+import { HowItWasDonePanel } from '../how-it-was-done-panel/how-it-was-done-panel';
 
 /** 畫面用的工作經歷：成果已依亮點排序，期間已組成顯示文字。 */
 interface ExperienceView extends Experience {
@@ -10,7 +11,7 @@ interface ExperienceView extends Experience {
 @Component({
   selector: 'app-experience-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [EvidencePanel],
+  imports: [EvidencePanel, HowItWasDonePanel],
   templateUrl: './experience-section.html',
   styleUrl: './experience-section.scss',
 })

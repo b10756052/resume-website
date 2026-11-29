@@ -1,18 +1,13 @@
-<!-- 原生 button：Enter 與空白鍵就能展開或收合，不另外處理鍵盤事件。 -->
-<button
-  type="button"
-  [attr.aria-expanded]="expanded()"
-  [attr.aria-controls]="panelId()"
-  (click)="toggle()"
->
-  證據
-</button>
-<!-- 收合時用 hidden 而不是移除，aria-controls 才一直指得到元素。 -->
-<dl [id]="panelId()" [hidden]="!expanded()">
-  <dt>條件</dt>
-  <dd>{{ evidence().condition }}</dd>
-  <dt>量測方式</dt>
-  <dd>{{ evidence().method }}</dd>
-  <dt>本人負責</dt>
-  <dd>{{ evidence().scope }}</dd>
-</dl>
+<app-disclosure-row label="證據" [panelId]="panelId()">
+  <dl>
+    <dt>條件</dt>
+    <dd>{{ evidence().condition }}</dd>
+    <dt>量測方式</dt>
+    <dd>{{ evidence().method }}</dd>
+    <!-- 只有確實有團隊分工的成果才寫界線；本人獨立完成的不標。 -->
+    @if (evidence().teamSplit; as teamSplit) {
+      <dt>團隊分工</dt>
+      <dd>{{ teamSplit }}</dd>
+    }
+  </dl>
+</app-disclosure-row>

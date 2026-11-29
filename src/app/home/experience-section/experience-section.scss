@@ -208,6 +208,17 @@ h3 {
   white-space: nowrap;
 }
 
+/* 展開列（證據、怎麼做到的）：第一列以 2px 墨色虛線和卡片內容隔開，列與列之間是牛皮紙細線。 */
+.disclosure {
+  margin-top: 16px;
+  border-top: 2px dashed var(--press-ink);
+}
+
+.disclosure + .disclosure {
+  margin-top: 0;
+  border-top: 1px solid var(--kraft-rule);
+}
+
 .talks {
   list-style: none;
   padding: 0;

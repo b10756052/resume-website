@@ -1,0 +1,11 @@
+/* 做法說明：15px 褪墨色，一行最寬 44em（定案原型 .rows .detail）。 */
+:host {
+  display: block;
+}
+
+p {
+  font-size: 15px;
+  padding: 2px 0 14px;
+  color: var(--faded-ink);
+  max-width: 44em;
+}

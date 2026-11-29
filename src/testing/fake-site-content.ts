@@ -20,6 +20,7 @@ export function fakeSiteContent(): SiteContent {
         title: '測試用職稱',
         startMonth: '2024-03',
         // 陣列順序刻意和亮點排序不同，證明畫面依亮點排序排列；帶數字（乙）與定性成果混排。
+        // 「怎麼做到的」只填乙（帶數字）與丙（定性），甲沒有，證明這列依資料決定。
         achievements: [
           {
             kind: AchievementKind.Qualitative,
@@ -27,6 +28,7 @@ export function fakeSiteContent(): SiteContent {
             title: '測試成果丙',
             summary: '丙的摘要。',
             period: '2025-01',
+            howItWasDone: '丙的做法說明。',
           },
           {
             kind: AchievementKind.Qualitative,
@@ -45,6 +47,7 @@ export function fakeSiteContent(): SiteContent {
             title: '測試成果乙',
             summary: '乙的摘要。',
             period: '2024-09',
+            howItWasDone: '乙的做法說明。',
             metrics: [
               {
                 label: '測試載入',
@@ -62,7 +65,6 @@ export function fakeSiteContent(): SiteContent {
             evidence: {
               condition: '測試用條件：1,000 筆資料',
               method: '測試用量測方式',
-              scope: '測試用本人負責範圍',
             },
           },
         ],

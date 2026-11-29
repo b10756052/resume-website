@@ -130,8 +130,11 @@ export interface Evidence {
   /** 資料量或測試條件。 */
   readonly condition: string;
   readonly method: string;
-  /** 本人負責的範圍，與團隊貢獻的界線。 */
-  readonly scope: string;
+  /**
+   * 本人與團隊的分工界線，只在確實有團隊分工時填。
+   * 全部由本人完成的成果不填，也不另外標「獨立完成」：寫上去的每段文字都要是加分項。
+   */
+  readonly teamSplit?: string;
 }
 
 interface AchievementBase {
@@ -142,6 +145,8 @@ interface AchievementBase {
   readonly summary: string;
   /** 時間軌上顯示的時間，例如 `2026-07～09`、`2026 下半年起`。 */
   readonly period: string;
+  /** 「怎麼做到的」展開列的文字；帶數字與定性成果都可以有，沒填就不顯示這列。 */
+  readonly howItWasDone?: string;
   /** 只有「知識分享與團隊影響力」這類成果才有；演講不是獨立的內容類別。 */
   readonly talks?: readonly Talk[];
 }

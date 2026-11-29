@@ -14,13 +14,20 @@ describe('真實內容完整性', () => {
   });
 
   it.each(metricAchievements.map((achievement) => [achievement.title, achievement] as const))(
-    '「%s」的證據與每組數字都有填',
+    '「%s」的證據（條件、量測方式，有團隊分工時含分工）與每組數字都有填',
     (_title, achievement) => {
       expect(emptyFields({ ...achievement.evidence })).toEqual([]);
 
       for (const { after, ...metric } of achievement.metrics) {
         expect(emptyFields({ ...metric, ...after })).toEqual([]);
       }
+    },
+  );
+
+  it.each(achievements.map((achievement) => [achievement.title, achievement] as const))(
+    '「%s」有填「怎麼做到的」時不是空白',
+    (_title, achievement) => {
+      expect(emptyFields({ howItWasDone: achievement.howItWasDone })).toEqual([]);
     },
   );
 
@@ -31,9 +38,9 @@ describe('真實內容完整性', () => {
   });
 });
 
-// 回傳空白欄位的名稱，測試失敗時直接看得出缺哪一欄。
-function emptyFields(fields: Readonly<Record<string, string>>): string[] {
+// 回傳空白欄位的名稱，測試失敗時直接看得出缺哪一欄。選填欄位沒填（undefined）不算空白，有填就不能是空字串。
+function emptyFields(fields: Readonly<Record<string, string | undefined>>): string[] {
   return Object.entries(fields)
-    .filter(([, text]) => text.trim() === '')
+    .filter(([, text]) => text !== undefined && text.trim() === '')
     .map(([name]) => name);
 }

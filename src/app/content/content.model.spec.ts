@@ -12,7 +12,6 @@ const metric = {
 const evidence = {
   condition: '1,000 筆資料',
   method: 'DevTools Performance',
-  scope: '本人獨立完成',
 };
 
 // @ts-expect-error 帶數字的成果缺少證據
@@ -34,8 +33,8 @@ const metricWithIncompleteEvidence: Achievement = {
   ...base,
   kind: AchievementKind.Metric,
   metrics: [metric],
-  // @ts-expect-error 證據少了本人負責範圍
-  evidence: { condition: evidence.condition, method: evidence.method },
+  // @ts-expect-error 證據少了量測方式
+  evidence: { condition: evidence.condition },
 };
 
 const qualitativeWithNumbers: Achievement = {
@@ -57,6 +56,21 @@ describe('成果的型別：沒有證據就不能有數字', () => {
     const valid: Achievement[] = [
       { ...base, kind: AchievementKind.Metric, metrics: [metric, metric], evidence },
       { ...base, kind: AchievementKind.Qualitative },
+    ];
+
+    expect(valid).toHaveLength(2);
+  });
+
+  it('「怎麼做到的」兩種成果都可以填；團隊分工只在有分工時才填', () => {
+    const valid: Achievement[] = [
+      {
+        ...base,
+        kind: AchievementKind.Metric,
+        metrics: [metric],
+        evidence: { ...evidence, teamSplit: '本人負責前端，後端由同事完成' },
+        howItWasDone: '先量測再修正。',
+      },
+      { ...base, kind: AchievementKind.Qualitative, howItWasDone: '整合成一層。' },
     ];
 
     expect(valid).toHaveLength(2);

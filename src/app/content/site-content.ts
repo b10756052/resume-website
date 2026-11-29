@@ -24,6 +24,8 @@ export const siteContent: SiteContent = {
           title: '行事曆效能優化與重構',
           summary: '2,100 筆行程的行事曆，打開不用再等 15 秒；點日期格子也不再卡頓。',
           period: '2026-04～06',
+          howItWasDone:
+            '共用的文字截斷元件把判斷寫在 template 的方法繫結裡，每次變更偵測都讀取版面尺寸，逼瀏覽器反覆重算版面；移出變更偵測路徑後省下約 12 秒，FullCalendar 改用官方的 eventContent callback 再省約 2.5 秒。互動卡頓則改用 OnPush 搭配 Signals、避免重複設定行事曆選項，並用閒置元件池重複使用動態建立的元件。之後再重構頁面與元件的 effect，釐清觸發時機與職責。',
           metrics: [
             {
               label: '初始載入',
@@ -41,7 +43,6 @@ export const siteContent: SiteContent = {
           evidence: {
             condition: '初始載入約 2,100 筆行程（約 70 筆 × 31 天）；互動約 3,100 筆行程',
             method: '正式產品環境，DevTools Performance；Chrome、Edge、Firefox 都能重現',
-            scope: '兩個階段都由本人獨立完成：找出瓶頸、修正並量測',
           },
         },
         {
@@ -50,6 +51,8 @@ export const siteContent: SiteContent = {
           title: '共用套件切版流程自動化',
           summary: '原本要有人盯著約 60 分鐘的例行切版，現在按一下就在背景跑完。',
           period: '2026-09～11',
+          howItWasDone:
+            '先自動化每個衝刺必做、人工耗時最長的「開發 → 測試」切版，hotfix 切版放第二階段。整理每個步驟的相依關係，把線性的手動流程改成平行的 stage；失敗時只重跑失敗的 stage，刻意禁止整條重跑，確保切版結果正確；用不佔用建置 agent 的方式呼叫檢查 API，並自動解析版號、寫入團隊 wiki 的版本紀錄。',
           metrics: [
             {
               label: '每次切版的人工投入',
@@ -61,7 +64,6 @@ export const siteContent: SiteContent = {
           evidence: {
             condition: '每個衝刺固定執行的「開發 → 測試」切版',
             method: '對照手動流程與 pipeline 的人工投入；pipeline 在背景執行約 30 分鐘',
-            scope: '本人設計並實作 pipeline',
           },
         },
         {
@@ -71,6 +73,8 @@ export const siteContent: SiteContent = {
           summary:
             '在 App 專案開發時，每改一次程式碼都要等重新打包才看得到效果。改寫成 watch 增量建置加自動壓縮後，改碼到看見結果的等待約減半，提升整個前端團隊的開發效率；列入團隊 OKR 成果。',
           period: '2026-02',
+          howItWasDone:
+            '原本的腳本每次都刪掉建置結果、從頭完整建置再壓縮。改成兩個終端分工：一個用 Angular 的 watch 模式增量建置，改了程式碼就只重建有變的部分；另一個監看建置結果，有更新就自動壓縮並印出提示。',
           metrics: [
             {
               label: '每次改碼後的建置＋壓縮',
@@ -84,7 +88,6 @@ export const siteContent: SiteContent = {
               'App 專案日常開發：修改程式碼後，從開始建置到壓縮完成、可以在模擬器或實機載入',
             method:
               '本機開發環境，用碼錶實際計時；原本是每次刪除建置結果、從頭完整建置再壓縮，改寫後是 watch 增量建置加自動壓縮',
-            scope: '本人重寫整套流程',
           },
         },
         {
@@ -93,6 +96,8 @@ export const siteContent: SiteContent = {
           title: '架構整合與程式碼品質',
           summary: '把表單欄位間分散的多條溝通資料流，整合成統一的溝通邏輯層，降低重複與維護成本。',
           period: '2026-07～09',
+          howItWasDone:
+            'BPM 表單以 dialog 開啟，裡面有表單資訊與要填寫的欄位。在 dialog 的進入點用裝飾器注入統一的溝通邏輯層，由它管理表單狀態，並封裝 Subject 的發送與接收事件。欄位之間不再各自訂閱分散的資料流，資料流向變得明確，跨多層元件的溝通也更直觀。',
         },
         {
           kind: AchievementKind.Qualitative,

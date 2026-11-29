@@ -45,7 +45,16 @@
                 <!-- 帶數字的成果在型別上一定附證據，這裡不需要再檢查證據是否存在。 -->
                 @if (achievement.kind === AchievementKind.Metric) {
                   <app-evidence-panel
+                    class="disclosure"
                     [evidence]="achievement.evidence"
+                    [highlightRank]="achievement.highlightRank"
+                  />
+                }
+                <!-- 「怎麼做到的」是選填：帶數字的成果排在證據下面，定性成果只有這一列。 -->
+                @if (achievement.howItWasDone; as howItWasDone) {
+                  <app-how-it-was-done-panel
+                    class="disclosure"
+                    [text]="howItWasDone"
                     [highlightRank]="achievement.highlightRank"
                   />
                 }
