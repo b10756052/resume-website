@@ -2,7 +2,7 @@ import { fakeSiteContent } from '../../testing/fake-site-content';
 import { openRoute } from '../../testing/open-route';
 
 // 路由層級渲染測試的範本：用 fakeSiteContent() 準備假內容、用 openRoute() 開啟路由，
-// 再只檢查使用者看得到的畫面。後續區塊的測試照這個寫法。
+// 再只檢查使用者看得到的畫面；點擊等互動後先 await settle()。後續區塊的測試照這個寫法。
 describe('主頁路由：抬頭', () => {
   it('顯示假內容的姓名、職稱與定位', async () => {
     const page = await openRoute('/', fakeSiteContent());

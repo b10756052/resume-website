@@ -1,3 +1,4 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -19,4 +20,9 @@ export async function openRoute(url: string, content: SiteContent): Promise<HTML
     throw new Error(`路由 ${url} 沒有渲染出元件`);
   }
   return element;
+}
+
+/** zoneless：點擊或輸入後，等變更偵測跑完再檢查畫面。互動測試在每次操作後呼叫。 */
+export async function settle(): Promise<void> {
+  await TestBed.inject(ApplicationRef).whenStable();
 }

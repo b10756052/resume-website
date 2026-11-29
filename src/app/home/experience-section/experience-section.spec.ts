@@ -1,15 +1,16 @@
-import { ApplicationRef } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
 import { AchievementKind, Experience } from '../../content/content.model';
 import { fakeSiteContent } from '../../../testing/fake-site-content';
-import { openRoute } from '../../../testing/open-route';
+import { openRoute, settle } from '../../../testing/open-route';
 
 function experienceArticles(page: HTMLElement): HTMLElement[] {
   return Array.from(page.querySelectorAll<HTMLElement>('section[aria-label="工作經歷"] article'));
 }
 
 function textsOf(root: ParentNode, selector: string): string[] {
-  return Array.from(root.querySelectorAll(selector), (element) => element.textContent?.trim() ?? '');
+  return Array.from(
+    root.querySelectorAll(selector),
+    (element) => element.textContent?.trim() ?? '',
+  );
 }
 
 describe('主頁路由：工作經歷', () => {
@@ -47,13 +48,15 @@ describe('主頁路由：工作經歷', () => {
         },
       ],
     };
-    const page = await openRoute('/', { ...content, experiences: [earlier, ...content.experiences] });
+    const page = await openRoute('/', {
+      ...content,
+      experiences: [earlier, ...content.experiences],
+    });
 
     const experiences = experienceArticles(page);
-    expect(experiences.map((experience) => experience.querySelector('h2')?.textContent?.trim())).toEqual([
-      '測試科技',
-      '舊公司',
-    ]);
+    expect(
+      experiences.map((experience) => experience.querySelector('h2')?.textContent?.trim()),
+    ).toEqual(['測試科技', '舊公司']);
     expect(experiences[1].textContent).toContain('2021-01 — 2024-02');
     expect(textsOf(experiences[1], 'h3')).toEqual(['舊公司的成果']);
     expect(textsOf(experiences[0], 'h3')).not.toContain('舊公司的成果');
@@ -68,8 +71,9 @@ describe('主頁路由：工作經歷', () => {
     const [withTalks, ...others] = achievements;
     const talks = Array.from(withTalks?.querySelectorAll('ul li') ?? []);
     expect(talks).toHaveLength(2);
-    expect(talks[0].textContent).toContain('測試演講一');
-    expect(talks[0].textContent).toContain('測試用備註');
+    // 精確比對：括號要緊接在標題後面，中間不能有空白。
+    expect(talks[0].querySelector('span')?.textContent).toBe('測試演講一（測試用備註）');
+    expect(talks[1].querySelector('span')?.textContent).toBe('測試演講二');
     expect(talks[0].textContent).toContain('測試月會');
     expect(talks[0].textContent).toContain('2025-02');
     for (const talk of talks) {
@@ -99,11 +103,6 @@ describe('主頁路由：帶數字的成果與證據', () => {
         (button) => button.textContent?.trim() === '證據',
       ) ?? null
     );
-  }
-
-  // zoneless：點擊後要等變更偵測跑完，畫面才會更新。
-  async function settle(): Promise<void> {
-    await TestBed.inject(ApplicationRef).whenStable();
   }
 
   it('帶數字的成果顯示每一組標價籤（優化前 → 優化後與幅度）與證據標籤', async () => {
