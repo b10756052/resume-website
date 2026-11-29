@@ -41,15 +41,24 @@
 
   /* 有個人照才多出照片欄；沒照片時文字佔滿，不留空框。 */
   &:has(> .frame) {
-    grid-template-columns: minmax(0, 1fr) 230px;
+    grid-template-columns: minmax(0, 1fr) 190px;
   }
 
+  /* 手機版照片和姓名並排，定位語與聯絡方式接在下方佔滿整列。 */
   @media (max-width: breakpoints.$mobile-max) {
-    &,
+    gap: 0 var(--space-md);
+    align-items: start;
+
     &:has(> .frame) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
+      grid-template-columns: minmax(0, 1fr) clamp(72px, 24vw, 150px);
     }
+  }
+}
+
+/* 手機版拆開文字欄，姓名與職稱才能和照片同列。 */
+.intro {
+  @media (max-width: breakpoints.$mobile-max) {
+    display: contents;
   }
 }
 
@@ -95,6 +104,13 @@ h1 {
   transform: rotate(-1.2deg);
 }
 
+.pos,
+.contact {
+  @media (max-width: breakpoints.$mobile-max) {
+    grid-column: 1 / -1;
+  }
+}
+
 .contact {
   @include typography.label;
   display: flex;
@@ -116,31 +132,31 @@ h1 {
   position: relative;
   aspect-ratio: 3 / 4;
 
-  /* 照片後的鈷藍色塊與左下的橄欖圓。 */
+  /* 照片後的鈷藍色塊與左下的橄欖圓，只露出一小截，讓姓名當第一眼。 */
   &::before {
     content: '';
     position: absolute;
-    inset: 8% -10% -6% 12%;
+    inset: 4% -4% -3% 6%;
     background: var(--cobalt-pin);
-    transform: rotate(4deg);
+    transform: rotate(2deg);
   }
 
   &::after {
     content: '';
     position: absolute;
-    width: 46%;
+    width: 22%;
     aspect-ratio: 1;
-    left: -16%;
-    bottom: -10%;
+    left: -6%;
+    bottom: -4%;
     border-radius: 50%;
     background: var(--olive-moss);
   }
 
-  /* 手機版照片 170px，移到姓名上方。 */
+  /* 手機版放在姓名與職稱右邊。 */
   @media (max-width: breakpoints.$mobile-max) {
-    width: 170px;
-    grid-row: 1;
-    margin-left: var(--space-sm);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: var(--space-xs);
   }
 }
 
@@ -153,5 +169,5 @@ h1 {
   object-fit: cover;
   border: 2px solid var(--press-ink);
   background: var(--paper-cream);
-  transform: rotate(-2deg);
+  transform: rotate(-1deg);
 }

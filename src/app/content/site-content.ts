@@ -9,7 +9,8 @@ export const siteContent: SiteContent = {
     positioning: '專注效能與可維護性的 Angular 前端工程師，也把團隊的重複工作變成自動化流程。',
     email: 'b10756052@gmail.com',
     githubUsername: 'b10756052',
-    // 個人照待本人提供；網站網址部署到 GitHub Pages 後再填。
+    // 個人照試放中（2026-11-29），未定案；網站網址部署到 GitHub Pages 後再填。
+    portrait: { src: 'portrait.jpg', alt: '大頭照' },
   },
   experiences: [
     {
