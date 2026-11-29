@@ -20,7 +20,7 @@ Single-context：根目錄 `GLOSSARY.md` + `docs/adr/`。See `docs/agents/domain
 
 - 每張 ticket 在全新的 session 跑 `/implement <ticket 路徑>`，只讀這張 ticket 需要的檔案。
 - `/implement` 只能由使用者輸入，agent 呼叫不到。由其他 session 派發 ticket 時，brief 要寫出它的流程：先用 `tdd` skill 在路由層級切點（`src/testing/open-route.ts`）做紅綠循環，再依下一條做 code-review（2026-11-29 retro）。
-- `/implement` 收尾的 code-review 依手寫變更量決定做法（CLI 產生的樣板不計入）。這條優先於 skill 內建的流程（2026-11-29 決定）：
+- `/implement` 收尾的 code-review 依手寫變更量決定做法：只算 `.ts`、`.html`，不算 `.spec.ts`、`.scss` 與 CLI 產生的樣板（測試與樣式已有 lint 把關）。這條優先於 skill 內建的流程（2026-11-29 決定，ticket 05 retro 調整）：
   - 300 行以內：由執行的 session 自己對照 `CODING_STANDARDS.md` 和 ticket 審查一次，結果分成「規範」和「需求」兩段回報。
   - 超過 300 行：照 code-review skill 開兩個平行 sub-agent。
 - 定期維護（2026-11-29 決定）：兩個指令都只能由使用者輸入，session 收尾時提醒使用者即可。
