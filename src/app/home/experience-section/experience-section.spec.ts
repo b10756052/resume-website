@@ -230,3 +230,16 @@ describe('主頁路由：怎麼做到的', () => {
     expect(button?.disabled).toBe(false);
   });
 });
+
+describe('主頁路由：案例研究連結', () => {
+  it('有案例研究的成果在展開列最後連到案例研究頁，沒有的成果不出現連結', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const link = achievementCard(page, '測試成果乙').querySelector('a');
+    expect(link?.textContent?.trim()).toBe('案例研究：測試瓶頸在哪裡');
+    expect(link?.getAttribute('href')).toBe('case-studies/calendar-performance');
+    for (const title of ['測試成果甲', '測試成果丙']) {
+      expect(achievementCard(page, title).querySelector('a')).toBeNull();
+    }
+  });
+});

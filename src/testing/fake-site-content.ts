@@ -1,6 +1,9 @@
 import {
   AchievementKind,
+  CalendarCaseStudy,
+  CaseStudyPath,
   Experience,
+  FixScope,
   MilestoneKind,
   SiteContent,
   SkillTier,
@@ -57,6 +60,10 @@ export function fakeSiteContent(): SiteContent {
             summary: '乙的摘要。',
             period: '2024-09',
             howItWasDone: '乙的做法說明。',
+            caseStudy: {
+              path: CaseStudyPath.CalendarPerformance,
+              label: '案例研究：測試瓶頸在哪裡',
+            },
             metrics: [
               {
                 label: '測試載入',
@@ -140,6 +147,71 @@ export function fakeSiteContent(): SiteContent {
       { title: '測試原則一', detail: '原則一的說明。' },
       { title: '測試原則二', detail: '原則二的說明。' },
     ],
+    calendarCaseStudy: fakeCalendarCaseStudy(),
+  };
+}
+
+// 兩個階段：第一階段有根因、可控與第三方各一項修正（只有可控那項有示意程式碼與省下的時間），第二階段一項修正。
+function fakeCalendarCaseStudy(): CalendarCaseStudy {
+  return {
+    title: '測試案例研究',
+    lede: '測試案例研究的一句話。',
+    method: '測試量測方式',
+    methodology: ['測試步驟甲', '測試步驟乙'],
+    stages: [
+      {
+        heading: '測試階段一標題',
+        condition: '測試條件：500 筆',
+        result: {
+          label: '測試初始渲染',
+          before: '30 秒',
+          after: { value: '3', unit: '秒' },
+          change: '縮短約 90%',
+        },
+        rootCause: {
+          paragraphs: ['根因段落。'],
+          diagram: {
+            title: '測試圖解',
+            steps: [
+              { title: '測試步驟一', detail: '步驟一補充' },
+              { title: '測試步驟二', detail: '步驟二補充' },
+              { title: '測試步驟三', detail: '步驟三補充' },
+            ],
+            loopLabel: '測試循環',
+            description: '測試圖解的文字說明。',
+          },
+        },
+        fixes: [
+          {
+            title: '測試可控修正',
+            scope: FixScope.Controllable,
+            saving: '省下約 20 秒',
+            text: '可控修正的說明。',
+            codeSamples: [
+              { caption: '測試 Before', code: 'const before = 1;' },
+              { caption: '測試 After', code: 'const after = 2;' },
+            ],
+          },
+          { title: '測試第三方緩解', scope: FixScope.ThirdParty, text: '第三方緩解的說明。' },
+        ],
+      },
+      {
+        heading: '測試階段二標題',
+        condition: '測試條件：800 筆',
+        result: {
+          label: '測試互動',
+          before: '4 秒',
+          after: { value: '400', unit: '毫秒' },
+          change: '縮短約 90%',
+        },
+        fixes: [{ title: '測試元件池', scope: FixScope.Controllable, text: '元件池的說明。' }],
+      },
+    ],
+    judgement: {
+      label: '測試判斷',
+      heading: '測試判斷標題',
+      paragraphs: ['判斷段落。'],
+    },
   };
 }
 

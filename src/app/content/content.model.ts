@@ -15,6 +15,88 @@ export interface SiteContent {
   readonly growthStory: readonly GrowthStage[];
   /** 陣列順序就是顯示順序。 */
   readonly workingPrinciples: readonly WorkingPrinciple[];
+  /** 行事曆效能優化的案例研究頁。 */
+  readonly calendarCaseStudy: CalendarCaseStudy;
+}
+
+/**
+ * 行事曆效能優化的案例研究，頁面依序是：抬頭（結論、量測方式、方法論）→ 各階段 → 判斷。
+ * 每個階段自成一張卡：結果（標價籤）→ 根因 → 做法，讀者一次只讀一個階段的完整故事。
+ */
+export interface CalendarCaseStudy {
+  readonly title: string;
+  /** 一句話結論，放在標題下方。 */
+  readonly lede: string;
+  readonly method: string;
+  /** 方法論的步驟名稱，抬頭旁依序列出；細節由各階段展開。 */
+  readonly methodology: readonly string[];
+  /** 陣列順序就是顯示順序。 */
+  readonly stages: readonly CaseStudyStage[];
+  readonly judgement: JudgementSection;
+}
+
+/** 一個優化階段：結果、根因（只有找到單一根因的階段有）與修正。 */
+export interface CaseStudyStage {
+  /** 例如「第一階段：初始渲染」；也是這張卡的無障礙名稱。 */
+  readonly heading: string;
+  /** 測試條件，例如「約 2,100 筆行程」。 */
+  readonly condition: string;
+  readonly result: Metric;
+  readonly rootCause?: RootCause;
+  /** 陣列順序就是顯示順序。 */
+  readonly fixes: readonly CaseStudyFix[];
+}
+
+/** 根因：一段說明與圖解；圖解的說明文字併在說明後面。 */
+export interface RootCause {
+  readonly paragraphs: readonly string[];
+  readonly diagram: ReflowDiagramContent;
+}
+
+/** 修正對象是否在自己掌控內：自己的程式碼從根本解決，第三方套件內部只能降低每次觸發的成本。 */
+export enum FixScope {
+  Controllable = 'controllable',
+  ThirdParty = 'third-party',
+}
+
+/** 一項修正。 */
+export interface CaseStudyFix {
+  readonly title: string;
+  readonly scope: FixScope;
+  /** 單獨量得到的效果，例如「省下約 12 秒」；沒有單獨量測就不填。 */
+  readonly saving?: string;
+  readonly text: string;
+  /** 自己重寫的通用示意程式碼，收在預設收合的展開列；頁面一律標示「示意」。 */
+  readonly codeSamples?: readonly CodeSample[];
+}
+
+/** 判斷：為什麼不直接升級套件；`label` 是標題上方的短標籤。 */
+export interface JudgementSection {
+  readonly label: string;
+  readonly heading: string;
+  readonly paragraphs: readonly string[];
+}
+
+/** 強制 reflow 的圖解：三個步驟畫成 inline SVG；`description` 是頁面上可見的說明，也是圖的文字替代說明。 */
+export interface ReflowDiagramContent {
+  readonly title: string;
+  readonly steps: readonly [ReflowStep, ReflowStep, ReflowStep];
+  /** 回到第一步的循環箭頭旁的說明，例如「每個元件、每輪變更偵測」。 */
+  readonly loopLabel: string;
+  readonly description: string;
+}
+
+export interface ReflowStep {
+  /** SVG 的文字不會換行，保持在 12 個字以內。 */
+  readonly title: string;
+  /** 補充說明，例如讀了哪些屬性；同樣不超過一行。 */
+  readonly detail: string;
+}
+
+export interface CodeSample {
+  /** 這段示意在說什麼，例如「Before：判斷寫成 template 上的方法」。 */
+  readonly caption: string;
+  readonly code: string;
 }
 
 /** 一條工作方式：短標題做成貼紙，一句說明放在紙片上（撞色上只放短標籤）。 */
@@ -212,6 +294,20 @@ interface AchievementBase {
   readonly howItWasDone?: string;
   /** 只有「知識分享與團隊影響力」這類成果才有；演講不是獨立的內容類別。 */
   readonly talks?: readonly Talk[];
+  /** 有深入的案例研究時才填；展開列最後多一列連到案例研究頁。 */
+  readonly caseStudy?: CaseStudyLink;
+}
+
+/** 案例研究頁的網址路徑（相對於網站根目錄）；路由表也用它定義，成果的連結和路由不會對不上。 */
+export enum CaseStudyPath {
+  CalendarPerformance = 'case-studies/calendar-performance',
+}
+
+/** 成果連到案例研究的那一列。 */
+export interface CaseStudyLink {
+  readonly path: CaseStudyPath;
+  /** 例如「案例研究：15 秒花在哪裡」。 */
+  readonly label: string;
 }
 
 /** 成果底下的演講或分享；目前都是公司內部場合，頁面一律標示「公司內部」。 */

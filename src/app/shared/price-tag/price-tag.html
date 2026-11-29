@@ -1,0 +1,11 @@
+@let value = metric();
+<p class="price-label">{{ value.label }}</p>
+<!-- 刪除線與巨字只是視覺，讀屏另外念出「優化前／優化後」。 -->
+<p class="price-before">
+  <span class="visually-hidden">優化前</span><s>{{ value.before }}</s>
+</p>
+<p class="price-after">
+  <span class="visually-hidden">優化後</span>{{ value.after.value
+  }}<small>{{ value.after.unit }}</small>
+</p>
+<p class="price-change">{{ value.change }}</p>

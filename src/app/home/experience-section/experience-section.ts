@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Achievement, AchievementKind, Experience } from '../../content/content.model';
+import { PriceTag } from '../../shared/price-tag/price-tag';
 import { EvidencePanel } from '../evidence-panel/evidence-panel';
 import { HowItWasDonePanel } from '../how-it-was-done-panel/how-it-was-done-panel';
 
@@ -11,7 +12,7 @@ interface ExperienceView extends Experience {
 @Component({
   selector: 'app-experience-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [EvidencePanel, HowItWasDonePanel],
+  imports: [EvidencePanel, HowItWasDonePanel, PriceTag],
   templateUrl: './experience-section.html',
   styleUrl: './experience-section.scss',
 })

@@ -1,4 +1,11 @@
-import { AchievementKind, MilestoneKind, SiteContent, SkillTier } from './content.model';
+import {
+  AchievementKind,
+  CaseStudyPath,
+  FixScope,
+  MilestoneKind,
+  SiteContent,
+  SkillTier,
+} from './content.model';
 
 // 內容只取自 notes/content/ 已確認的草稿，並遵守其去識別化規則（這個檔案會進公開 repo）。
 export const siteContent: SiteContent = {
@@ -27,7 +34,8 @@ export const siteContent: SiteContent = {
           summary: '2,100 筆行程的行事曆，打開不用再等 15 秒；點日期格子也不再卡頓。',
           period: '2026-04～06',
           howItWasDone:
-            '共用的文字截斷元件把判斷寫在 template 的方法繫結裡，每次變更偵測都讀取版面尺寸，逼瀏覽器反覆重算版面；移出變更偵測路徑後省下約 12 秒，FullCalendar 改用官方的 eventContent callback 再省約 2.5 秒。互動卡頓則改用 OnPush 搭配 Signals、避免重複設定行事曆選項，並用閒置元件池重複使用動態建立的元件。之後再重構頁面與元件的 effect，釐清觸發時機與職責。',
+            '找出共用的文字截斷元件在每次變更偵測都讀取版面尺寸、逼瀏覽器反覆重算版面；自己的程式碼從根本修正，FullCalendar 內部的問題則降低每次觸發的成本。之後再重構頁面與元件的 effect，釐清觸發時機與職責。',
+          caseStudy: { path: CaseStudyPath.CalendarPerformance, label: '案例研究：15 秒花在哪裡' },
           metrics: [
             {
               label: '初始載入',
@@ -311,4 +319,152 @@ export const siteContent: SiteContent = {
       detail: '把機制說明、本機環境指南與規則寫成文件，讓團隊少走冤枉路。',
     },
   ],
+  // 來源：notes/content/case-studies/calendar-performance.md。示意程式碼是自己重寫的通用範例，不是公司的程式碼。
+  calendarCaseStudy: {
+    title: '行事曆效能優化',
+    lede: '找出「誰在逼瀏覽器重算版面」，再把問題分成可控與不可控，分別處理。',
+    method: '正式產品環境＋DevTools Performance；Chrome、Edge、Firefox 都能重現。',
+    methodology: ['先量測', '找真正的瓶頸', '分可控與不可控', '權衡修法的風險'],
+    stages: [
+      {
+        heading: '第一階段：初始渲染',
+        condition: '約 2,100 筆行程（約 70 筆 × 31 天）',
+        result: {
+          label: '初始渲染',
+          before: '約 15 秒',
+          after: { value: '0.5', unit: '秒' },
+          change: '縮短約 96%',
+        },
+        rootCause: {
+          paragraphs: [
+            '共用的文字截斷元件，把「要不要顯示 tooltip」寫成 template 上的方法，每次執行都讀取元素尺寸。初始載入時每筆行程都要算一次，之後每一輪變更偵測再全部重算，2,100 筆加起來就卡住了。這個元件以前只用在一頁 15～45 筆的列表，所以問題一直沒浮現。',
+          ],
+          diagram: {
+            title: '強制 reflow 是怎麼發生的',
+            steps: [
+              { title: '讀取 DOM 尺寸', detail: '寬高、捲動寬度這類數值' },
+              { title: '瀏覽器被迫重算版面', detail: '先同步完成 layout 才能回傳' },
+              { title: '上千個元件重複這件事', detail: '每筆行程各一次' },
+            ],
+            loopLabel: '每一輪變更偵測',
+            description:
+              'FullCalendar 同時在調整元素尺寸，讀寫交錯，瀏覽器只能一次次同步重算版面（強制 reflow）。',
+          },
+        },
+        fixes: [
+          {
+            title: '截斷判斷移出變更偵測路徑',
+            scope: FixScope.Controllable,
+            saving: '省下約 12 秒',
+            text: '不再隨變更偵測讀取 DOM。之後我也定下原則：template 不綁會被頻繁呼叫的方法。',
+            codeSamples: [
+              {
+                caption: 'Before：判斷寫成 template 上的方法',
+                code: `<!-- 每次變更偵測、每筆行程都呼叫一次 -->
+<span #text [title]="isTruncated(text) ? content() : ''">
+  {{ content() }}
+</span>
+
+isTruncated(element: HTMLElement): boolean {
+  // 讀取尺寸：逼瀏覽器先重算版面
+  return element.scrollWidth > element.clientWidth;
+}`,
+              },
+              {
+                caption: 'After：移出變更偵測路徑，例如滑鼠移入時才判斷',
+                code: `<!-- template 只讀已算好的值 -->
+<span #text [title]="tooltip()" (mouseenter)="checkTruncation(text)">
+  {{ content() }}
+</span>
+
+checkTruncation(element: HTMLElement): void {
+  // 只在使用者要看 tooltip 時讀一次尺寸
+  const truncated = element.scrollWidth > element.clientWidth;
+  this.tooltip.set(truncated ? this.content() : '');
+}`,
+              },
+            ],
+          },
+          {
+            title: '改用官方的 eventContent callback',
+            scope: FixScope.ThirdParty,
+            saving: '再省下約 2.5 秒',
+            text: '套件內部的 reflow 擋不掉，就降低每次的成本：自己建立行程內容元件，減少套件處理 DOM 的工作。',
+            codeSamples: [
+              {
+                caption: 'Before：行程內容寫在 .html 的 template 裡，交給套件渲染',
+                code: `<full-calendar [options]="options">
+  <ng-template #eventContent let-arg>
+    <div class="event">{{ arg.event.title }}</div>
+  </ng-template>
+</full-calendar>`,
+              },
+              {
+                caption: 'After：自己建立內容元件，直接交出 DOM 節點',
+                code: `eventContent: (arg) => {
+  const chip = this.viewContainer.createComponent(EventChip);
+  chip.setInput('event', arg.event);
+  return { domNodes: [chip.location.nativeElement] };
+},`,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: '第二階段：點選日期的卡頓',
+        condition: '約 3,100 筆行程，點選日期格子',
+        result: {
+          label: '點選日期的回應',
+          before: '約 1.75 秒',
+          after: { value: '240', unit: '毫秒' },
+          change: '縮短約 86%',
+        },
+        fixes: [
+          {
+            title: 'OnPush 搭配 Signals',
+            scope: FixScope.Controllable,
+            text: '變更偵測太多 → 有主動通知（例如 signal 改變）時才檢查元件。',
+          },
+          {
+            title: '不重複設定行事曆選項',
+            scope: FixScope.Controllable,
+            text: '重設選項會讓套件重新渲染 → 只在需要時才設定。',
+          },
+          {
+            title: '閒置元件池',
+            scope: FixScope.Controllable,
+            text: 'eventContent 被頻繁呼叫、每次都新建元件 → 先重用閒置的元件；首次渲染再省下 400 多毫秒。',
+            codeSamples: [
+              {
+                caption: 'Before：每次進入 callback 都新建元件',
+                code: `eventContent: (arg) => {
+  const chip = this.viewContainer.createComponent(EventChip);
+  chip.setInput('event', arg.event);
+  return { domNodes: [chip.location.nativeElement] };
+},`,
+              },
+              {
+                caption: 'After：先拿閒置的元件，沒有才新建',
+                code: `// 行程離開畫面時，元件放回 idleChips 等下次使用
+eventContent: (arg) => {
+  const chip = this.idleChips.pop()
+    ?? this.viewContainer.createComponent(EventChip);
+  chip.setInput('event', arg.event);
+  return { domNodes: [chip.location.nativeElement] };
+},`,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    judgement: {
+      label: '判斷',
+      heading: '為什麼不直接升級套件',
+      paragraphs: [
+        '頻繁觸發 reflow、頻繁呼叫 eventContent，官方回覆已在 v7 修正。但當時 v7 還不穩定，所以先用自己能控制的優化撐住效能，等新版穩定再升級：在「立即修好」和「穩定性風險」之間取捨。',
+      ],
+    },
+  },
 };

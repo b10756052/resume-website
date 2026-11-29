@@ -1,0 +1,28 @@
+@let content = diagram();
+<figure>
+  <!-- 圖裡的字對讀屏只是重複，名稱用 aria-label；完整說明是頁面上可見的文字，用 aria-describedby 指過去。 -->
+  <svg
+    viewBox="0 0 430 372"
+    role="img"
+    [attr.aria-label]="content.title"
+    [attr.aria-describedby]="descriptionId()"
+  >
+    @for (step of steps(); track step.number) {
+      <g [attr.transform]="step.transform">
+        <rect class="shadow" x="14" y="14" width="334" height="84" />
+        <rect class="box" x="8" y="8" width="334" height="84" />
+        <rect class="node" x="24" y="28" width="40" height="44" />
+        <text class="number" x="44" y="61">{{ step.number }}</text>
+        <text class="title" x="80" y="45">{{ step.title }}</text>
+        <text class="detail" x="80" y="73">{{ step.detail }}</text>
+      </g>
+    }
+    <!-- 步驟之間的向下箭頭。 -->
+    <path class="arrow" d="M178 104 V126 M178 234 V256" />
+    <path class="head" d="M170 126 H186 L178 136 Z M170 256 H186 L178 266 Z" />
+    <!-- 第三步繞回第一步：虛線表示同一件事一再重複。 -->
+    <path class="loop" d="M348 310 H392 V50 H362" />
+    <path class="head" d="M362 42 V58 L352 50 Z" />
+    <text class="loop-label" x="412" y="180">{{ content.loopLabel }}</text>
+  </svg>
+</figure>

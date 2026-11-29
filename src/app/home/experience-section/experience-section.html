@@ -27,18 +27,7 @@
                   @if (achievement.kind === AchievementKind.Metric) {
                     <div class="price-tags">
                       @for (metric of achievement.metrics; track metric.label) {
-                        <div class="price-tag">
-                          <p class="price-label">{{ metric.label }}</p>
-                          <!-- 刪除線與巨字只是視覺，讀屏另外念出「優化前／優化後」。 -->
-                          <p class="price-before">
-                            <span class="visually-hidden">優化前</span><s>{{ metric.before }}</s>
-                          </p>
-                          <p class="price-after">
-                            <span class="visually-hidden">優化後</span>{{ metric.after.value
-                            }}<small>{{ metric.after.unit }}</small>
-                          </p>
-                          <p class="price-change">{{ metric.change }}</p>
-                        </div>
+                        <app-price-tag [metric]="metric" />
                       }
                     </div>
                   }
@@ -58,6 +47,10 @@
                     [text]="howItWasDone"
                     [achievementId]="achievement.id"
                   />
+                }
+                <!-- 相對於 <base href> 的一般連結：整頁載入預先產生的案例研究頁，返回時瀏覽器會還原捲動位置。 -->
+                @if (achievement.caseStudy; as caseStudy) {
+                  <a class="disclosure case-study" [href]="caseStudy.path">{{ caseStudy.label }}</a>
                 }
                 @if (achievement.talks; as talks) {
                   <ul class="talks">

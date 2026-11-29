@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+/* 直欄的圖解在桌機不放大到整欄寬，字級和正文相近。 */
+svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+}
+
+/* 紙片方塊：米白紙面、2px 墨線、0 模糊的硬陰影（DESIGN.md The Hard Shadow Only Rule）。 */
+.shadow {
+  fill: var(--press-ink);
+}
+
+.box {
+  fill: var(--paper-cream);
+  stroke: var(--press-ink);
+  stroke-width: 2;
+}
+
+.node {
+  fill: var(--press-ink);
+}
+
+/* Bungee 只寫數字（DESIGN.md The Bungee Digits Only Rule）。 */
+.number {
+  font-family: var(--font-number);
+  font-size: 26px;
+  fill: var(--paper-cream);
+  text-anchor: middle;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 21px;
+  fill: var(--press-ink);
+}
+
+.detail {
+  font-size: 15.5px;
+  fill: var(--faded-ink);
+}
+
+.arrow,
+.loop {
+  fill: none;
+  stroke: var(--press-ink);
+  stroke-width: 2.5;
+}
+
+.loop {
+  stroke-dasharray: 7 5;
+}
+
+.head {
+  fill: var(--press-ink);
+}
+
+/* 中文直排沿著循環線，不用旋轉成側躺的字。 */
+.loop-label {
+  font-weight: 700;
+  font-size: 15px;
+  fill: var(--press-ink);
+  writing-mode: vertical-rl;
+  text-anchor: middle;
+}
