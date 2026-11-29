@@ -140,7 +140,6 @@ export function fakeSiteContent(): SiteContent {
       { title: '測試原則一', detail: '原則一的說明。' },
       { title: '測試原則二', detail: '原則二的說明。' },
     ],
-    closing: '這是測試用的結尾。',
   };
 }
 

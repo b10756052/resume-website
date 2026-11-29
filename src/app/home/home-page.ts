@@ -36,7 +36,6 @@ import { TopBar } from './top-bar/top-bar';
       <app-about-section
         [growthStory]="content.growthStory"
         [workingPrinciples]="content.workingPrinciples"
-        [closing]="content.closing"
       />
       <app-contact-section [profile]="content.profile" />
     </main>

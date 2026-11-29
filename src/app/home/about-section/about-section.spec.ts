@@ -59,8 +59,8 @@ describe('主頁路由：關於我的成長歷程', () => {
   });
 });
 
-describe('主頁路由：關於我的工作方式與結尾', () => {
-  it('工作方式依資料順序列出標題與一句說明，結尾接在最後', async () => {
+describe('主頁路由：關於我的工作方式', () => {
+  it('工作方式依資料順序列出標題與一句說明', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
     const principles = Array.from(
@@ -74,7 +74,5 @@ describe('主頁路由：關於我的工作方式與結尾', () => {
       { title: '測試原則一', detail: '原則一的說明。' },
       { title: '測試原則二', detail: '原則二的說明。' },
     ]);
-    const paragraphs = aboutSection(page).querySelectorAll('p');
-    expect(paragraphs[paragraphs.length - 1].textContent?.trim()).toBe('這是測試用的結尾。');
   });
 });

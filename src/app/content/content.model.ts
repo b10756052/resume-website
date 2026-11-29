@@ -15,8 +15,6 @@ export interface SiteContent {
   readonly growthStory: readonly GrowthStage[];
   /** 陣列順序就是顯示順序。 */
   readonly workingPrinciples: readonly WorkingPrinciple[];
-  /** 關於我的結尾段落：「先深再廣」的前後呼應。 */
-  readonly closing: string;
 }
 
 /** 一條工作方式：短標題做成貼紙，一句說明放在紙片上（撞色上只放短標籤）。 */

@@ -13,7 +13,7 @@ interface StageView extends GrowthStage {
   readonly milestones: readonly MilestoneView[];
 }
 
-/** 關於我：成長歷程 → 工作方式 → 結尾。 */
+/** 關於我：成長歷程 → 工作方式。 */
 @Component({
   selector: 'app-about-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,7 +23,6 @@ interface StageView extends GrowthStage {
 export class AboutSection {
   readonly growthStory = input.required<readonly GrowthStage[]>();
   readonly workingPrinciples = input.required<readonly WorkingPrinciple[]>();
-  readonly closing = input.required<string>();
 
   protected readonly stages = computed(() =>
     this.growthStory().map((stage) => this.toStageView(stage)),
