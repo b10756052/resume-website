@@ -21,7 +21,7 @@
 
 ## SCSS
 
-巢狀深度、`@import`、`&-suffix` 這類機械性規則由 `npm run lint`（stylelint）檢查，下面只列需要判斷的部分。
+巢狀深度、`@import`、`&-suffix`、`src/styles.scss` 以外寫死色值這類機械性規則由 `npm run lint`（stylelint）檢查，下面只列需要判斷的部分。
 
 - 設計 token（色彩、字體、間距）維持 `src/styles.scss` 的 CSS 變數，只有一份來源。media query 不能用 CSS 變數，所以斷點用 `src/styles/_breakpoints.scss` 的 SCSS 變數。
 - 重複出現的字級組合寫成 `src/styles/` 裡的 mixin（例如 `typography.label`），用 `@use` 引入。

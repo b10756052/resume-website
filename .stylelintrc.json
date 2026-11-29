@@ -4,6 +4,19 @@
   "rules": {
     "max-nesting-depth": 2,
     "at-rule-disallowed-list": ["import"],
-    "scss/selector-no-union-class-name": true
-  }
+    "scss/selector-no-union-class-name": true,
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch"]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles.scss"],
+      "rules": {
+        "color-no-hex": null,
+        "color-named": null,
+        "function-disallowed-list": null
+      }
+    }
+  ]
 }
