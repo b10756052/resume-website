@@ -1,0 +1,6 @@
+<!-- 優化前：行程內容寫在 .html 的 ng-template 裡，交給套件渲染；每筆行程都由套件新建一份。 -->
+<full-calendar [options]="options()" [events]="events()">
+  <ng-template #eventContent let-arg>
+    <app-before-event-chip [time]="arg.timeText" [content]="arg.event.title" />
+  </ng-template>
+</full-calendar>

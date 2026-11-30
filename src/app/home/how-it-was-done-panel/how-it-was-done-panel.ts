@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { DisclosureRow } from '../disclosure-row/disclosure-row';
+import { DisclosureRow } from '../../shared/disclosure-row/disclosure-row';
 
 /** 成果卡下緣的「怎麼做到的」展開列：給有興趣的人看做法，預設收合。 */
 @Component({

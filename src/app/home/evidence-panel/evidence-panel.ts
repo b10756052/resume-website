@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Evidence } from '../../content/content.model';
-import { DisclosureRow } from '../disclosure-row/disclosure-row';
+import { DisclosureRow } from '../../shared/disclosure-row/disclosure-row';
 
 /** 成果卡下緣的「證據」展開列：預設收合，展開後列出量測條件、量測方式，有團隊分工時再列分工。 */
 @Component({

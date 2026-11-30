@@ -1,0 +1,213 @@
+@use 'breakpoints';
+@use 'typography';
+
+/* 案例研究「親手試試」tab 裡的 Demo，放在案例研究頁的紙片上；按鈕、表格、月曆框依 DESIGN.md 的 Demo 規則。 */
+:host {
+  display: block;
+}
+
+.instructions {
+  max-width: 40em;
+  font-size: 17px;
+}
+
+/* 「示意」貼紙：芥末底、2px 墨框、Sticker lift、微歪，和案例研究的示意程式碼同一張貼紙。 */
+.sketch-tag {
+  @include typography.label;
+  display: inline-block;
+  padding: 1px 8px;
+  border: 2px solid var(--press-ink);
+  background: var(--mustard-marker);
+  box-shadow: 3px 3px 0 var(--press-ink);
+  color: var(--press-ink);
+  transform: rotate(-2deg);
+}
+
+/* 控制列：左邊模式切換（兩顆相連的方塊鈕），右邊重新渲染；可點高度至少 44px。 */
+.controls {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.modes {
+  display: flex;
+}
+
+button {
+  @include typography.label;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--press-ink);
+  font-size: 15px;
+  cursor: pointer;
+
+  /* 預先產生的 HTML 裡用 disabled；量測中用 aria-disabled，焦點留在按鈕上。 */
+  &:disabled,
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+/* 切換鈕：米白底，按下的那顆換成墨底米白字，和做法清單「可控」標籤同一種強調。 */
+.mode {
+  background: var(--paper-cream);
+  color: var(--press-ink);
+
+  & + & {
+    border-left-width: 0;
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--press-ink);
+    color: var(--paper-cream);
+  }
+
+  &:is(:disabled, [aria-disabled='true']):not([aria-pressed='true']) {
+    color: var(--faded-ink);
+  }
+}
+
+/* 重新渲染：墨底米白字加芥末硬陰影（DESIGN.md Button offset），量測中拿掉陰影、看起來按下去了。 */
+.rerender {
+  background: var(--press-ink);
+  color: var(--paper-cream);
+  box-shadow: 3px 3px 0 var(--mustard-marker);
+
+  &:is(:disabled, [aria-disabled='true']) {
+    box-shadow: none;
+    transform: translate(3px, 3px);
+  }
+}
+
+/* 結果表：桌機依內容寬度，手機撐滿；格子只放數字，單位在標題。 */
+.readout {
+  margin-top: var(--space-md);
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* 結果表標題：貼紙、標題、約略筆數排成一行；不繼承格子的 nowrap，太窄時整段換行而不是撐破表格。 */
+caption {
+  padding-bottom: 10px;
+  text-align: left;
+  white-space: normal;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.caption-title {
+  @include typography.label;
+}
+
+.caption-count {
+  font-size: 13px;
+  color: var(--faded-ink);
+}
+
+th,
+td {
+  padding: 8px 14px;
+  border: 1px solid var(--kraft-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  @include typography.label;
+  border-bottom: 2px solid var(--press-ink);
+}
+
+tbody th {
+  font-weight: 700;
+}
+
+/* 結果表的格子都很短，不換行；手機上縮小內距，三欄才放得下 375px。 */
+.results {
+  white-space: nowrap;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    width: 100%;
+  }
+
+  th,
+  td {
+    @media (max-width: breakpoints.$mobile-max) {
+      padding: 8px 10px;
+    }
+  }
+}
+
+/* 量測結果是數字，用 Space Mono 等寬對齊；這是示意數字，不用標價籤的紅與 Bungee。 */
+.results td {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-align: right;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 月曆區域：框在裡面捲動，遮罩固定蓋在框上，不跟著捲。 */
+.calendar {
+  position: relative;
+  margin-top: var(--space-md);
+}
+
+/* 量初始渲染時的遮罩：半透明米白蓋住月曆、擋下點擊，中間寫「量測中…」。 */
+.mask {
+  @include typography.label;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--paper-cream) 80%, transparent);
+  font-size: 15px;
+  cursor: progress;
+}
+
+/* 月曆框：固定高度、內部捲動，月曆再高也不把說明推遠。FullCalendar 的配色用它的 CSS 變數換成全站色彩。 */
+.frame {
+  height: 420px;
+  overflow: auto;
+  border: 2px solid var(--press-ink);
+  background: var(--paper-cream);
+  --fc-border-color: var(--kraft-rule);
+  --fc-page-bg-color: var(--paper-cream);
+  --fc-neutral-bg-color: var(--corkboard-sand);
+  --fc-today-bg-color: transparent;
+  /* 選取的日期用芥末螢光筆色；優化前的格子 class 也用這個變數，兩種模式看起來一樣。 */
+  --fc-highlight-color: color-mix(in srgb, var(--mustard-marker) 45%, transparent);
+  --fc-event-border-color: var(--press-ink);
+
+  @media (max-width: breakpoints.$mobile-max) {
+    height: 360px;
+  }
+}
+
+/* 手機上月曆每欄太窄、行程只剩時間，給月曆最小寬度，在框裡左右捲動。 */
+app-before-calendar,
+app-after-calendar {
+  display: block;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    min-width: 600px;
+  }
+}

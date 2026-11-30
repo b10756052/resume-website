@@ -12,7 +12,6 @@
       <p class="kicker">案例研究</p>
       <h1>{{ caseStudy.title }}</h1>
       <p class="lede">{{ caseStudy.lede }}</p>
-      <p class="method"><strong>量測方式</strong>{{ caseStudy.method }}</p>
     </div>
     <!-- 方法論只列步驟名稱當整頁的地圖，細節由下面各階段展開。 -->
     <div class="methodology">
@@ -25,75 +24,121 @@
     </div>
   </header>
 
-  @for (stage of stages; track stage.heading) {
-    <section class="card" [attr.aria-labelledby]="stage.headingId">
-      <div class="stage-head">
-        <div>
-          <h2 [id]="stage.headingId">{{ stage.heading }}</h2>
-          <p class="condition">{{ stage.condition }}</p>
-        </div>
-        <app-price-tag [metric]="stage.result" />
-      </div>
-
-      @if (stage.rootCause; as rootCause) {
-        <h3>根因</h3>
-        <!-- 桌機左文右圖，手機上下排；圖解的說明併在左欄文字裡，也是圖的文字替代說明。 -->
-        <div class="cause">
-          <div>
-            @for (paragraph of rootCause.paragraphs; track $index) {
-              <p class="prose">{{ paragraph }}</p>
-            }
-            <p class="prose reflow-note" [id]="stage.diagramDescriptionId">
-              <strong>{{ rootCause.diagram.title }}</strong>{{ rootCause.diagram.description }}
-            </p>
-          </div>
-          <app-reflow-diagram
-            [diagram]="rootCause.diagram"
-            [descriptionId]="stage.diagramDescriptionId"
-          />
-        </div>
-      }
-
-      <h3>做法</h3>
-      <ul class="fixes">
-        @for (fix of stage.fixes; track fix.title) {
-          <li>
-            <p class="fix-head">
-              <span class="scope" [attr.data-scope]="fix.scope">{{ fix.scopeLabel }}</span>
-              <strong>{{ fix.title }}</strong>
-              @if (fix.saving; as saving) {
-                <span class="saving">{{ saving }}</span>
-              }
-            </p>
-            <p class="fix-text">{{ fix.text }}</p>
-            @if (fix.codeSamples; as samples) {
-              <app-disclosure-row class="code-row" label="示意程式碼" [panelId]="fix.codePanelId">
-                @for (sample of samples; track sample.caption) {
-                  <figure class="sample">
-                    <!-- 示意程式碼是自己重寫的通用範例，每段都要標示「示意」（spec）。 -->
-                    <figcaption>
-                      <span class="sketch-tag">示意</span>{{ sample.caption }}
-                    </figcaption>
-                    <!-- 程式碼可能比紙片寬，橫向捲動區要能用鍵盤聚焦。 -->
-                    <pre tabindex="0"><code>{{ sample.code }}</code></pre>
-                  </figure>
-                }
-              </app-disclosure-row>
-            }
-          </li>
-        }
-      </ul>
-    </section>
-  }
-
-  @let judgement = caseStudy.judgement;
-  <section class="card" [attr.aria-label]="judgement.label">
-    <p class="kicker">{{ judgement.label }}</p>
-    <h2>{{ judgement.heading }}</h2>
-    @for (paragraph of judgement.paragraphs; track $index) {
-      <p class="prose">{{ paragraph }}</p>
+  <!-- 讀文章與親手試試是兩件事，用 tab 切換；預設是文章，沒有 JavaScript 時也讀得到。 -->
+  <div class="tabs" role="tablist" aria-label="案例研究內容">
+    @for (tab of tabViews(); track tab.id) {
+      <button
+        #tabButton
+        type="button"
+        role="tab"
+        class="tab"
+        [id]="tab.tabId"
+        [attr.aria-selected]="tab.selected"
+        [attr.aria-controls]="tab.panelId"
+        [tabIndex]="tab.tabIndex"
+        (click)="activeTab.set(tab.id)"
+        (keydown.arrowleft)="selectOtherTab()"
+        (keydown.arrowright)="selectOtherTab()"
+      >
+        {{ tab.label }}
+      </button>
     }
-  </section>
+  </div>
+
+  <div
+    class="panel"
+    role="tabpanel"
+    [id]="readTab.panelId"
+    [attr.aria-labelledby]="readTab.tabId"
+    [hidden]="isDemoActive()"
+  >
+    @for (stage of stages; track stage.heading) {
+      <section class="card" [attr.aria-labelledby]="stage.headingId">
+        <div class="stage-head">
+          <div>
+            <h2 [id]="stage.headingId">{{ stage.heading }}</h2>
+            <p class="condition">{{ stage.condition }}</p>
+          </div>
+          <app-price-tag [metric]="stage.result" />
+        </div>
+
+        @if (stage.rootCause; as rootCause) {
+          <h3>根因</h3>
+          <!-- 桌機左文右圖，手機上下排；圖解的說明併在左欄文字裡，也是圖的文字替代說明。 -->
+          <div class="cause">
+            <div>
+              @for (paragraph of rootCause.paragraphs; track $index) {
+                <p class="prose">{{ paragraph }}</p>
+              }
+              <p class="prose reflow-note" [id]="stage.diagramDescriptionId">
+                <strong>{{ rootCause.diagram.title }}</strong>{{ rootCause.diagram.description }}
+              </p>
+            </div>
+            <app-reflow-diagram
+              [diagram]="rootCause.diagram"
+              [descriptionId]="stage.diagramDescriptionId"
+            />
+          </div>
+        }
+
+        <h3>做法</h3>
+        <ul class="fixes">
+          @for (fix of stage.fixes; track fix.title) {
+            <li>
+              <p class="fix-head">
+                <span class="scope" [attr.data-scope]="fix.scope">{{ fix.scopeLabel }}</span>
+                <strong>{{ fix.title }}</strong>
+                @if (fix.saving; as saving) {
+                  <span class="saving">{{ saving }}</span>
+                }
+              </p>
+              <p class="fix-text">{{ fix.text }}</p>
+              @if (fix.codeSamples; as samples) {
+                <app-disclosure-row class="code-row" label="示意程式碼" [panelId]="fix.codePanelId">
+                  @for (sample of samples; track sample.caption) {
+                    <figure class="sample">
+                      <!-- 示意程式碼是自己重寫的通用範例，每段都要標示「示意」（spec）。 -->
+                      <figcaption>
+                        <span class="sketch-tag">示意</span>{{ sample.caption }}
+                      </figcaption>
+                      <!-- 程式碼可能比紙片寬，橫向捲動區要能用鍵盤聚焦。 -->
+                      <pre tabindex="0"><code>{{ sample.code }}</code></pre>
+                    </figure>
+                  }
+                </app-disclosure-row>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @let judgement = caseStudy.judgement;
+    <section class="card" [attr.aria-label]="judgement.label">
+      <p class="kicker">{{ judgement.label }}</p>
+      <h2>{{ judgement.heading }}</h2>
+      @for (paragraph of judgement.paragraphs; track $index) {
+        <p class="prose">{{ paragraph }}</p>
+      }
+    </section>
+  </div>
+
+  <!-- 每次切到這個 tab 都重新建立 Demo（視為第一次打開：優化後、結果表清空）；FullCalendar 在延遲載入的區塊裡。列印時不印。 -->
+  <div
+    class="panel card demo-panel"
+    role="tabpanel"
+    [id]="demoTab.panelId"
+    [attr.aria-labelledby]="demoTab.tabId"
+    [hidden]="!isDemoActive()"
+  >
+    @if (isDemoActive()) {
+      @defer (on immediate) {
+        <app-calendar-demo />
+      } @placeholder {
+        <p class="loading">Demo 載入中…</p>
+      }
+    }
+  </div>
 
   <footer>
     <a class="back" href="./">回到履歷</a>

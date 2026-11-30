@@ -1,0 +1,27 @@
+@use 'typography';
+
+/* 月曆格子裡的一筆行程：時間＋標題，標題太長時以省略號截斷（兩種模式外觀相同）。 */
+:host {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 1px 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--press-ink);
+}
+
+.time {
+  @include typography.label;
+  flex: none;
+  font-size: 12px;
+  color: var(--faded-ink);
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

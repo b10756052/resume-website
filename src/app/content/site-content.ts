@@ -1,6 +1,7 @@
 import {
   AchievementKind,
   CaseStudyPath,
+  DemoViewport,
   FixScope,
   MilestoneKind,
   SiteContent,
@@ -323,7 +324,6 @@ export const siteContent: SiteContent = {
   calendarCaseStudy: {
     title: '行事曆效能優化',
     lede: '找出「誰在逼瀏覽器重算版面」，再把問題分成可控與不可控，分別處理。',
-    method: '正式產品環境＋DevTools Performance；Chrome、Edge、Firefox 都能重現。',
     methodology: ['先量測', '找真正的瓶頸', '分可控與不可控', '權衡修法的風險'],
     stages: [
       {
@@ -465,6 +465,14 @@ eventContent: (arg) => {
       paragraphs: [
         '頻繁觸發 reflow、頻繁呼叫 eventContent，官方回覆已在 v7 修正。但當時 v7 還不穩定，所以先用自己能控制的優化撐住效能，等新版穩定再升級：在「立即修好」和「穩定性風險」之間取捨。',
       ],
+    },
+    // Demo 的程式碼完全自己重寫，假資料、不用公司的程式碼、畫面或錄影。
+    demo: {
+      instructions:
+        '用乾淨的環境還原當時的效果：切換優化前／優化後會重新量測，點任一天量點選的回應。',
+      resultCaption: '量測結果（毫秒）',
+      // 桌機約 2,100 筆（68 筆 × 31 天），和案例研究第一階段的測試條件一致。
+      eventsPerDay: { [DemoViewport.Desktop]: 68, [DemoViewport.Mobile]: 32 },
     },
   },
 };

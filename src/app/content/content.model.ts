@@ -20,19 +20,39 @@ export interface SiteContent {
 }
 
 /**
- * 行事曆效能優化的案例研究，頁面依序是：抬頭（結論、量測方式、方法論）→ 各階段 → 判斷。
+ * 行事曆效能優化的案例研究，頁面依序是：抬頭（結論、方法論）→ 各階段 → 判斷；另有「親手試試」tab 放 Demo。
  * 每個階段自成一張卡：結果（標價籤）→ 根因 → 做法，讀者一次只讀一個階段的完整故事。
  */
 export interface CalendarCaseStudy {
   readonly title: string;
   /** 一句話結論，放在標題下方。 */
   readonly lede: string;
-  readonly method: string;
   /** 方法論的步驟名稱，抬頭旁依序列出；細節由各階段展開。 */
   readonly methodology: readonly string[];
   /** 陣列順序就是顯示順序。 */
   readonly stages: readonly CaseStudyStage[];
   readonly judgement: JudgementSection;
+  /** 抬頭下方「親手試試」tab 裡的 Demo。 */
+  readonly demo: CalendarDemoContent;
+}
+
+/**
+ * 行事曆案例研究「親手試試」tab 裡的 Demo：用 FullCalendar v6 和假資料重現優化前後，讀者自己切換、量測。
+ * 數字依讀者的裝置而定，結果表標一張「示意」貼紙，不和案例研究的正式數字混在一起。
+ */
+export interface CalendarDemoContent {
+  /** 一句話說明怎麼操作，例如切換模式會重新量測、點日期會量回應。 */
+  readonly instructions: string;
+  /** 結果表標題，接在「示意」貼紙後面，例如「量測結果（毫秒）」；後面由頁面接上約略筆數。 */
+  readonly resultCaption: string;
+  /** 每天的行程筆數。桌機和案例研究一致；行動裝置的處理器較慢，筆數減半。 */
+  readonly eventsPerDay: Readonly<Record<DemoViewport, number>>;
+}
+
+/** Demo 的筆數依視窗寬度分兩種；寬度 ≤860px（和版面的手機斷點一致）算手機。 */
+export enum DemoViewport {
+  Desktop = 'desktop',
+  Mobile = 'mobile',
 }
 
 /** 一個優化階段：結果、根因（只有找到單一根因的階段有）與修正。 */

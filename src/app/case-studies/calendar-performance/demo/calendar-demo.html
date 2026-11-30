@@ -1,0 +1,80 @@
+<p class="instructions">{{ demo.instructions }}</p>
+
+<div class="controls" role="group" aria-label="Demo 控制項">
+  <div class="modes" role="group" aria-label="模式">
+    @for (button of modeButtons; track button.mode) {
+      <button
+        type="button"
+        class="mode"
+        [attr.aria-pressed]="mode() === button.mode"
+        [disabled]="!ready()"
+        [attr.aria-disabled]="renderingCalendar()"
+        (click)="selectMode(button.mode)"
+      >
+        {{ button.label }}
+      </button>
+    }
+  </div>
+  <button
+    type="button"
+    class="rerender"
+    [disabled]="!ready()"
+    [attr.aria-disabled]="renderingCalendar()"
+    (click)="rerender()"
+  >
+    {{ rerenderLabel() }}
+  </button>
+</div>
+
+<div class="readout">
+  <table class="results">
+    <caption>
+      <!-- 「示意」貼紙和案例研究的正式數字區隔；標題與約略筆數維持一行。 -->
+      <div class="caption">
+        <span class="sketch-tag">示意</span>
+        <span class="caption-title">{{ demo.resultCaption }}</span>
+        <span class="caption-count">{{ approximateCount() }}</span>
+      </div>
+    </caption>
+    <thead>
+      <tr>
+        <td></td>
+        @for (button of modeButtons; track button.mode) {
+          <th scope="col">{{ button.label }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of resultRows(); track row.label) {
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          @for (cell of row.cells; track $index) {
+            <td>{{ cell }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+  <!-- 最近一次的結果表上已經看得到，這裡只念給螢幕報讀器。 -->
+  <p class="visually-hidden" aria-live="polite">{{ announcement() }}</p>
+</div>
+
+<!-- 月曆很高，放在固定高度的框裡內部捲動，不把說明推遠；捲動區要能用鍵盤聚焦。
+     量測中蓋一層遮罩，讀者點不到月曆，也看得出正在量。 -->
+<div class="calendar" role="region" aria-label="月曆">
+  <div class="frame" tabindex="0">
+    @if (ready() && calendarShown()) {
+      @switch (mode()) {
+        @case (DemoMode.Before) {
+          <app-before-calendar [events]="monthEvents()" (dateClicked)="measureDateClick($event)" />
+        }
+        @case (DemoMode.After) {
+          <app-after-calendar [events]="monthEvents()" (dateClicked)="measureDateClick($event)" />
+        }
+      }
+    }
+  </div>
+  @if (showMask()) {
+    <div class="mask">量測中…</div>
+  }
+</div>

@@ -15,12 +15,57 @@ describe('案例研究路由：行事曆效能優化', () => {
     expect(textsOf(page, 'h2')).toEqual(['測試階段一標題', '測試階段二標題', '測試判斷標題']);
   });
 
-  it('抬頭交代量測方式，並依序列出方法論的步驟', async () => {
+  it('抬頭依序列出方法論的步驟', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
 
     const intro = page.querySelector<HTMLElement>('main header');
-    expect(intro?.textContent).toContain('測試量測方式');
     expect(textsOf(intro ?? page, 'ol > li')).toEqual(['測試步驟甲', '測試步驟乙']);
+  });
+
+  it('抬頭下方有「案例研究」「親手試試」兩個 tab，預設顯示案例研究、還沒載入 Demo', async () => {
+    const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
+
+    const [read, demo] = tabs(page);
+    expect(textsOf(page, '[role="tab"]')).toEqual(['案例研究', '親手試試']);
+    expect(read.getAttribute('aria-selected')).toBe('true');
+    expect(demo.getAttribute('aria-selected')).toBe('false');
+    expect(panelOf(page, read).hidden).toBe(false);
+    expect(panelOf(page, demo).hidden).toBe(true);
+    expect(panelOf(page, read).textContent).toContain('測試階段一標題');
+    expect(panelOf(page, demo).querySelector('button')).toBeNull();
+  });
+
+  it('點「親手試試」切換內容，案例研究的內容藏起來', async () => {
+    const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
+    const [read, demo] = tabs(page);
+
+    demo.click();
+    await settle();
+
+    expect(demo.getAttribute('aria-selected')).toBe('true');
+    expect(panelOf(page, demo).hidden).toBe(false);
+    expect(panelOf(page, read).hidden).toBe(true);
+  });
+
+  it('方向鍵在兩個 tab 間切換，焦點跟著移動；只有選取的 tab 在 Tab 鍵順序裡', async () => {
+    const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
+    const [read, demo] = tabs(page);
+    expect(read.tabIndex).toBe(0);
+    expect(demo.tabIndex).toBe(-1);
+
+    read.focus();
+    read.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await settle();
+
+    expect(demo.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(demo);
+    expect(demo.tabIndex).toBe(0);
+    expect(read.tabIndex).toBe(-1);
+
+    demo.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await settle();
+    expect(read.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(read);
   });
 
   it('每個階段在自己的段落裡用標價籤呈現結果與測試條件', async () => {
@@ -146,4 +191,16 @@ function fixItem(page: HTMLElement, title: string): HTMLElement {
     throw new Error(`找不到修正「${title}」`);
   }
   return item;
+}
+
+function tabs(page: HTMLElement): HTMLButtonElement[] {
+  return Array.from(page.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+}
+
+function panelOf(page: HTMLElement, tab: HTMLElement): HTMLElement {
+  const panel = page.querySelector<HTMLElement>(`#${tab.getAttribute('aria-controls')}`);
+  if (panel?.getAttribute('aria-labelledby') !== tab.id) {
+    throw new Error(`找不到 tab「${tab.textContent?.trim()}」的內容`);
+  }
+  return panel;
 }

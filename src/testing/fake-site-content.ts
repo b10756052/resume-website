@@ -2,6 +2,7 @@ import {
   AchievementKind,
   CalendarCaseStudy,
   CaseStudyPath,
+  DemoViewport,
   Experience,
   FixScope,
   MilestoneKind,
@@ -156,7 +157,6 @@ function fakeCalendarCaseStudy(): CalendarCaseStudy {
   return {
     title: '測試案例研究',
     lede: '測試案例研究的一句話。',
-    method: '測試量測方式',
     methodology: ['測試步驟甲', '測試步驟乙'],
     stages: [
       {
@@ -211,6 +211,12 @@ function fakeCalendarCaseStudy(): CalendarCaseStudy {
       label: '測試判斷',
       heading: '測試判斷標題',
       paragraphs: ['判斷段落。'],
+    },
+    // 每天只放幾筆，jsdom 裡渲染得快；測試不驗證數值大小。
+    demo: {
+      instructions: '測試操作說明',
+      resultCaption: '測試結果標題',
+      eventsPerDay: { [DemoViewport.Desktop]: 2, [DemoViewport.Mobile]: 1 },
     },
   };
 }

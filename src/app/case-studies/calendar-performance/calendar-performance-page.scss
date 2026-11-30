@@ -101,18 +101,6 @@ h1 {
   font-size: 19px;
 }
 
-.method {
-  margin-top: var(--space-sm);
-  max-width: 44em;
-  font-size: 15px;
-  color: var(--faded-ink);
-
-  strong {
-    margin-right: 0.6em;
-    color: var(--press-ink);
-  }
-}
-
 /* 方法論：只列步驟名稱，Bungee 數字寫序號（Bungee 只寫數字），左側 2px 墨線和標題區隔。 */
 .methodology {
   padding-left: var(--space-md);
@@ -144,6 +132,55 @@ h1 {
     padding: var(--space-sm) 0 0;
     border-left: 0;
     border-top: 2px dashed var(--press-ink);
+  }
+}
+
+/* tab：兩顆相連的 2px 墨框方塊鈕，選取的墨底米白字（和 Demo 的模式切換同一種語彙）；緊貼在下面的紙片上方。 */
+.tabs {
+  display: flex;
+  margin-bottom: calc(var(--space-md) - var(--space-lg));
+}
+
+.tab {
+  @include typography.label;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 2px solid var(--press-ink);
+  background: var(--paper-cream);
+  color: var(--press-ink);
+  font-size: 15px;
+  cursor: pointer;
+
+  & + & {
+    border-left-width: 0;
+  }
+
+  &[aria-selected='true'] {
+    background: var(--press-ink);
+    color: var(--paper-cream);
+  }
+}
+
+/* tab 的內容：紙片一張接一張；[hidden] 時不能被 display: grid 蓋掉。 */
+.panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.loading {
+  color: var(--faded-ink);
+}
+
+/* 列印時只印文章：不印 tab 與 Demo，文章的內容即使切到 Demo 也照印。 */
+@media print {
+  .tabs,
+  .demo-panel {
+    display: none;
+  }
+
+  .panel[hidden]:not(.demo-panel) {
+    display: grid;
   }
 }
 
