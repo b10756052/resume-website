@@ -21,7 +21,8 @@ Single-context：根目錄 `GLOSSARY.md` + `docs/adr/`。See `docs/agents/domain
 - 每張 ticket 在全新的 session 跑 `/implement <ticket 路徑>`，只讀這張 ticket 需要的檔案。
 - `/implement` 只能由使用者輸入，agent 呼叫不到。由其他 session 派發 ticket 時，brief 要寫出它的流程：先用 `tdd` skill 在路由層級切點（`src/testing/open-route.ts`）做紅綠循環，再依下一條做 code-review（2026-11-29 retro）。
 - 紅綠循環只跑單檔：`npx ng test --watch=false --include=<spec 路徑>`（約 8 秒）；全部測試留到收尾再跑。
-- `/implement` 收尾的 code-review 依手寫變更量決定做法：只算 `.ts`、`.html`，不算 `.spec.ts`、`.scss` 與 CLI 產生的樣板（測試與樣式已有 lint 把關）。這條優先於 skill 內建的流程（2026-11-29 決定，ticket 05 retro 調整）：
+- `/implement` 收尾做一次 code-review。交付後依使用者回饋改了手寫程式，改完用選項問答問使用者要不要再審，由使用者決定（2026-11-30 ticket 17 retro：審完後又大改，提交的版本沒審過；每輪都自動重審會拖慢調整）。
+- code-review 依手寫變更量決定做法：只算 `.ts`、`.html`，不算 `.spec.ts`、`.scss` 與 CLI 產生的樣板（測試與樣式已有 lint 把關）。這條優先於 skill 內建的流程（2026-11-29 決定，ticket 05 retro 調整）：
   - 300 行以內：由執行的 session 自己對照 `CODING_STANDARDS.md` 和 ticket 審查一次，結果分成「規範」和「需求」兩段回報。
   - 超過 300 行：照 code-review skill 開兩個平行 sub-agent。
 - 派 sub-agent 一律指定 `model: sonnet`，包括探索、走讀，以及 code-review skill 開的審查 sub-agent，以節省成本；ticket 實作的 session 本身不在此限（2026-11-29 決定）。
@@ -50,6 +51,7 @@ Single-context：根目錄 `GLOSSARY.md` + `docs/adr/`。See `docs/agents/domain
   不自行決定，也不同時讓兩個 skill 決定方向。
 - `huashu-design`、`impeccable`、`frontend-design` 都會自己決定設計方向；同一階段只能有一個主導。
 - **先看草圖再選方向**：不論由哪個 skill 主導，每個候選方向都先做成首屏草圖（真實內容）並截圖，使用者看過後才選要做成完整版的方向，不只憑文字方向卡決定（2026-11-28 決定）。
+- **截圖**：桌機加手機首屏用 `npm run shots -- <網址> [輸出資料夾]`（無頭 Chrome；內建瀏覽器面板隱藏時截圖是舊畫面、動畫與 requestAnimationFrame 會暫停）。
 - **設計文件的唯一依據是 `DESIGN.md`。** 原型階段照 `huashu-design` 寫 `direction-approved.md`、`polish-log.md`；使用者選定方向後，整理成根目錄的 `DESIGN.md`（可用 `/impeccable document`），之後實作只看 `DESIGN.md`。spec 的「視覺方向」段只寫「以 DESIGN.md 為準」，huashu 的檔案隨原型保存當紀錄。改設計時同步更新 `DESIGN.md`。
 - **Angular 實作階段**：用 `frontend-design` 加 `angular-developer`，依 `DESIGN.md` 落地。`frontend-design` 只負責落地品質，不重新選方向；Impeccable hook 在旁即時掃描；上線前跑 `/impeccable audit`，再跑 `/impeccable polish`；`web-design-guidelines` 選用。
 - Impeccable hook 回報的問題：真的有問題就修；確定是誤判才用最窄範圍的 ignore，並在回覆中說明；不確定就保留並說明原因。

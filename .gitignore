@@ -51,3 +51,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# npm run shots 的截圖輸出
+/shots/
