@@ -24,7 +24,9 @@
                 <div class="deal">
                   <div>
                     <h3>{{ achievement.title }}</h3>
-                    <p class="summary">{{ achievement.summary }}</p>
+                    @for (line of achievement.summaryLines; track $index) {
+                      <p class="summary">{{ line }}</p>
+                    }
                   </div>
                   <!-- 標價籤只給帶數字的成果；定性成果沒有數字，也就沒有標價籤。 -->
                   @if (achievement.kind === AchievementKind.Metric) {

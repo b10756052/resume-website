@@ -3,9 +3,13 @@ import { Achievement, AchievementKind, Experience } from '../../content/content.
 import { PriceTag } from '../../shared/price-tag/price-tag';
 import { HowItWasDonePanel } from '../how-it-was-done-panel/how-it-was-done-panel';
 
+/** 畫面用的成果：摘要已依換行拆成段落。 */
+type AchievementView = Achievement & { readonly summaryLines: readonly string[] };
+
 /** 畫面用的工作經歷：成果已依亮點排序，期間已組成顯示文字。 */
-interface ExperienceView extends Experience {
+interface ExperienceView extends Omit<Experience, 'achievements'> {
   readonly periodLabel: string;
+  readonly achievements: readonly AchievementView[];
 }
 
 @Component({
@@ -29,8 +33,15 @@ export class ExperienceSection {
     return {
       ...experience,
       periodLabel: this.periodLabel(experience),
-      achievements: this.sortByHighlightRank(experience.achievements),
+      achievements: this.sortByHighlightRank(experience.achievements).map((achievement) =>
+        this.toAchievementView(achievement),
+      ),
     };
+  }
+
+  // 一張卡講兩種情境時，摘要用換行分開，畫面上各自成段。
+  private toAchievementView(achievement: Achievement): AchievementView {
+    return { ...achievement, summaryLines: achievement.summary.split('\n') };
   }
 
   // 依期間由新到舊：工作經歷不重疊，比開始月份即可（`YYYY-MM` 字串可直接比較）。

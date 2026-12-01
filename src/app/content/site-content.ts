@@ -65,7 +65,7 @@ export const siteContent: SiteContent = {
           highlightRank: 2,
           title: '共用套件切版與 hotfix 自動化',
           summary:
-            '用 Azure Pipelines 把線性的手動步驟改成平行的 stage：例行切版原本要有人盯約 60 分鐘，現在按一下就在背景跑完；hotfix 也一鍵完成，每次省下約 1 小時。',
+            '用 Azure Pipelines 把兩條手動流程改成平行的 stage。\n例行切版：每個衝刺要有人盯約 60 分鐘，現在按一下就在背景跑完。\nhotfix：升版、發佈、裝進使用端專案、寫版本紀錄一鍵完成，每次省下約 1 小時。',
           period: '2026-09～11',
           howItWasDone:
             '先自動化每個衝刺必做、人工耗時最長的「開發 → 測試」切版，再接著完成 hotfix 切版。整理每個步驟的相依關係，把線性的手動流程改成平行的 stage；失敗時只重跑失敗的 stage，刻意禁止整條重跑，確保切版結果正確；用不佔用建置 agent 的方式呼叫檢查 API，並自動解析版號、寫入團隊 wiki 的版本紀錄。Hotfix 先平行預檢建置，全部通過才發佈，自動決定 patch 版號並裝進使用端專案。',
@@ -118,7 +118,7 @@ export const siteContent: SiteContent = {
           period: '2026-09～11',
           caseStudy: { path: CaseStudyPath.AgentWorkflow, label: '案例研究：看設計導覽' },
           howItWasDone:
-            '規格與實作計畫都經人核准才動程式；每個階段開始前先讀完指定的團隊規範，context 壓縮後第一件事就是重讀；交付時附自查清單與 Standards／Spec 雙軸審查。實際使用時，規格關卡在實作前就抓出後端設計文件少列的一組 API。',
+            '把流程拆成調查、規格、核准、實作、審查、交付六道關卡，每道都有明確的完成條件；規格經人確認才動程式，交付前再由兩個審查 Agent 分別對照程式規範與需求。規則在實際使用中持續補強，六道關卡與實際案例整理在案例研究。',
         },
         {
           kind: AchievementKind.Qualitative,

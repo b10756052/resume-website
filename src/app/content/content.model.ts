@@ -370,7 +370,8 @@ interface AchievementBase {
   /** 亮點排序：數字越小越前面，決定成果在工作經歷內的顯示順序；在全部成果中不重複。 */
   readonly highlightRank: number;
   readonly title: string;
-  /** 白話的結果摘要，顯示在標題下方。 */
+  /** 白話的結果摘要，顯示在標題下方；一張卡講兩種情境時用 `
+` 換行，畫面上各自成段。 */
   readonly summary: string;
   /** 時間軌上顯示的時間，例如 `2026-07～09`、`2026 下半年起`。 */
   readonly period: string;
