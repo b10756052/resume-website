@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T09:40:00+08:00",
+  "generatedAt": "2026-12-01T14:30:00+08:00",
   "title": "Design System: 蘇志傑 Jay Su 履歷網站",
   "extensions": {
     "colorMeta": {
@@ -24,15 +24,16 @@
       "label": { "displayName": "Label", "purpose": "日期、區塊標籤、職稱與聯絡資訊。" }
     },
     "shadows": [
-      { "name": "paper-lift", "value": "6px 6px 0 #1E1B18", "purpose": "成果卡、作品卡、成長歷程卡。" },
+      { "name": "paper-lift", "value": "6px 6px 0 #1E1B18", "purpose": "成果卡、作品卡、成長歷程卡、目錄紙片、案例研究的閱讀頁紙片。" },
       { "name": "pinned-backdrop", "value": "6px 6px 0 #1E1B18, -9px -8px 0 var(--node)", "purpose": "工作經歷的成果卡；底板色和時間軌節點同色。" },
       { "name": "tag-lift", "value": "5px 5px 0 #1E1B18", "purpose": "標價籤、定位語卡。" },
       { "name": "sticker-lift", "value": "4px 4px 0 #1E1B18", "purpose": "工作方式貼紙。" },
-      { "name": "button-offset", "value": "3px 3px 0 #E2A824", "purpose": "30 秒模式按鈕；開啟時改成墨色。" },
+      { "name": "button-offset", "value": "3px 3px 0 #E2A824", "purpose": "手機「目錄」按鈕（展開時改成墨色陰影）、案例研究 Demo 的「重新渲染」鈕。" },
       { "name": "number-shadow", "value": "4px 4px 0 #1E1B18 (text-shadow)", "purpose": "標價籤上的巨字數字。" }
     ],
     "motion": [
-      { "name": "scroll-smooth", "value": "scroll-behavior: smooth（prefers-reduced-motion 時關閉）", "purpose": "導覽錨點捲動；全站沒有其他動畫。" }
+      { "name": "scroll-smooth", "value": "scroll-behavior: smooth（prefers-reduced-motion 時關閉）", "purpose": "導覽錨點捲動。" },
+      { "name": "menu-reveal", "value": "0.16s ease-out，淡入並由上方 8px 滑到定位（prefers-reduced-motion 時不做）", "purpose": "手機目錄紙片的展開與收合。" }
     ],
     "breakpoints": [
       { "name": "mobile", "value": "860px" },
@@ -61,17 +62,17 @@
       "name": "證據展開列",
       "kind": "custom",
       "refersTo": "evidence-row",
-      "description": "卡片下緣可展開的一列；芥末方塊在展開時變墨色。",
-      "html": "<div class=\"ds-rows\"><button class=\"ds-row\" aria-expanded=\"true\">證據</button><dl class=\"ds-ev\"><dt>條件</dt><dd>約 2,100 筆行程</dd><dt>量測方式</dt><dd>正式產品環境，DevTools Performance</dd><dt>本人負責</dt><dd>獨立完成</dd></dl><button class=\"ds-row\" aria-expanded=\"false\">怎麼做到的</button></div>",
+      "description": "卡片下緣可展開的列：證據 → 怎麼做到的 → 案例研究；芥末方塊在展開時變墨色。",
+      "html": "<div class=\"ds-rows\"><button class=\"ds-row\" aria-expanded=\"true\">證據</button><dl class=\"ds-ev\"><dt>條件</dt><dd>約 2,100 筆行程</dd><dt>量測方式</dt><dd>正式產品環境，DevTools Performance</dd></dl><button class=\"ds-row\" aria-expanded=\"false\">怎麼做到的</button></div>",
       "css": ".ds-rows { border-top: 2px dashed #1E1B18; max-width: 560px; background: #F7F0E1; padding: 0 16px; font-family: 'Noto Sans TC', system-ui, sans-serif; color: #1E1B18; } .ds-row { font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0; background: none; border: 0; border-bottom: 1px solid #CDBF9F; font-weight: 700; cursor: pointer; text-align: left; color: inherit; } .ds-row::before { content: ''; width: 14px; height: 14px; flex: none; background: #E2A824; border: 2px solid #1E1B18; } .ds-row[aria-expanded='true']::before { background: #1E1B18; } .ds-row::after { content: '＋'; margin-left: auto; font-weight: 400; } .ds-row[aria-expanded='true']::after { content: '－'; } .ds-row:focus-visible { outline: 3px solid #2445A8; outline-offset: 3px; } .ds-ev { display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 14px; margin: 0; padding: 8px 0 14px; font-size: 15px; } .ds-ev dt { font-weight: 700; } .ds-ev dd { margin: 0; }"
     },
     {
-      "name": "30 秒模式按鈕",
+      "name": "手機目錄按鈕",
       "kind": "button",
       "refersTo": "button-mode",
-      "description": "頂欄唯一的按鈕；墨底加芥末硬陰影，開啟後變鈷藍。",
-      "html": "<button class=\"ds-mode\" aria-pressed=\"false\">30 秒模式</button> <button class=\"ds-mode\" aria-pressed=\"true\">回到完整版</button>",
-      "css": ".ds-mode { white-space: nowrap; font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 14px; font-weight: 700; background: #1E1B18; color: #F7F0E1; border: 0; padding: 0 14px; min-height: 44px; cursor: pointer; box-shadow: 3px 3px 0 #E2A824; transition: transform .15s; } .ds-mode:hover { transform: translate(-1px,-1px); } .ds-mode[aria-pressed='true'] { background: #2445A8; box-shadow: 3px 3px 0 #1E1B18; } .ds-mode:focus-visible { outline: 3px solid #2445A8; outline-offset: 3px; }"
+      "description": "手機頂欄唯一的按鈕：44px 墨色方塊，只有三條線圖示，展開時變鈷藍、圖示轉成 ×。",
+      "html": "<button class=\"ds-menu\" aria-label=\"目錄\" aria-expanded=\"false\"><span></span></button> <button class=\"ds-menu\" aria-label=\"關閉目錄\" aria-expanded=\"true\"><span></span></button>",
+      "css": ".ds-menu { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: #1E1B18; box-shadow: 3px 3px 0 #E2A824; cursor: pointer; transition: background .16s ease-out; } .ds-menu span, .ds-menu span::before, .ds-menu span::after { position: absolute; left: 14px; width: 16px; height: 2px; background: #F7F0E1; content: ''; transition: transform .16s ease-out; } .ds-menu span { top: 21px; } .ds-menu span::before { left: 0; top: -5px; } .ds-menu span::after { left: 0; top: 5px; } .ds-menu[aria-expanded='true'] { background: #2445A8; box-shadow: 3px 3px 0 #1E1B18; } .ds-menu[aria-expanded='true'] span { background: transparent; } .ds-menu[aria-expanded='true'] span::before { transform: translateY(5px) rotate(45deg); } .ds-menu[aria-expanded='true'] span::after { transform: translateY(-5px) rotate(-45deg); } .ds-menu:focus-visible { outline: 3px solid #2445A8; outline-offset: 3px; }"
     },
     {
       "name": "技能標籤",
@@ -96,16 +97,32 @@
       "description": "各自歪一點的貼紙，帶硬陰影。",
       "html": "<ul class=\"ds-stickers\"><li class=\"a\">先量測再優化</li><li class=\"b\">最小且正確</li><li class=\"c\">不為了共用而共用</li></ul>",
       "css": ".ds-stickers { display: flex; flex-wrap: wrap; gap: 14px; list-style: none; padding: 0; margin: 0; font-family: 'Noto Sans TC', system-ui, sans-serif; } .ds-stickers li { font-weight: 700; font-size: 18px; padding: 8px 16px; border: 2px solid #1E1B18; box-shadow: 4px 4px 0 #1E1B18; color: #1E1B18; } .ds-stickers .a { background: #E2A824; transform: rotate(-3deg); } .ds-stickers .b { background: #F7F0E1; transform: rotate(2deg); } .ds-stickers .c { background: #2445A8; color: #F7F0E1; transform: rotate(3deg); }"
+    },
+    {
+      "name": "閱讀頁紙片與 tab",
+      "kind": "card",
+      "refersTo": "reading-page",
+      "description": "案例研究的閱讀頁：不歪的紙片，上方是兩顆相連的墨框方塊 tab，選取的墨底米白字。",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">案例研究</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">親手試試</button></div><section class=\"ds-reading\"><p class=\"ds-kicker\">根因</p><h2>強制 reflow 一再重算版面</h2><p>每個行程元件讀取 DOM 尺寸，瀏覽器就得先重算版面；上千個元件重複這件事。</p></section>",
+      "css": ".ds-tabs { display: flex; margin-bottom: 18px; } .ds-tab { min-height: 44px; padding: 0 22px; border: 2px solid #1E1B18; background: #F7F0E1; color: #1E1B18; font: 700 15px 'Space Mono', ui-monospace, monospace; cursor: pointer; } .ds-tab + .ds-tab { border-left-width: 0; } .ds-tab[aria-selected='true'] { background: #1E1B18; color: #F7F0E1; } .ds-tab:focus-visible { position: relative; outline: 3px solid #2445A8; outline-offset: 3px; } .ds-reading { max-width: 640px; background: #F7F0E1; color: #1E1B18; border: 2px solid #1E1B18; box-shadow: 6px 6px 0 #1E1B18; padding: 40px 44px; font-family: 'Noto Sans TC', system-ui, sans-serif; line-height: 1.65; } .ds-kicker { margin: 0; font: 700 13px 'Space Mono', ui-monospace, monospace; color: #4F4A42; } .ds-reading h2 { margin: 4px 0 0; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 28px; line-height: 1.3; } .ds-reading p:last-child { margin: 8px 0 0; max-width: 40em; }"
+    },
+    {
+      "name": "關卡列（設計導覽）",
+      "kind": "nav",
+      "refersTo": "gate-tabs",
+      "description": "Agent 工作流的六道關卡：六格相連的墨框方塊鈕，Bungee 序號加粗體名稱，選取的墨底米白字；手機排成 3×2。",
+      "html": "<div class=\"ds-gates\" role=\"tablist\"><button class=\"ds-gate\" role=\"tab\" aria-selected=\"true\"><b>1</b>調查</button><button class=\"ds-gate\" role=\"tab\" aria-selected=\"false\"><b>2</b>規格</button><button class=\"ds-gate\" role=\"tab\" aria-selected=\"false\"><b>3</b>核准</button><button class=\"ds-gate\" role=\"tab\" aria-selected=\"false\"><b>4</b>實作</button><button class=\"ds-gate\" role=\"tab\" aria-selected=\"false\"><b>5</b>審查</button><button class=\"ds-gate\" role=\"tab\" aria-selected=\"false\"><b>6</b>交付</button></div>",
+      "css": ".ds-gates { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 720px; padding: 0 2px 2px 0; font-family: 'Noto Sans TC', system-ui, sans-serif; } @media (max-width: 860px) { .ds-gates { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .ds-gate { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; margin: 0 -2px -2px 0; padding: 0 8px; border: 2px solid #1E1B18; background: #F7F0E1; color: #1E1B18; font: inherit; font-weight: 700; cursor: pointer; } .ds-gate b { font-family: 'Bungee', sans-serif; font-weight: 400; font-size: 18px; } .ds-gate[aria-selected='true'] { background: #1E1B18; color: #F7F0E1; } .ds-gate:focus-visible { position: relative; z-index: 1; outline: 3px solid #2445A8; outline-offset: 3px; }"
     }
   ],
   "narrative": {
     "northStar": "證據布告欄（The Evidence Board）",
-    "overview": "這個網站是一面布告欄：每項成果是一張釘上去的紙片，微微歪斜、帶著墨色的硬陰影，紙片上貼著印刷出來的紅色標價籤，寫著優化前後的數字；翻開紙片下緣的「證據」，就看得到量測條件、量測方式與本人負責範圍。左側一條時間軌把所有紙片照時間排好，讓熱鬧的拼貼仍然有秩序。\n\n氣質是大膽、可信、有玩心。大膽來自米色底上的撞色與巨大的標價數字；可信來自「每個數字都附證據」以及「長文字一律放在米色紙片上」的閱讀紀律；玩心來自微歪的卡片、貼紙與幾何節點。它是履歷，招募者 30 秒內要讀到工作經歷與最強的成果，所以拼貼永遠不擋閱讀。",
+    "overview": "這個網站是一面布告欄：每項成果是一張釘上去的紙片，微微歪斜、帶著墨色的硬陰影，紙片上貼著印刷出來的紅色標價籤，寫著優化前後的數字；翻開紙片下緣的「證據」，就看得到量測條件與量測方式；再翻開「怎麼做到的」，就看得到做法。左側一條時間軌把所有紙片照時間排好，讓熱鬧的拼貼仍然有秩序。\n\n氣質是大膽、可信、有玩心。大膽來自米色底上的撞色與巨大的標價數字；可信來自「每個數字都附證據」以及「長文字一律放在米色紙片上」的閱讀紀律；玩心來自微歪的卡片、貼紙與幾何節點。它是履歷，招募者 30 秒內要讀到工作經歷與最強的成果，所以拼貼永遠不擋閱讀。\n\n已確認不要的方向：民國書衣類的東亞復古道具化外觀；「冷灰底＋白卡片＋側邊控制面板」這種 SaaS 儀表板外觀；姓名用冷藍。",
     "keyCharacteristics": [
       "兩欄骨架：左 22% 時間欄，右邊內容；工作經歷與成長歷程共用一條墨色時間軌。",
       "紙片卡：2px 墨線、6px 硬陰影、旋轉 -1.2° 或 1°，後面墊一塊和時間軌節點同色的色塊。",
       "標價籤：紅底、Bungee 巨字數字配宋體單位，是全頁唯一大面積的紅。",
-      "每個帶數字的成果都有一列可展開的「證據」。",
+      "每個帶數字的成果都有一列可展開的「證據」；有填做法的成果再多一列「怎麼做到的」。",
       "撞色各有一件事做，顏色不當裝飾亂用。"
     ],
     "rules": [
@@ -115,7 +132,7 @@
       { "name": "The Bungee Digits Only Rule（Bungee 只寫數字）", "body": "Bungee 只有大寫，所以只排數字；單位一律交給宋體，避免出現「0.5S」。", "section": "typography" },
       { "name": "The No Faux Italic Rule（不合成斜體）", "body": "全站 font-synthesis: none，中文不用斜體；強調用字重、螢光筆或標籤。", "section": "typography" },
       { "name": "The Hard Shadow Only Rule（只用硬陰影）", "body": "陰影一律 0 模糊、純色偏移。不要用 blur 的柔和陰影、玻璃擬態或發光。", "section": "elevation" },
-      { "name": "The Slight Tilt Rule（微歪）", "body": "卡片旋轉 -1.2° 或 1°（相鄰卡片交錯），標價籤 3° 與 -2°，貼紙 -3°～3°。歪的是紙，不是字：長文字所在的卡片角度不超過 1.2°。列印時全部歸零。", "section": "elevation" }
+      { "name": "The Slight Tilt Rule（微歪）", "body": "卡片旋轉 -1.2° 或 1°（相鄰卡片交錯），標價籤 3° 與 -2°，貼紙 -3°～3°。歪的是紙，不是字：長文字所在的卡片角度不超過 1.2°。列印時全部歸零。案例研究這類閱讀頁的紙片不歪（見 Components 案例研究頁）。", "section": "elevation" }
     ],
     "dos": [
       "Do 把紅色（#BE3E2B）留給優化後的結果與案例研究箭頭。",
