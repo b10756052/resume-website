@@ -1,5 +1,6 @@
 import { fakeSiteContent } from '../../testing/fake-site-content';
 import { openRoute } from '../../testing/open-route';
+import { sectionByLabel } from '../../testing/page-queries';
 
 // 路由層級渲染測試的範本：用 fakeSiteContent() 準備假內容、用 openRoute() 開啟路由，
 // 再只檢查使用者看得到的畫面；點擊等互動後先 await settle()。後續區塊的測試照這個寫法。
@@ -40,6 +41,27 @@ describe('主頁路由：抬頭', () => {
     const page = await openRoute('/', fakeSiteContent());
 
     expect(page.querySelector('img, [role="img"]')).toBeNull();
+  });
+
+  // 網站網址只給列印版：讓拿到 PDF 的人回到網站看案例研究，畫面上不需要再顯示一次。
+  it('設定網站網址時，抬頭有一個只供列印的網址連結', async () => {
+    const content = fakeSiteContent();
+    const page = await openRoute('/', {
+      ...content,
+      profile: { ...content.profile, siteUrl: 'https://ming.example.com/' },
+    });
+
+    const printOnly = sectionByLabel(page, '抬頭').querySelectorAll('.print-only');
+    expect(printOnly.length).toBe(1);
+    const link = printOnly[0].querySelector('a');
+    expect(link?.getAttribute('href')).toBe('https://ming.example.com/');
+    expect(link?.textContent?.trim()).toBe('https://ming.example.com/');
+  });
+
+  it('未設定網站網址時，抬頭沒有只供列印的網址', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(sectionByLabel(page, '抬頭').querySelector('.print-only')).toBeNull();
   });
 });
 

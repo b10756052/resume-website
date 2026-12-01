@@ -4,13 +4,24 @@
 .hero {
   padding: 60px 0 56px;
   align-items: center;
+
+  /* 紙上左欄的標籤不印，抬頭佔滿整寬；和工作經歷之間多留一點，抬頭自成一塊。 */
+  @media print {
+    display: block;
+    padding: 0 0 6mm;
+  }
 }
 
+/* 左欄的標籤是裝飾，紙上不印。 */
 .side {
   align-self: start;
   padding-top: var(--space-sm);
 
   @media (max-width: breakpoints.$mobile-max) {
+    display: none;
+  }
+
+  @media print {
     display: none;
   }
 }
@@ -53,12 +64,26 @@
       grid-template-columns: minmax(0, 1fr) clamp(72px, 24vw, 150px);
     }
   }
+
+  /* A4 寬度落在手機斷點內：列印寫在手機規則後面，照片維持在文字右邊。 */
+  @media print {
+    gap: 6mm;
+    align-items: start;
+
+    &:has(> .frame) {
+      grid-template-columns: minmax(0, 1fr) 24mm;
+    }
+  }
 }
 
 /* 手機版拆開文字欄，姓名與職稱才能和照片同列。 */
 .intro {
   @media (max-width: breakpoints.$mobile-max) {
     display: contents;
+  }
+
+  @media print {
+    display: block;
   }
 }
 
@@ -67,6 +92,10 @@ h1 {
   font-weight: 900;
   font-size: clamp(56px, 7vw, 96px);
   line-height: 1.05;
+
+  @media print {
+    font-size: 22pt;
+  }
 }
 
 /* 芥末螢光筆塊佔字身 58%–92% 的高度（DESIGN.md Typography）。 */
@@ -79,6 +108,13 @@ h1 {
   );
   padding: 0 6px;
   margin-left: -6px;
+
+  /* 螢光筆塊是裝飾，紙上不印。 */
+  @media print {
+    background: none;
+    padding: 0;
+    margin-left: 0;
+  }
 }
 
 .en {
@@ -86,11 +122,20 @@ h1 {
   font-size: 0.42em;
   margin-top: 10px;
   white-space: nowrap;
+
+  @media print {
+    margin-top: 1mm;
+  }
 }
 
 .role {
   @include typography.label;
   margin-top: 16px;
+
+  @media print {
+    margin-top: 2mm;
+    font-size: 9pt;
+  }
 }
 
 .pos {
@@ -102,6 +147,17 @@ h1 {
   padding: var(--space-sm) 18px;
   box-shadow: 5px 5px 0 var(--press-ink);
   transform: rotate(-1.2deg);
+
+  /* 紙上不歪、不加陰影（DESIGN.md Layout 列印）。 */
+  @media print {
+    max-width: none;
+    margin-top: 2mm;
+    font-size: 10pt;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    transform: none;
+  }
 }
 
 .pos,
@@ -120,11 +176,21 @@ h1 {
   padding: 0;
   list-style: none;
 
-  /* 連結的可點高度至少 44px（DESIGN.md Do's）。 */
+  @media print {
+    gap: 0 5mm;
+    margin-top: 1.5mm;
+    font-size: 8.5pt;
+  }
+
+  /* 連結的可點高度至少 44px（DESIGN.md Do's）；紙上不用點，回到一般行高。 */
   a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+
+    @media print {
+      min-height: 0;
+    }
   }
 }
 
@@ -132,7 +198,14 @@ h1 {
   position: relative;
   aspect-ratio: 3 / 4;
 
-  /* 照片後的鈷藍色塊與左下的橄欖圓，只露出一小截，讓姓名當第一眼。 */
+  /* 照片後的鈷藍色塊與左下的橄欖圓，只露出一小截，讓姓名當第一眼；紙上不印裝飾。 */
+  &::before,
+  &::after {
+    @media print {
+      display: none;
+    }
+  }
+
   &::before {
     content: '';
     position: absolute;
@@ -158,6 +231,12 @@ h1 {
     grid-row: 1 / span 2;
     margin-top: var(--space-xs);
   }
+
+  @media print {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: 0;
+  }
 }
 
 .photo {
@@ -170,4 +249,9 @@ h1 {
   border: 2px solid var(--press-ink);
   background: var(--paper-cream);
   transform: rotate(-1deg);
+
+  @media print {
+    border-width: 1px;
+    transform: none;
+  }
 }

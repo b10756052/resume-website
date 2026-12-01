@@ -160,10 +160,11 @@ export const siteContent: SiteContent = {
       ],
     },
   ],
-  // 「這個網站」等 repo 公開後才填 sourceUrl，填了作品卡才出現「看原始碼」連結（ticket 12）。
+  // 「履歷網站」等 repo 公開後才填 sourceUrl，填了作品卡才出現「看原始碼」連結（ticket 12）。
+  // 標題不寫「這個網站」：列印版的讀者拿著紙、不在網站上，會讀不懂（2026-12-01 ticket 13 本人決定）。
   projects: [
     {
-      title: '這個網站',
+      title: '履歷網站',
       description:
         '用 Angular 與 Signals 建置的履歷網站，和 AI Agent 協作完成。我替 Agent 搭了一套 harness：專案規則與程式規範、skills、lint 與測試關卡；從規格、tickets、TDD 到 code review 的過程都留在 repo 裡。',
     },

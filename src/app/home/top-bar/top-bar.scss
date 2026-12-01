@@ -6,6 +6,11 @@
   top: 0;
   z-index: 9;
   display: block;
+
+  /* 頂欄只是網站導覽，紙上不印。 */
+  @media print {
+    display: none;
+  }
 }
 
 /* 米色半透明加模糊，底部 2px 墨線（DESIGN.md Layout 頂欄）。手機的目錄紙片以它定位。 */

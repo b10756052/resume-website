@@ -162,6 +162,25 @@ describe('主頁路由：帶數字的成果與證據', () => {
     expect(panel.textContent).toContain('測試用團隊分工');
   });
 
+  // 紙上沒有展開按鈕：證據以精簡段印出，所以收合時也要在 DOM 裡。
+  it('即使收合，DOM 裡也有列印用的證據精簡段（條件、量測方式）', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const card = achievementCard(page, '測試成果乙');
+    expect(evidenceButton(card)?.getAttribute('aria-expanded')).toBe('false');
+    expect(textsOf(card, '.print-only')).toContain(
+      '證據｜條件：測試用條件：1,000 筆資料；量測方式：測試用量測方式',
+    );
+  });
+
+  it('有團隊分工時，列印用的證據精簡段再加上團隊分工', async () => {
+    const page = await openRoute('/', withTeamSplit(fakeSiteContent(), '測試用團隊分工'));
+
+    expect(textsOf(achievementCard(page, '測試成果乙'), '.print-only')).toContain(
+      '證據｜條件：測試用條件：1,000 筆資料；量測方式：測試用量測方式；團隊分工：測試用團隊分工',
+    );
+  });
+
   it('證據標籤是原生按鈕，鍵盤（Enter、空白鍵）可以操作', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
@@ -219,6 +238,16 @@ describe('主頁路由：怎麼做到的', () => {
     await settle();
     expect(button?.getAttribute('aria-expanded')).toBe('false');
     expect(panel?.hidden).toBe(true);
+  });
+
+  // 做法是一整段，適合在網站或面試講；紙上只印證據（2026-12-01 ticket 13 使用者決定）。
+  it('列印用的精簡段只有證據，沒有做法', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(textsOf(achievementCard(page, '測試成果乙'), '.print-only')).toEqual([
+      '證據｜條件：測試用條件：1,000 筆資料；量測方式：測試用量測方式',
+    ]);
+    expect(textsOf(achievementCard(page, '測試成果丙'), '.print-only')).toEqual([]);
   });
 
   it('是原生按鈕，鍵盤（Enter、空白鍵）可以操作', async () => {

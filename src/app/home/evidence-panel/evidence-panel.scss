@@ -13,3 +13,19 @@ dl {
 dt {
   font-weight: 700;
 }
+
+/* 紙上沒有展開按鈕：不印展開列，改印 .print-only 的「證據｜…」精簡段（DESIGN.md Layout 列印）。 */
+app-disclosure-row {
+  @media print {
+    display: none;
+  }
+}
+
+.print-only {
+  font-size: 8pt;
+  color: var(--faded-ink);
+
+  b {
+    color: var(--press-ink);
+  }
+}

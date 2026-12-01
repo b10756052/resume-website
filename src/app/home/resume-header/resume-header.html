@@ -20,6 +20,12 @@
         <li>
           <a [href]="links().githubHref">{{ links().githubLabel }}</a>
         </li>
+        <!-- 網站網址只印在紙上，讓拿到 PDF 的人回到網站看案例研究；畫面上已經在網站裡了。 -->
+        @if (profile().siteUrl; as siteUrl) {
+          <li class="print-only">
+            <a [href]="siteUrl">{{ siteUrl }}</a>
+          </li>
+        }
       </ul>
     </div>
     @if (profile().portrait; as portrait) {

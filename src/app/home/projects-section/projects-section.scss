@@ -5,6 +5,11 @@
 h2 {
   @include typography.headline;
   margin-bottom: var(--space-md);
+
+  @media print {
+    margin-bottom: 2mm;
+    font-size: 14pt;
+  }
 }
 
 .cards {
@@ -15,6 +20,11 @@ h2 {
   @media (max-width: breakpoints.$mobile-max) {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  @media print {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm;
+  }
 }
 
 /* 作品卡：紙片卡，相鄰卡片交錯微歪（DESIGN.md Elevation、The Slight Tilt Rule）。 */
@@ -22,18 +32,39 @@ h2 {
   transform: rotate(-1.2deg);
   @include card.paper;
 
+  /* 紙上不歪、不加陰影（DESIGN.md Layout 列印）。 */
+  @media print {
+    border-width: 1px;
+    padding: 2.5mm 3.5mm;
+    box-shadow: none;
+    transform: none;
+    break-inside: avoid;
+  }
+
   &:nth-child(even) {
     transform: rotate(1deg);
+
+    @media print {
+      transform: none;
+    }
   }
 
   p {
     margin-top: var(--space-xs);
     max-width: 40em;
+
+    @media print {
+      margin-top: 0.5mm;
+    }
   }
 }
 
 h3 {
   @include typography.title;
+
+  @media print {
+    font-size: 11pt;
+  }
 }
 
 /* 和證照「線上驗證 ↗」同一種外部連結；可點高度至少 44px（DESIGN.md Do's）。 */
@@ -43,4 +74,9 @@ h3 {
   min-height: 44px;
   margin-top: var(--space-xs);
   font-weight: 700;
+
+  /* 紙上不印互動用的連結（spec 列印）。 */
+  @media print {
+    display: none;
+  }
 }

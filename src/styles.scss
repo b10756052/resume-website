@@ -29,6 +29,12 @@
   --top-bar-height: 62px;
 }
 
+/* 列印：A4，邊界上下 12mm、左右 13mm（DESIGN.md Layout 列印）；在瀏覽器選「預設」邊界時就是這組。 */
+@page {
+  size: A4;
+  margin: 12mm 13mm;
+}
+
 /* 錨點跳轉（導覽、里程碑連到成果）後，目標不被 sticky 頂欄遮住。 */
 html {
   scroll-padding-top: calc(var(--top-bar-height) + var(--space-sm));
@@ -58,6 +64,13 @@ body {
   /* 中文不合成斜體與粗體（DESIGN.md The No Faux Italic Rule）。 */
   font-synthesis: none;
   line-break: strict;
+
+  /* 紙上字級縮小，才排得進 2 頁 A4；底色不印，紙就是白的。 */
+  @media print {
+    background: none;
+    font-size: 9pt;
+    line-height: 1.5;
+  }
 }
 
 a {
@@ -74,6 +87,13 @@ img {
   outline-offset: 3px;
 }
 
+/* 只印在紙上的內容（抬頭的網站網址、證據與做法的精簡段）：畫面上不顯示，讀屏也略過。 */
+.print-only {
+  @media not print {
+    display: none;
+  }
+}
+
 /* 內容最大寬 1240px，左右留白 44px。 */
 .wrap {
   max-width: 1240px;
@@ -82,6 +102,11 @@ img {
 
   @media (max-width: breakpoints.$mobile-max) {
     padding: 0 18px;
+  }
+
+  @media print {
+    max-width: none;
+    padding: 0;
   }
 }
 
@@ -94,11 +119,21 @@ img {
   @media (max-width: breakpoints.$mobile-max) {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* A4 的版面寬度落在手機斷點內，列印要寫在手機規則後面蓋過它，維持兩欄；時間欄 24mm。 */
+  @media print {
+    grid-template-columns: 24mm minmax(0, 1fr);
+    column-gap: 5mm;
+  }
 }
 
 /* 工作經歷之後的一般區塊（作品、技能、證照與學歷…）：上方 72px，左欄放區塊標籤。 */
 .block {
   padding-top: var(--space-xl);
+
+  @media print {
+    padding-top: 5mm;
+  }
 }
 
 .block-label {
@@ -108,5 +143,11 @@ img {
   @media (max-width: breakpoints.$mobile-max) {
     padding-top: 0;
     margin-bottom: 10px;
+  }
+
+  @media print {
+    padding-top: 1mm;
+    margin-bottom: 0;
+    font-size: 7.5pt;
   }
 }

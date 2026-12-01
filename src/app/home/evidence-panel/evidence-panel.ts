@@ -16,4 +16,15 @@ export class EvidencePanel {
   readonly achievementId = input.required<string>();
 
   protected readonly panelId = computed(() => `evidence-${this.achievementId()}`);
+
+  /** 紙上沒有展開按鈕，證據改印成一段（DESIGN.md Layout 列印）；欄位和展開後的定義列相同。 */
+  protected readonly printText = computed(() => {
+    const { condition, method, teamSplit } = this.evidence();
+    const parts = [`條件：${condition}`, `量測方式：${method}`];
+    // 和定義列一樣：只有確實有團隊分工時才寫。
+    if (teamSplit) {
+      parts.push(`團隊分工：${teamSplit}`);
+    }
+    return parts.join('；');
+  });
 }

@@ -6,6 +6,15 @@
 /* 時間軌：和成長歷程共用（src/styles/_rail.scss），節點和右側卡片底板同色（DESIGN.md Layout、時間軌節點）。 */
 .rail {
   @include rail.track;
+
+  /* 時間軌的直線與節點都是底色，紙上預設不印底色，乾脆不畫，只留時間欄的文字。 */
+  @media print {
+    padding-bottom: 0;
+
+    &::before {
+      display: none;
+    }
+  }
 }
 
 .achievements {
@@ -17,31 +26,62 @@
 .row {
   --node: var(--press-ink);
   @include rail.row;
+
+  @media print {
+    padding-top: 3mm;
+  }
 }
 
 /* 節點預設是方形；圓形與三角形見下方 .achievement。 */
 .when {
   @include rail.when;
 
+  @media print {
+    padding-left: 0;
+    font-size: 8pt;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
   small {
     display: block;
     font-size: 12px;
     font-weight: 400;
     color: var(--faded-ink);
+
+    @media print {
+      font-size: 7pt;
+    }
   }
 }
 
 .what {
   @include rail.what;
+
+  @media print {
+    padding: 0;
+  }
 }
 
 h2 {
   @include typography.headline;
+
+  @media print {
+    font-size: 14pt;
+  }
 }
 
 .role {
   @include typography.label;
   margin-top: 6px;
+
+  @media print {
+    margin-top: 0.5mm;
+    font-size: 8.5pt;
+  }
 }
 
 /* 成果卡：紙片卡加上 Pinned backdrop，左上墊一塊和節點同色的底板。 */
@@ -55,15 +95,33 @@ h2 {
       -9px -8px 0 var(--node),
     )
   );
+
+  /* 紙上不歪、不加陰影與底板（DESIGN.md Layout 列印）；一張成果卡不切在兩頁。 */
+  @media print {
+    border-width: 1px;
+    padding: 2.5mm 3.5mm;
+    box-shadow: none;
+    transform: none;
+    break-inside: avoid;
+  }
 }
 
 h3 {
   @include typography.title;
+
+  @media print {
+    font-size: 11pt;
+  }
 }
 
 .summary {
   margin-top: var(--space-xs);
   max-width: 40em;
+
+  @media print {
+    margin-top: 0.5mm;
+    max-width: none;
+  }
 }
 
 /* 標題與摘要在上；只有一個數字時，標價籤放在摘要右邊，兩個以上時在摘要下方橫排（DESIGN.md 成果卡）。 */
@@ -84,6 +142,11 @@ h3 {
       gap: 18px;
     }
   }
+
+  /* 紙上的標價籤是單行紅框，一律排在摘要下方。 */
+  @media print {
+    display: block;
+  }
 }
 
 .price-tags {
@@ -91,12 +154,24 @@ h3 {
   flex-wrap: wrap;
   gap: 18px 22px;
   margin-top: 4px;
+
+  @media print {
+    gap: 1.5mm 3mm;
+    margin-top: 1.5mm;
+  }
 }
 
 /* 展開列（證據、怎麼做到的、案例研究）：第一列以 2px 墨色虛線和卡片內容隔開，列與列之間是牛皮紙細線。 */
 .disclosure {
   margin-top: 16px;
   border-top: 2px dashed var(--press-ink);
+
+  /* 紙上沒有展開列，只印證據的精簡段，上方留一條細虛線。 */
+  @media print {
+    margin-top: 2mm;
+    padding-top: 1.5mm;
+    border-top-width: 1px;
+  }
 }
 
 .disclosure + .disclosure {
@@ -129,6 +204,11 @@ h3 {
     font-weight: 400;
   }
 
+  /* 紙上點不了，由抬頭的網站網址導回（2026-12-01 ticket 13 使用者決定）。 */
+  @media print {
+    display: none;
+  }
+
   &:hover {
     text-decoration-line: underline;
   }
@@ -139,6 +219,12 @@ h3 {
   padding: 0;
   margin-top: 12px;
   border-top: 2px dashed var(--press-ink);
+
+  @media print {
+    margin-top: 2mm;
+    border-top-width: 1px;
+    font-size: 8.5pt;
+  }
 
   li {
     display: flex;
@@ -155,6 +241,12 @@ h3 {
       flex-direction: column;
       gap: 0;
     }
+
+    @media print {
+      flex-direction: row;
+      gap: 4mm;
+      padding: 0.6mm 0;
+    }
   }
 
   small {
@@ -165,11 +257,31 @@ h3 {
     @media (max-width: breakpoints.$mobile-max) {
       flex: initial;
     }
+
+    @media print {
+      flex: none;
+      font-size: 7.5pt;
+    }
   }
 }
 
 /* 成果依位置輪替：節點顏色鈷藍→芥末→橄欖→梅紫，形狀方→圓→三角，相鄰卡片交錯微歪。 */
 .achievement {
+  /*
+   * 紙上的成果不標各自的日期，佔滿整寬排在公司底下：成果依亮點排序而不是時間，
+   * 帶日期的時間欄在紙上看起來像排錯了（2026-12-01 ticket 13 使用者決定）。
+   */
+  @media print {
+    display: block;
+    padding-top: 2.5mm;
+  }
+
+  .when {
+    @media print {
+      display: none;
+    }
+  }
+
   &:nth-child(4n + 1) {
     --node: var(--cobalt-pin);
   }
@@ -196,5 +308,9 @@ h3 {
 
   &:nth-child(even) .card {
     transform: rotate(1deg);
+
+    @media print {
+      transform: none;
+    }
   }
 }

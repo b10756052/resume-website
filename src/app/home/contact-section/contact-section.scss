@@ -1,6 +1,13 @@
 @use 'breakpoints';
 @use 'typography';
 
+/* 抬頭已經有聯絡方式，紙上不再印一次頁尾聯絡區塊。 */
+:host {
+  @media print {
+    display: none;
+  }
+}
+
 /* 主頁最後一個區塊：底部留白，卡片的硬陰影才不會貼著頁尾被切掉。 */
 section {
   padding-bottom: var(--space-xl);

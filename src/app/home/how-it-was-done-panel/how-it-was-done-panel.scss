@@ -1,6 +1,11 @@
 /* 做法說明：15px 褪墨色，一行最寬 44em（定案原型 .rows .detail）。 */
 :host {
   display: block;
+
+  /* 做法是一整段，留給網站與面試；紙上不印（2026-12-01 ticket 13 使用者決定）。 */
+  @media print {
+    display: none;
+  }
 }
 
 p {

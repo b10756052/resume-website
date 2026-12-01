@@ -14,15 +14,39 @@
   @media (max-width: breakpoints.$mobile-max) {
     min-width: 0;
   }
+
+  /* 紙上變成紅框紅字的單行：「名稱 優化前 → 優化後 幅度」，不歪、不加陰影，底色不印（DESIGN.md Layout 列印）。 */
+  @media print {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5mm;
+    inline-size: fit-content;
+    min-width: 0;
+    padding: 0.5mm 2mm;
+    background: none;
+    color: var(--result-red);
+    border: 1px solid var(--result-red);
+    box-shadow: none;
+    transform: none;
+    white-space: nowrap;
+  }
 }
 
 :host(:nth-child(even)) {
   transform: rotate(-2deg);
+
+  @media print {
+    transform: none;
+  }
 }
 
 .price-label {
   font-size: 13px;
   font-weight: 700;
+
+  @media print {
+    font-size: 8pt;
+  }
 }
 
 .price-before {
@@ -33,8 +57,19 @@
   white-space: nowrap;
   color: color-mix(in srgb, var(--paper-cream) 88%, transparent);
 
+  @media print {
+    margin-top: 0;
+    font-size: 8pt;
+    line-height: inherit;
+    color: inherit;
+  }
+
   s {
     text-decoration-thickness: 2px;
+
+    @media print {
+      text-decoration-thickness: 1px;
+    }
   }
 }
 
@@ -52,10 +87,28 @@
     font-size: 0.4em;
     margin-left: 0.1em;
     text-shadow: none;
+
+    @media print {
+      font-size: 0.75em;
+    }
   }
 
   @media (max-width: breakpoints.$mobile-max) {
     font-size: 52px;
+  }
+
+  @media print {
+    font-size: 11pt;
+    text-shadow: none;
+  }
+
+  /* 單行裡的「→」只是視覺提示，讀屏已經念「優化前／優化後」。 */
+  &::before {
+    @media print {
+      content: '→ ' / '';
+      font-family: var(--font-sans);
+      font-size: 8pt;
+    }
   }
 }
 
@@ -68,6 +121,15 @@
   padding: 1px 8px;
   font-size: 13.5px;
   font-weight: 700;
+
+  @media print {
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 8pt;
+  }
 }
 
 .visually-hidden {
