@@ -1,3 +1,6 @@
 <app-disclosure-row label="怎麼做到的" [panelId]="panelId()">
   <p>{{ text() }}</p>
+  @if (measurement(); as measurement) {
+    <p class="measurement">{{ measurement }}</p>
+  }
 </app-disclosure-row>

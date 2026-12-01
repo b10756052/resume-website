@@ -1,4 +1,4 @@
-import { fakeSiteContent } from '../../testing/fake-site-content';
+import { fakeSiteContent, fakeTwoExperienceContent } from '../../testing/fake-site-content';
 import { openRoute } from '../../testing/open-route';
 import { sectionByLabel } from '../../testing/page-queries';
 
@@ -10,7 +10,39 @@ describe('主頁路由：抬頭', () => {
 
     expect(page.querySelector('h1')?.textContent?.trim()).toBe('王小明 Ming Wang');
     expect(page.textContent).toContain('測試用前端工程師');
-    expect(page.textContent).toContain('這是一句測試用的定位。');
+    expect(page.textContent).toContain('這是一句測試用的定位，');
+  });
+
+  // 年資不寫死（notes profile.md）：從最早一段工作經歷的開始月份算到今天，滿 12 個月才算一年。
+  describe('定位句帶入年資', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it.each([
+      ['2027-02-28', '這是一句測試用的定位，2 年經驗。'],
+      ['2027-03-01', '這是一句測試用的定位，3 年經驗。'],
+    ])('假內容從 2024-03 開始，%s 時顯示「%s」', async (today, expected) => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(`${today}T12:00:00`));
+
+      const page = await openRoute('/', fakeSiteContent());
+
+      expect(sectionByLabel(page, '抬頭').querySelector('.pos')?.textContent?.trim()).toBe(
+        expected,
+      );
+    });
+
+    it('有兩段工作經歷時，從較早那段的開始月份算起', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2027-03-01T12:00:00'));
+
+      const page = await openRoute('/', fakeTwoExperienceContent());
+
+      expect(sectionByLabel(page, '抬頭').textContent).toContain(
+        '這是一句測試用的定位，6 年經驗。',
+      );
+    });
   });
 
   it('Email 是 mailto 連結，GitHub 連到個人頁', async () => {
@@ -56,6 +88,15 @@ describe('主頁路由：抬頭', () => {
     const link = printOnly[0].querySelector('a');
     expect(link?.getAttribute('href')).toBe('https://ming.example.com/');
     expect(link?.textContent?.trim()).toBe('https://ming.example.com/');
+  });
+
+  // 口號下面沒有內容接得上，標籤只是裝飾（2026-12-01 ticket 19 使用者決定拿掉）。
+  it('抬頭沒有「履歷」「用證據說話」這類裝飾標籤', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const header = sectionByLabel(page, '抬頭');
+    expect(header.textContent).not.toContain('履歷');
+    expect(header.textContent).not.toContain('用證據說話');
   });
 
   it('未設定網站網址時，抬頭沒有只供列印的網址', async () => {

@@ -14,3 +14,9 @@ p {
   color: var(--faded-ink);
   max-width: 44em;
 }
+
+/* 量測說明：接在做法下面、小一號，交代標價籤的數字怎麼量的（2026-12-01 ticket 19 取代證據展開列）。 */
+.measurement {
+  margin-top: -8px;
+  font-size: 13px;
+}

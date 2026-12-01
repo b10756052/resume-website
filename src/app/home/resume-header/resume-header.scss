@@ -5,46 +5,16 @@
   padding: 60px 0 56px;
   align-items: center;
 
-  /* 紙上左欄的標籤不印，抬頭佔滿整寬；和工作經歷之間多留一點，抬頭自成一塊。 */
+  /* 紙上抬頭佔滿整寬；和工作經歷之間多留一點，抬頭自成一塊。 */
   @media print {
     display: block;
     padding: 0 0 6mm;
   }
 }
 
-/* 左欄的標籤是裝飾，紙上不印。 */
-.side {
-  align-self: start;
-  padding-top: var(--space-sm);
-
-  @media (max-width: breakpoints.$mobile-max) {
-    display: none;
-  }
-
-  @media print {
-    display: none;
-  }
-}
-
-/* 左欄的區塊標籤：墨底與芥末各歪一點，像貼上去的紙條。 */
-.chip {
-  @include typography.label;
-  display: block;
-  inline-size: fit-content;
-  background: var(--press-ink);
-  color: var(--paper-cream);
-  padding: 2px 10px;
-  transform: rotate(-2deg);
-
-  & + .chip {
-    margin-top: var(--space-xs);
-    background: var(--mustard-marker);
-    color: var(--press-ink);
-    transform: rotate(1.5deg);
-  }
-}
-
+/* 左欄的標籤拿掉後留白，內容維持在右欄，和下方工作經歷對齊（2026-12-01 ticket 19；抬頭怎麼補見 ticket 20）。 */
 .main {
+  grid-column: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 48px;
@@ -57,6 +27,7 @@
 
   /* 手機版照片和姓名並排，定位語與聯絡方式接在下方佔滿整列。 */
   @media (max-width: breakpoints.$mobile-max) {
+    grid-column: auto;
     gap: 0 var(--space-md);
     align-items: start;
 

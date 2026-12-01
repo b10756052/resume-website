@@ -84,6 +84,18 @@ h2 {
   }
 }
 
+/* 公司產品：職稱下一行的褪墨色小字。 */
+.product {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--faded-ink);
+
+  @media print {
+    margin-top: 0;
+    font-size: 8.5pt;
+  }
+}
+
 /* 成果卡：紙片卡加上 Pinned backdrop，左上墊一塊和節點同色的底板。 */
 .card {
   transform: rotate(-1.2deg);

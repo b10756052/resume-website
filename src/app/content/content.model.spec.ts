@@ -14,11 +14,23 @@ const evidence = {
   method: 'DevTools Performance',
 };
 
+const howItWasDone = '先量測再修正。';
+
 // @ts-expect-error 帶數字的成果缺少證據
 const metricWithoutEvidence: Achievement = {
   ...base,
   kind: AchievementKind.Metric,
   metrics: [metric],
+  howItWasDone,
+};
+
+// 量測說明接在「怎麼做到的」下面，帶數字的成果少了做法，量測說明就沒地方放。
+// @ts-expect-error 帶數字的成果缺少做法
+const metricWithoutHowItWasDone: Achievement = {
+  ...base,
+  kind: AchievementKind.Metric,
+  metrics: [metric],
+  evidence,
 };
 
 const metricWithoutNumbers: Achievement = {
@@ -27,6 +39,7 @@ const metricWithoutNumbers: Achievement = {
   // @ts-expect-error 帶數字的成果至少要有一組數字
   metrics: [],
   evidence,
+  howItWasDone,
 };
 
 const metricWithIncompleteEvidence: Achievement = {
@@ -35,6 +48,7 @@ const metricWithIncompleteEvidence: Achievement = {
   metrics: [metric],
   // @ts-expect-error 證據少了量測方式
   evidence: { condition: evidence.condition },
+  howItWasDone,
 };
 
 const qualitativeWithNumbers: Achievement = {
@@ -54,21 +68,21 @@ const qualitativeWithEvidence: Achievement = {
 describe('成果的型別：沒有證據就不能有數字', () => {
   it('合法的帶數字成果與定性成果都能編譯', () => {
     const valid: Achievement[] = [
-      { ...base, kind: AchievementKind.Metric, metrics: [metric, metric], evidence },
+      { ...base, kind: AchievementKind.Metric, metrics: [metric, metric], evidence, howItWasDone },
       { ...base, kind: AchievementKind.Qualitative },
     ];
 
     expect(valid).toHaveLength(2);
   });
 
-  it('「怎麼做到的」兩種成果都可以填；團隊分工只在有分工時才填', () => {
+  it('「怎麼做到的」帶數字的成果必填、定性成果選填；團隊分工只在有分工時才填', () => {
     const valid: Achievement[] = [
       {
         ...base,
         kind: AchievementKind.Metric,
         metrics: [metric],
         evidence: { ...evidence, teamSplit: '本人負責前端，後端由同事完成' },
-        howItWasDone: '先量測再修正。',
+        howItWasDone,
       },
       { ...base, kind: AchievementKind.Qualitative, howItWasDone: '整合成一層。' },
     ];
@@ -80,11 +94,12 @@ describe('成果的型別：沒有證據就不能有數字', () => {
     // 只為了讓上面的範例被引用；真正的檢查發生在編譯期。
     expect([
       metricWithoutEvidence,
+      metricWithoutHowItWasDone,
       metricWithoutNumbers,
       metricWithIncompleteEvidence,
       qualitativeWithNumbers,
       qualitativeWithEvidence,
-    ]).toHaveLength(5);
+    ]).toHaveLength(6);
   });
 });
 

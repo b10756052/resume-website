@@ -267,7 +267,11 @@ export interface Profile {
   readonly name: string;
   readonly englishName: string;
   readonly title: string;
-  readonly positioning: string;
+  /**
+   * 抬頭的定位句。年資不寫死（數字會過期），由頁面從最早一段工作經歷的開始月份算到今天、
+   * 滿 12 個月算一年後帶進來。
+   */
+  readonly positioning: (careerYears: number) => string;
   readonly email: string;
   readonly githubUsername: string;
   /** 未提供時頁面不顯示照片，也不留空框。 */
@@ -285,6 +289,8 @@ export interface Portrait {
 export interface Experience {
   readonly company: string;
   readonly title: string;
+  /** 公司的產品，讓讀者知道在做什麼，例如「企業雲端辦公平台 UOF X（BPM、EIP、DMS）」；沒填就不顯示。 */
+  readonly product?: string;
   /** `YYYY-MM`。 */
   readonly startMonth: string;
   /** `YYYY-MM`；未設定代表仍在職，頁面顯示「至今」。 */
@@ -293,7 +299,7 @@ export interface Experience {
   readonly achievements: readonly Achievement[];
 }
 
-/** 成果的種類：帶數字的成果必須附證據，定性成果不能有數字。 */
+/** 成果的種類：帶數字的成果必須附證據與做法，定性成果不能有數字。 */
 export enum AchievementKind {
   Metric = 'metric',
   Qualitative = 'qualitative',
@@ -305,12 +311,16 @@ export enum AchievementKind {
  */
 export type Achievement = MetricAchievement | QualitativeAchievement;
 
-/** 有數字、附證據的成果；畫面上顯示標價籤與證據標籤。 */
+/**
+ * 有數字、附證據的成果；畫面上顯示標價籤，證據以量測說明接在「怎麼做到的」下面，
+ * 所以做法必填（2026-12-01 ticket 19 拿掉證據展開列）。
+ */
 export interface MetricAchievement extends AchievementBase {
   readonly kind: AchievementKind.Metric;
   /** 至少一組；一項成果可以有多組數字（例如行事曆的初始載入與互動）。 */
   readonly metrics: readonly [Metric, ...Metric[]];
   readonly evidence: Evidence;
+  readonly howItWasDone: string;
 }
 
 /** 只有文字描述的成果；欄位設成 `never`，帶了數字或證據就編譯失敗。 */
@@ -339,7 +349,7 @@ export interface MetricValue {
   readonly unit: string;
 }
 
-/** 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。 */
+/** 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。畫面上以「量測：條件；量測方式。」接在做法下面。 */
 export interface Evidence {
   /** 資料量或測試條件。 */
   readonly condition: string;
@@ -364,7 +374,7 @@ interface AchievementBase {
   readonly summary: string;
   /** 時間軌上顯示的時間，例如 `2026-07～09`、`2026 下半年起`。 */
   readonly period: string;
-  /** 「怎麼做到的」展開列的文字；帶數字與定性成果都可以有，沒填就不顯示這列。 */
+  /** 「怎麼做到的」展開列的文字；帶數字的成果必填，定性成果沒填就不顯示這列。 */
   readonly howItWasDone?: string;
   /** 只有「知識分享與團隊影響力」這類成果才有；演講不是獨立的內容類別。 */
   readonly talks?: readonly Talk[];

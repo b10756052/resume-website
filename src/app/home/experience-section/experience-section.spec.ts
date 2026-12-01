@@ -18,6 +18,15 @@ describe('主頁路由：工作經歷', () => {
     expect(experience.textContent).toContain('2024-03 — 至今');
   });
 
+  // 讓讀者知道公司做什麼產品（2026-12-01 ticket 19 審查回饋）；沒填的工作經歷不顯示這行。
+  it('有填產品時，公司與職稱底下顯示產品；沒填的工作經歷不顯示', async () => {
+    const page = await openRoute('/', fakeTwoExperienceContent());
+
+    const [current, earlier] = experienceArticles(page);
+    expect(current.querySelector('.product')?.textContent?.trim()).toBe('測試用雲端平台（甲、乙）');
+    expect(earlier.querySelector('.product')).toBeNull();
+  });
+
   it('成果列在所屬工作經歷底下，依亮點排序顯示，即使資料順序是打亂的', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
@@ -68,17 +77,115 @@ describe('主頁路由：工作經歷', () => {
   });
 });
 
-describe('主頁路由：帶數字的成果與證據', () => {
-  function evidenceButton(card: HTMLElement): HTMLButtonElement | null {
-    return rowButton(card, '證據');
-  }
+describe('主頁路由：帶數字的成果', () => {
+  it('帶數字的成果顯示每一組標價籤（優化前 → 優化後與幅度）', async () => {
+    const page = await openRoute('/', fakeSiteContent());
 
-  // 假內容裡只有「測試成果乙」帶數字，證據面板就是它的。
-  function evidencePanel(page: HTMLElement): HTMLElement {
-    const button = evidenceButton(achievementCard(page, '測試成果乙'));
+    const card = achievementCard(page, '測試成果乙');
+    const tags = Array.from(card.querySelectorAll('.price-tag'), (tag) => tag.textContent ?? '');
+    expect(tags).toHaveLength(2);
+    expect(tags[0]).toContain('測試載入');
+    expect(tags[0]).toContain('20 秒');
+    expect(tags[0]).toContain('2秒');
+    expect(tags[0]).toContain('縮短約 90%');
+    expect(tags[1]).toContain('測試互動');
+    expect(tags[1]).toContain('90毫秒');
+  });
+
+  it('定性成果沒有標價籤', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    for (const title of ['測試成果甲', '測試成果丙']) {
+      expect(achievementCard(page, title).querySelector('.price-tag')).toBeNull();
+    }
+  });
+
+  it('帶數字與定性成果混排時，仍依亮點排序', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const titles = textsOf(experienceArticles(page)[0], 'h3');
+    expect(titles).toEqual(['測試成果甲', '測試成果乙', '測試成果丙']);
+    expect(achievementCard(page, '測試成果乙').querySelector('.price-tag')).not.toBeNull();
+  });
+});
+
+describe('主頁路由：怎麼做到的', () => {
+  // 帶數字的成果在型別上一定有做法與量測條件，所以一定有這列；定性成果沒填就沒有。
+  it('帶數字的成果與有填做法的定性成果顯示這列，沒填的定性成果不顯示', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(rowButton(achievementCard(page, '測試成果乙'), '怎麼做到的')).not.toBeNull();
+    expect(rowButton(achievementCard(page, '測試成果丙'), '怎麼做到的')).not.toBeNull();
+    expect(rowButton(achievementCard(page, '測試成果甲'), '怎麼做到的')).toBeNull();
+  });
+
+  // 「證據」展開列拿掉，量測條件併進做法（2026-12-01 ticket 19 使用者決定）。
+  it('成果卡上只有「怎麼做到的」一個展開列，沒有證據列', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(textsOf(achievementCard(page, '測試成果乙'), 'button')).toEqual(['怎麼做到的']);
+    expect(textsOf(achievementCard(page, '測試成果丙'), 'button')).toEqual(['怎麼做到的']);
+  });
+
+  it('預設收合，點擊後展開顯示做法文字，aria-expanded 隨之改變', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const button = rowButton(achievementCard(page, '測試成果丙'), '怎麼做到的');
+    const panel = page.querySelector<HTMLElement>(`#${button?.getAttribute('aria-controls')}`);
+    expect(panel).not.toBeNull();
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    expect(panel?.hidden).toBe(true);
+
+    button?.click();
+    await settle();
+    expect(button?.getAttribute('aria-expanded')).toBe('true');
+    expect(panel?.hidden).toBe(false);
+    expect(panel?.textContent?.trim()).toBe('丙的做法說明。');
+
+    button?.click();
+    await settle();
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    expect(panel?.hidden).toBe(true);
+  });
+
+  it('帶數字的成果展開後，做法下面多一行量測說明（條件與量測方式）', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p')).toEqual([
+      '乙的做法說明。',
+      '量測：測試用條件：1,000 筆資料；測試用量測方式。',
+    ]);
+  });
+
+  it('有團隊分工時，量測說明再加上團隊分工', async () => {
+    const page = await openRoute('/', withTeamSplit(fakeSiteContent(), '測試用團隊分工'));
+
+    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p')).toContain(
+      '量測：測試用條件：1,000 筆資料；測試用量測方式；團隊分工：測試用團隊分工。',
+    );
+  });
+
+  // 紙上只印摘要與標價籤：做法與量測說明留給網站與面試（2026-12-01 ticket 19 使用者決定）。
+  it('成果卡沒有列印用的精簡段', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(achievementCard(page, '測試成果乙').querySelector('.print-only')).toBeNull();
+  });
+
+  it('是原生按鈕，鍵盤（Enter、空白鍵）可以操作', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const button = rowButton(achievementCard(page, '測試成果乙'), '怎麼做到的');
+    expect(button?.tagName).toBe('BUTTON');
+    expect(button?.type).toBe('button');
+    expect(button?.disabled).toBe(false);
+  });
+
+  function howItWasDonePanel(page: HTMLElement, title: string): HTMLElement {
+    const button = rowButton(achievementCard(page, title), '怎麼做到的');
     const panel = page.querySelector<HTMLElement>(`#${button?.getAttribute('aria-controls')}`);
     if (!panel) {
-      throw new Error('找不到證據面板');
+      throw new Error(`找不到「${title}」的做法面板`);
     }
     return panel;
   }
@@ -99,165 +206,6 @@ describe('主頁路由：帶數字的成果與證據', () => {
       ],
     };
   }
-
-  it('帶數字的成果顯示每一組標價籤（優化前 → 優化後與幅度）與證據標籤', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const card = achievementCard(page, '測試成果乙');
-    const tags = Array.from(card.querySelectorAll('.price-tag'), (tag) => tag.textContent ?? '');
-    expect(tags).toHaveLength(2);
-    expect(tags[0]).toContain('測試載入');
-    expect(tags[0]).toContain('20 秒');
-    expect(tags[0]).toContain('2秒');
-    expect(tags[0]).toContain('縮短約 90%');
-    expect(tags[1]).toContain('測試互動');
-    expect(tags[1]).toContain('90毫秒');
-    expect(evidenceButton(card)).not.toBeNull();
-  });
-
-  it('定性成果沒有標價籤，也沒有證據標籤', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    for (const title of ['測試成果甲', '測試成果丙']) {
-      const card = achievementCard(page, title);
-      expect(card.querySelector('.price-tag')).toBeNull();
-      expect(evidenceButton(card)).toBeNull();
-    }
-  });
-
-  it('證據預設收合，點擊後展開顯示條件與量測方式，再點一次收合', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const button = evidenceButton(achievementCard(page, '測試成果乙'));
-    const panel = page.querySelector<HTMLElement>(`#${button?.getAttribute('aria-controls')}`);
-    expect(panel).not.toBeNull();
-    expect(button?.getAttribute('aria-expanded')).toBe('false');
-    expect(panel?.hidden).toBe(true);
-
-    button?.click();
-    await settle();
-    expect(button?.getAttribute('aria-expanded')).toBe('true');
-    expect(panel?.hidden).toBe(false);
-    expect(panel?.textContent).toContain('測試用條件：1,000 筆資料');
-    expect(panel?.textContent).toContain('測試用量測方式');
-
-    button?.click();
-    await settle();
-    expect(button?.getAttribute('aria-expanded')).toBe('false');
-    expect(panel?.hidden).toBe(true);
-  });
-
-  it('證據沒有團隊分工時只有條件與量測方式兩列', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    expect(textsOf(evidencePanel(page), 'dt')).toEqual(['條件', '量測方式']);
-    expect(page.textContent).not.toContain('團隊分工');
-  });
-
-  it('證據有團隊分工時多一列「團隊分工」', async () => {
-    const page = await openRoute('/', withTeamSplit(fakeSiteContent(), '測試用團隊分工'));
-
-    const panel = evidencePanel(page);
-    expect(textsOf(panel, 'dt')).toEqual(['條件', '量測方式', '團隊分工']);
-    expect(panel.textContent).toContain('測試用團隊分工');
-  });
-
-  // 紙上沒有展開按鈕：證據以精簡段印出，所以收合時也要在 DOM 裡。
-  it('即使收合，DOM 裡也有列印用的證據精簡段（條件、量測方式）', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const card = achievementCard(page, '測試成果乙');
-    expect(evidenceButton(card)?.getAttribute('aria-expanded')).toBe('false');
-    expect(textsOf(card, '.print-only')).toContain(
-      '證據｜條件：測試用條件：1,000 筆資料；量測方式：測試用量測方式',
-    );
-  });
-
-  it('有團隊分工時，列印用的證據精簡段再加上團隊分工', async () => {
-    const page = await openRoute('/', withTeamSplit(fakeSiteContent(), '測試用團隊分工'));
-
-    expect(textsOf(achievementCard(page, '測試成果乙'), '.print-only')).toContain(
-      '證據｜條件：測試用條件：1,000 筆資料；量測方式：測試用量測方式；團隊分工：測試用團隊分工',
-    );
-  });
-
-  it('證據標籤是原生按鈕，鍵盤（Enter、空白鍵）可以操作', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const button = evidenceButton(achievementCard(page, '測試成果乙'));
-    expect(button?.tagName).toBe('BUTTON');
-    expect(button?.type).toBe('button');
-    expect(button?.disabled).toBe(false);
-  });
-
-  it('帶數字與定性成果混排時，仍依亮點排序', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const titles = textsOf(experienceArticles(page)[0], 'h3');
-    expect(titles).toEqual(['測試成果甲', '測試成果乙', '測試成果丙']);
-    expect(achievementCard(page, '測試成果乙').querySelector('.price-tag')).not.toBeNull();
-  });
-});
-
-describe('主頁路由：怎麼做到的', () => {
-  it('有填「怎麼做到的」的成果（帶數字與定性各一）顯示這列，沒填的不顯示', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    expect(rowButton(achievementCard(page, '測試成果乙'), '怎麼做到的')).not.toBeNull();
-    expect(rowButton(achievementCard(page, '測試成果丙'), '怎麼做到的')).not.toBeNull();
-    expect(rowButton(achievementCard(page, '測試成果甲'), '怎麼做到的')).toBeNull();
-  });
-
-  it('帶數字的成果這列排在證據下面，定性成果只有這一列', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    expect(textsOf(achievementCard(page, '測試成果乙'), 'button')).toEqual(['證據', '怎麼做到的']);
-    expect(textsOf(achievementCard(page, '測試成果丙'), 'button')).toEqual(['怎麼做到的']);
-  });
-
-  it('預設收合，點擊後展開顯示做法文字，aria-expanded 隨之改變，不影響證據列', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const card = achievementCard(page, '測試成果乙');
-    const button = rowButton(card, '怎麼做到的');
-    const panelId = button?.getAttribute('aria-controls');
-    expect(panelId).not.toBe(rowButton(card, '證據')?.getAttribute('aria-controls'));
-    const panel = page.querySelector<HTMLElement>(`#${panelId}`);
-    expect(panel).not.toBeNull();
-    expect(button?.getAttribute('aria-expanded')).toBe('false');
-    expect(panel?.hidden).toBe(true);
-
-    button?.click();
-    await settle();
-    expect(button?.getAttribute('aria-expanded')).toBe('true');
-    expect(panel?.hidden).toBe(false);
-    expect(panel?.textContent?.trim()).toBe('乙的做法說明。');
-    expect(rowButton(card, '證據')?.getAttribute('aria-expanded')).toBe('false');
-
-    button?.click();
-    await settle();
-    expect(button?.getAttribute('aria-expanded')).toBe('false');
-    expect(panel?.hidden).toBe(true);
-  });
-
-  // 做法是一整段，適合在網站或面試講；紙上只印證據（2026-12-01 ticket 13 使用者決定）。
-  it('列印用的精簡段只有證據，沒有做法', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    expect(textsOf(achievementCard(page, '測試成果乙'), '.print-only')).toEqual([
-      '證據｜條件：測試用條件：1,000 筆資料；量測方式：測試用量測方式',
-    ]);
-    expect(textsOf(achievementCard(page, '測試成果丙'), '.print-only')).toEqual([]);
-  });
-
-  it('是原生按鈕，鍵盤（Enter、空白鍵）可以操作', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const button = rowButton(achievementCard(page, '測試成果丙'), '怎麼做到的');
-    expect(button?.tagName).toBe('BUTTON');
-    expect(button?.type).toBe('button');
-    expect(button?.disabled).toBe(false);
-  });
 });
 
 describe('主頁路由：案例研究連結', () => {

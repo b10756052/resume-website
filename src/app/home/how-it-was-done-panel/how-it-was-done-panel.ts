@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Evidence } from '../../content/content.model';
 import { DisclosureRow } from '../../shared/disclosure-row/disclosure-row';
 
-/** 成果卡下緣的「怎麼做到的」展開列：給有興趣的人看做法，預設收合。 */
+/**
+ * 成果卡下緣的「怎麼做到的」展開列：給有興趣的人看做法，預設收合。
+ * 帶數字的成果在做法下面多一行量測說明，交代標價籤的數字怎麼量的。
+ */
 @Component({
   selector: 'app-how-it-was-done-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -11,8 +15,24 @@ import { DisclosureRow } from '../../shared/disclosure-row/disclosure-row';
 })
 export class HowItWasDonePanel {
   readonly text = input.required<string>();
-  /** 只用來組 `aria-controls` 的 id；前綴和證據列不同，同一項成果的兩列 id 才不會撞。 */
+  /** 只有帶數字的成果有。 */
+  readonly evidence = input<Evidence>();
+  /** 只用來組 `aria-controls` 的 id；成果 id 在全部成果中不重複，id 才不會撞。 */
   readonly achievementId = input.required<string>();
 
   protected readonly panelId = computed(() => `how-it-was-done-${this.achievementId()}`);
+
+  protected readonly measurement = computed(() => {
+    const evidence = this.evidence();
+    return evidence ? this.measurementText(evidence) : undefined;
+  });
+
+  private measurementText({ condition, method, teamSplit }: Evidence): string {
+    const parts = [condition, method];
+    // 只有確實有團隊分工時才寫；本人獨立完成的不標。
+    if (teamSplit) {
+      parts.push(`團隊分工：${teamSplit}`);
+    }
+    return `量測：${parts.join('；')}。`;
+  }
 }

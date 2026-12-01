@@ -21,7 +21,7 @@ export function fakeSiteContent(): SiteContent {
       name: '王小明',
       englishName: 'Ming Wang',
       title: '測試用前端工程師',
-      positioning: '這是一句測試用的定位。',
+      positioning: (careerYears) => `這是一句測試用的定位，${careerYears} 年經驗。`,
       email: 'ming@example.com',
       githubUsername: 'ming-wang',
     },
@@ -29,6 +29,7 @@ export function fakeSiteContent(): SiteContent {
       {
         company: '測試科技',
         title: '測試用職稱',
+        product: '測試用雲端平台（甲、乙）',
         startMonth: '2024-03',
         // 陣列順序刻意和亮點排序不同，證明畫面依亮點排序排列；帶數字（乙）與定性成果混排。
         // 「怎麼做到的」只填乙（帶數字）與丙（定性），甲沒有，證明這列依資料決定。

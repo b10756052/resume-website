@@ -25,7 +25,7 @@ import { TopBar } from './top-bar/top-bar';
   template: `
     <app-top-bar [profile]="content.profile" [projects]="content.projects" />
     <main class="wrap">
-      <app-resume-header [profile]="content.profile" />
+      <app-resume-header [profile]="content.profile" [experiences]="content.experiences" />
       <app-experience-section [experiences]="content.experiences" />
       <app-projects-section [projects]="content.projects" />
       <app-skills-section [skills]="content.skills" />

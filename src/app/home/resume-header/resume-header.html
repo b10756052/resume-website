@@ -1,8 +1,4 @@
 <section class="hero two" aria-label="抬頭">
-  <div class="side">
-    <span class="chip">履歷</span>
-    <span class="chip">用證據說話</span>
-  </div>
   <div class="main">
     <div class="intro">
       <!-- &ngsp; 保留中英文名之間的空格，螢幕閱讀器才不會讀成一個詞。 -->
@@ -12,7 +8,7 @@
         }}</span>
       </h1>
       <p class="role">{{ profile().title }}</p>
-      <p class="pos">{{ profile().positioning }}</p>
+      <p class="pos">{{ positioning() }}</p>
       <ul class="contact">
         <li>
           <a [href]="links().emailHref">{{ profile().email }}</a>

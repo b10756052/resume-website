@@ -14,7 +14,8 @@ export const siteContent: SiteContent = {
     name: '蘇志傑',
     englishName: 'Jay Su',
     title: 'Angular 前端工程師',
-    positioning: '專注效能與可維護性的 Angular 前端工程師，也把團隊的重複工作變成自動化流程。',
+    positioning: (careerYears) =>
+      `${careerYears} 年企業應用的 Angular 開發經驗，專注效能與可維護性，也把團隊的重複工作變成自動化流程。`,
     email: 'b10756052@gmail.com',
     githubUsername: 'b10756052',
     // 個人照試放中（2026-11-29），未定案；網站網址部署到 GitHub Pages 後再填。
@@ -24,6 +25,7 @@ export const siteContent: SiteContent = {
     {
       company: '一等一科技',
       title: 'Angular 前端工程師',
+      product: '企業雲端辦公平台 UOF X（BPM、EIP、DMS）',
       startMonth: '2023-08',
       // 共用日期元件不列為成果，只在「工作方式」當例證。
       achievements: [
@@ -32,7 +34,8 @@ export const siteContent: SiteContent = {
           id: 'calendar-performance',
           highlightRank: 1,
           title: '行事曆效能優化與重構',
-          summary: '2,100 筆行程的行事曆，打開不用再等 15 秒；點日期格子也不再卡頓。',
+          summary:
+            '找出共用元件在每次變更偵測都逼瀏覽器重算版面，2,100 筆行程的行事曆打開不用再等 15 秒；再用 OnPush 搭配 Signals 與閒置元件池，點日期格子也不再卡頓。',
           period: '2026-04～06',
           howItWasDone:
             '找出共用的文字截斷元件在每次變更偵測都讀取版面尺寸、逼瀏覽器反覆重算版面；自己的程式碼從根本修正，FullCalendar 內部的問題則降低每次觸發的成本。之後再重構頁面與元件的 effect，釐清觸發時機與職責。',
@@ -52,8 +55,8 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '初始載入約 2,100 筆行程（約 70 筆 × 31 天）；互動約 3,100 筆行程',
-            method: '正式產品環境，DevTools Performance；Chrome、Edge、Firefox 都能重現',
+            condition: '初始載入以一個月約 70 筆 × 31 天計，點選日期時約 3,100 筆行程',
+            method: '正式產品環境用 DevTools Performance 量測，Chrome、Edge、Firefox 都能重現',
           },
         },
         {
@@ -62,7 +65,7 @@ export const siteContent: SiteContent = {
           highlightRank: 2,
           title: '共用套件切版與 hotfix 自動化',
           summary:
-            '例行切版原本要有人盯約 60 分鐘，現在按一下就在背景跑完；hotfix 也一鍵完成，每次省下約 1 小時，情境越複雜省得越多。',
+            '用 Azure Pipelines 把線性的手動步驟改成平行的 stage：例行切版原本要有人盯約 60 分鐘，現在按一下就在背景跑完；hotfix 也一鍵完成，每次省下約 1 小時。',
           period: '2026-09～11',
           howItWasDone:
             '先自動化每個衝刺必做、人工耗時最長的「開發 → 測試」切版，再接著完成 hotfix 切版。整理每個步驟的相依關係，把線性的手動流程改成平行的 stage；失敗時只重跑失敗的 stage，刻意禁止整條重跑，確保切版結果正確；用不佔用建置 agent 的方式呼叫檢查 API，並自動解析版號、寫入團隊 wiki 的版本紀錄。Hotfix 先平行預檢建置，全部通過才發佈，自動決定 patch 版號並裝進使用端專案。',
@@ -75,8 +78,9 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '例行切版：每個衝刺固定執行的「開發 → 測試」切版；hotfix：一次發佈一個套件',
-            method: '對照手動流程與 pipeline 的人工投入；例行切版的 pipeline 在背景執行約 30 分鐘',
+            condition: '例行切版每個衝刺一次，hotfix 以一次發佈一個套件計',
+            method:
+              '人工投入是需要有人操作或盯著的時間，一鍵觸發後就能處理其他工作；例行切版的 pipeline 約跑 30 分鐘',
           },
         },
         {
@@ -85,7 +89,7 @@ export const siteContent: SiteContent = {
           highlightRank: 3,
           title: 'App 開發的打包流程自動化',
           summary:
-            '在 App 專案開發時，每改一次程式碼都要等重新打包才看得到效果。改寫成 watch 增量建置加自動壓縮後，改碼到看見結果的等待約減半，提升整個前端團隊的開發效率；列入團隊 OKR 成果。',
+            'App 專案每改一次程式碼，都要等整包重新建置、壓縮約 1 分鐘以上才看得到效果；改寫成 watch 增量建置加自動壓縮後降到約 25～30 秒，列入團隊 OKR 成果。',
           period: '2026-02',
           howItWasDone:
             '原本的腳本每次都刪掉建置結果、從頭完整建置再壓縮。改成兩個終端分工：一個用 Angular 的 watch 模式增量建置，改了程式碼就只重建有變的部分；另一個監看建置結果，有更新就自動壓縮並印出提示。',
@@ -99,8 +103,8 @@ export const siteContent: SiteContent = {
           ],
           evidence: {
             condition:
-              'App 專案日常開發：修改程式碼後，從開始建置到壓縮完成、可以在模擬器或實機載入',
-            method: '本機開發環境，用碼錶實際計時',
+              'App 專案日常開發，從改完程式碼開始建置，到壓縮完成、能在模擬器或實機載入為止',
+            method: '本機開發環境用碼錶計時',
           },
         },
         // 案例研究連結在 ticket 10 加上；skill 的 repo 維持私有，不附連結。
@@ -110,7 +114,7 @@ export const siteContent: SiteContent = {
           highlightRank: 4,
           title: 'AI Agent 前端開發流程',
           summary:
-            '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 必須照著走的關卡：過去需求都靠人工描述給 Agent，現在改用 Azure DevOps MCP 直接讀取 Story 與 SD 等關聯文件；流程盡量自動化，再用核准關卡降低隨機性。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
+            '把公司從 Azure DevOps Story 到交付的前端開發流程寫成 AI Agent 的 skill：過去需求都靠人工描述給 Agent，現在改用 Azure DevOps MCP 直接讀取 Story 與 API 文件；Agent 先產出規格與實作計畫，經人核准才改程式碼。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
           period: '2026-09～11',
           caseStudy: { path: CaseStudyPath.AgentWorkflow, label: '案例研究：看設計導覽' },
           howItWasDone:
