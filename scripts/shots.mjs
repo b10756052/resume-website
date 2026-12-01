@@ -1,5 +1,7 @@
 // 用無頭 Chrome 截一個網址的首屏：桌機 1280×900、手機 375×812（2 倍解析度、模擬觸控）。
-// 用法：npm run shots -- <網址> [輸出資料夾]　（輸出預設 ./shots，檔名 desktop.png、mobile.png）
+// 用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>]
+// （輸出預設 ./shots，檔名 desktop.png、mobile.png）
+// --selector 改成只截符合的第一個元素（整個元素，超出首屏也截），比較某個區塊的草圖時用，不必靠網址錨點捲過去。
 // 為什麼不用內建瀏覽器面板：面板隱藏時截圖是舊畫面、requestAnimationFrame 會暫停（2026-11-30 retro）。
 // 用獨立的暫存設定檔，不碰使用者的瀏覽器；Chrome 路徑可用 CHROME_PATH 指定。
 import { spawn } from 'node:child_process';
@@ -7,9 +9,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const [url, outDir = 'shots'] = process.argv.slice(2);
-if (!url) {
-  console.error('用法：npm run shots -- <網址> [輸出資料夾]');
+const args = process.argv.slice(2);
+const selectorFlag = args.indexOf('--selector');
+const selector = selectorFlag === -1 ? null : args[selectorFlag + 1];
+const [url, outDir = 'shots'] =
+  selectorFlag === -1 ? args : args.filter((_, i) => i !== selectorFlag && i !== selectorFlag + 1);
+if (!url || (selectorFlag !== -1 && !selector)) {
+  console.error('用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>]');
   process.exit(1);
 }
 
@@ -98,8 +104,27 @@ async function capture(port, { name, ...metrics }, file) {
   await send('Page.navigate', { url });
   await loaded;
   await sleep(SETTLE_MS);
-  const shot = await send('Page.captureScreenshot', { format: 'png' });
+  const clip = selector ? await elementClip(send) : undefined;
+  const shot = await send('Page.captureScreenshot', {
+    format: 'png',
+    ...(clip && { clip, captureBeyondViewport: true }),
+  });
   writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
   socket.close();
   console.error(`${name} ok`);
+}
+
+// 元素在整頁座標中的位置；頁面停在頂端，固定的頂欄不會疊在元素上。
+async function elementClip(send) {
+  const expression = `(() => {
+    const element = document.querySelector(${JSON.stringify(selector)});
+    if (!element) return null;
+    const rect = element.getBoundingClientRect();
+    return { x: rect.left + scrollX, y: rect.top + scrollY, width: rect.width, height: rect.height, scale: 1 };
+  })()`;
+  const { result } = await send('Runtime.evaluate', { expression, returnByValue: true });
+  if (!result.result.value) {
+    throw new Error(`找不到元素：${selector}`);
+  }
+  return result.result.value;
 }
