@@ -1,7 +1,8 @@
 // 用無頭 Chrome 截一個網址的首屏：桌機 1280×900、手機 375×812（2 倍解析度、模擬觸控）。
-// 用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>]
+// 用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>] [--click <CSS 選擇器>]
 // （輸出預設 ./shots，檔名 desktop.png、mobile.png）
 // --selector 改成只截符合的第一個元素（整個元素，超出首屏也截），比較某個區塊的草圖時用，不必靠網址錨點捲過去。
+// --click 截圖前先點每個符合的元素，例如展開「怎麼做到的」：--click "#calendar-performance button"。
 // 為什麼不用內建瀏覽器面板：面板隱藏時截圖是舊畫面、requestAnimationFrame 會暫停（2026-11-30 retro）。
 // 用獨立的暫存設定檔，不碰使用者的瀏覽器；Chrome 路徑可用 CHROME_PATH 指定。
 import { spawn } from 'node:child_process';
@@ -9,14 +10,29 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+const USAGE = '用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>] [--click <CSS 選擇器>]';
 const args = process.argv.slice(2);
-const selectorFlag = args.indexOf('--selector');
-const selector = selectorFlag === -1 ? null : args[selectorFlag + 1];
-const [url, outDir = 'shots'] =
-  selectorFlag === -1 ? args : args.filter((_, i) => i !== selectorFlag && i !== selectorFlag + 1);
-if (!url || (selectorFlag !== -1 && !selector)) {
-  console.error('用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>]');
+const selector = takeFlag('--selector');
+const clickSelector = takeFlag('--click');
+const [url, outDir = 'shots'] = args;
+if (!url) {
+  console.error(USAGE);
   process.exit(1);
+}
+
+// 取出旗標與它的值，剩下的 args 是位置參數。
+function takeFlag(flag) {
+  const index = args.indexOf(flag);
+  if (index === -1) {
+    return null;
+  }
+  const value = args[index + 1];
+  if (!value) {
+    console.error(USAGE);
+    process.exit(1);
+  }
+  args.splice(index, 2);
+  return value;
 }
 
 const VIEWPORTS = [
@@ -104,6 +120,9 @@ async function capture(port, { name, ...metrics }, file) {
   await send('Page.navigate', { url });
   await loaded;
   await sleep(SETTLE_MS);
+  if (clickSelector) {
+    await clickAll(send);
+  }
   const clip = selector ? await elementClip(send) : undefined;
   const shot = await send('Page.captureScreenshot', {
     format: 'png',
@@ -112,6 +131,13 @@ async function capture(port, { name, ...metrics }, file) {
   writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
   socket.close();
   console.error(`${name} ok`);
+}
+
+// 點每個符合的元素，再等展開或切換的畫面畫完。
+async function clickAll(send) {
+  const expression = `document.querySelectorAll(${JSON.stringify(clickSelector)}).forEach((element) => element.click())`;
+  await send('Runtime.evaluate', { expression });
+  await sleep(500);
 }
 
 // 元素在整頁座標中的位置；頁面停在頂端，固定的頂欄不會疊在元素上。
