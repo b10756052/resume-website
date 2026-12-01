@@ -1,3 +1,4 @@
+@use 'breakpoints';
 @use 'definition-list';
 @use 'reading-page';
 @use 'typography';
@@ -6,10 +7,6 @@
    這頁沒有可驗證的數字，所以沒有標價籤，也不用紅色。 */
 .card {
   @include reading-page.paper;
-}
-
-.intro {
-  @include reading-page.intro;
 }
 
 .kicker {
@@ -24,10 +21,6 @@ h1 {
   @include reading-page.lede;
 }
 
-.flow {
-  @include reading-page.step-list;
-}
-
 h2 {
   @include reading-page.section-heading;
 }
@@ -40,61 +33,86 @@ h2 {
   @include reading-page.prose;
 }
 
-/* 六道關卡：序號和抬頭的關卡流程對得上，每道關卡以小節的虛線分隔。 */
-.gates {
-  padding: 0;
-  list-style: none;
-  counter-reset: gate;
+/* 關卡列：六格相連的 2px 墨框方塊鈕（和行事曆頁的 tab 同一種語彙），選取的墨底米白字；手機排成 3×2。
+   相鄰的框線用 -2px 外距疊成一條。 */
+.gate-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: var(--space-md);
+  padding: 0 2px 2px 0;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.gate {
-  counter-increment: gate;
-}
-
-/* 關卡標題就是收合鈕：整列可點、至少 44px 高，右端「＋／－」和展開列同一種提示（瀏覽器內建的三角形拿掉）。 */
-summary {
-  @include reading-page.subsection-heading;
+.gate-tab {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  list-style: none;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  margin: 0 -2px -2px 0;
+  padding: 0 8px;
+  border: 2px solid var(--press-ink);
+  background: var(--paper-cream);
+  color: var(--press-ink);
+  font: inherit;
+  font-weight: 700;
   cursor: pointer;
 
-  &::-webkit-details-marker {
-    display: none;
+  &[aria-selected='true'] {
+    background: var(--press-ink);
+    color: var(--paper-cream);
   }
 
-  /* 「＋／－」只是視覺提示，替代文字留空，讀屏從 <details> 的展開狀態得知。 */
-  &::after {
-    content: '＋' / '';
-    margin-left: auto;
-    font-weight: 400;
+  /* 焦點框不被右邊、下面相鄰的鈕蓋住。 */
+  &:focus-visible {
+    position: relative;
+    z-index: 1;
   }
+}
 
-  [open] > &::after {
-    content: '－' / '';
-  }
+/* 序號和抬頭以外的步驟列表一樣用 Bungee。 */
+.gate-number {
+  font-family: var(--font-number);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+/* 沒有 JavaScript 時六個面板依序排開，每道以小節的虛線與關卡標題分隔；
+   切成 tabs 後標題由選取的 tab 表達，螢幕上不再顯示（列印仍印出）。 */
+.gate-panel {
+  padding-top: var(--space-xs);
 }
 
 h3 {
-  font: inherit;
+  @include reading-page.subsection-heading;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
 
-  &::before {
-    content: counter(gate);
-    margin-right: 10px;
-    font-family: var(--font-number);
-    font-weight: 400;
+@media screen {
+  .interactive h3 {
+    display: none;
   }
 }
 
-/* 收合後下一道關卡緊接著，展開的內容和下一道之間留一點距離。 */
-.gate[open] {
-  padding-bottom: var(--space-xs);
+/* 列印時不印關卡列，六道全印。 */
+@media print {
+  .gate-tabs {
+    display: none;
+  }
+
+  .gate-panel[hidden] {
+    display: block;
+  }
 }
 
 /* 規則、它防止的失敗、示意片段：和證據列同一種定義列。 */
 dl {
-  margin-top: var(--space-sm);
+  margin-top: var(--space-md);
   @include definition-list.layout;
 }
 

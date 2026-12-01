@@ -1,52 +1,90 @@
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { fakeSiteContent } from '../../../testing/fake-site-content';
-import { openRoute } from '../../../testing/open-route';
+import { openRoute, settle } from '../../../testing/open-route';
 import { textsOf } from '../../../testing/page-queries';
 
 const CASE_STUDY_URL = '/case-studies/agent-workflow';
 const GATE_NAMES = ['測試調查', '測試規格', '測試核准', '測試實作', '測試審查', '測試交付'];
 
 describe('案例研究路由：Agent 工作流', () => {
-  it('抬頭給結論，並依流程順序列出六道關卡當概覽', async () => {
+  // 流程由正下方的關卡列呈現，抬頭不再重複列一次關卡名稱（2026-12-01 使用者決定）。
+  it('抬頭只給標題與結論，不重複列出關卡', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
 
     expect(page.querySelector('h1')?.textContent?.trim()).toBe('測試工作流');
-    expect(page.textContent).toContain('測試工作流的一句話。');
     const intro = page.querySelector<HTMLElement>('main header');
-    expect(textsOf(intro ?? page, 'ol > li')).toEqual(GATE_NAMES);
+    expect(intro?.textContent).toContain('測試工作流的一句話。');
+    expect(GATE_NAMES.some((name) => intro?.textContent?.includes(name))).toBe(false);
   });
 
-  // 互動導覽（ticket 11）之前，也是沒有 JavaScript 時的樣子：每道關卡的三段內容都直接讀得到。
-  it('六道關卡依序展開規則、它防止的失敗與標示「示意」的片段，不藏在互動元件後面', async () => {
+  it('關卡列依序列出六道關卡，預設選取第一道，面板顯示它的規則、它防止的失敗與標示「示意」的片段', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
 
     const gates = section(page, '六道關卡');
-    expect(textsOf(gates, 'h3')).toEqual(GATE_NAMES);
-    const review = gateItem(gates, '測試審查');
-    expect(textsOf(review, 'dt')).toEqual(['規則', '它防止的失敗', '示意片段']);
-    expect(review.textContent).toContain('測試審查的規則。');
-    expect(review.textContent).toContain('測試審查防止的失敗。');
-    expect(review.querySelector('figcaption')?.textContent).toContain('示意');
-    expect(review.querySelector('figcaption')?.textContent).toContain('測試審查的片段說明');
-    expect(review.querySelector('pre')?.textContent).toBe('- [ ] 測試審查的片段');
-    expect(gates.querySelector('[hidden]')).toBeNull();
+    const tabs = gateTabs(gates);
+    expect(tabs.map((tab) => tab.textContent?.replace(/\s+/g, ''))).toEqual(
+      GATE_NAMES.map((name, index) => `${index + 1}${name}`),
+    );
+    expect(selectedTabs(tabs)).toEqual(['測試調查']);
+    const panel = visiblePanel(gates);
+    expect(textsOf(panel, 'dt')).toEqual(['規則', '它防止的失敗', '示意片段']);
+    expect(panel.textContent).toContain('測試調查的規則。');
+    expect(panel.textContent).toContain('測試調查防止的失敗。');
+    expect(panel.querySelector('figcaption')?.textContent).toContain('示意');
+    expect(panel.querySelector('figcaption')?.textContent).toContain('測試調查的片段說明');
+    expect(panel.querySelector('pre')?.textContent).toBe('- [ ] 測試調查的片段');
+    expect(panel.getAttribute('aria-labelledby')).toBe(tabs[0].id);
+    expect(tabs[0].getAttribute('aria-controls')).toBe(panel.id);
   });
 
-  // 用原生 <details>：預先產生的 HTML 預設展開，沒有 JavaScript 也讀得到，讀完可以自己收合。
-  it('每道關卡預設展開，點標題可以收合再展開', async () => {
+  it('點選某個關卡，面板換成那一道的規則、它防止的失敗與標示「示意」的片段', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
 
-    const gates = Array.from(section(page, '六道關卡').querySelectorAll('details'));
-    expect(gates).toHaveLength(GATE_NAMES.length);
-    expect(gates.every((gate) => gate.open)).toBe(true);
-    const investigation = gates[0];
-    expect(investigation.querySelector('summary')?.textContent).toContain('測試調查');
+    const gates = section(page, '六道關卡');
+    const tabs = gateTabs(gates);
+    tabs[4].click();
+    await settle();
 
-    investigation.querySelector('summary')?.click();
-    expect(investigation.open).toBe(false);
-    investigation.querySelector('summary')?.click();
-    expect(investigation.open).toBe(true);
+    expect(selectedTabs(tabs)).toEqual(['測試審查']);
+    const panel = visiblePanel(gates);
+    expect(panel.textContent).toContain('測試審查的規則。');
+    expect(panel.textContent).toContain('測試審查防止的失敗。');
+    expect(panel.querySelector('figcaption')?.textContent).toContain('示意');
+    expect(panel.querySelector('pre')?.textContent).toBe('- [ ] 測試審查的片段');
+    expect(panel.getAttribute('aria-labelledby')).toBe(tabs[4].id);
+  });
+
+  it('方向鍵在關卡間移動選取（頭尾循環），Home／End 跳到頭尾；焦點跟著移動，只有選取的關卡在 Tab 鍵順序裡', async () => {
+    const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
+
+    const gates = section(page, '六道關卡');
+    const tabs = gateTabs(gates);
+    const press = async (key: string) => {
+      document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      await settle();
+    };
+    tabs[0].focus();
+
+    await press('ArrowRight');
+    expect(selectedTabs(tabs)).toEqual(['測試規格']);
+    expect(document.activeElement).toBe(tabs[1]);
+    expect(visiblePanel(gates).textContent).toContain('測試規格的規則。');
+
+    await press('End');
+    expect(selectedTabs(tabs)).toEqual(['測試交付']);
+    expect(document.activeElement).toBe(tabs[5]);
+
+    await press('ArrowRight');
+    expect(selectedTabs(tabs)).toEqual(['測試調查']);
+
+    await press('ArrowLeft');
+    expect(selectedTabs(tabs)).toEqual(['測試交付']);
+
+    await press('Home');
+    expect(selectedTabs(tabs)).toEqual(['測試調查']);
+    expect(document.activeElement).toBe(tabs[0]);
+    expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1, -1, -1, -1, -1]);
   });
 
   it('實戰紀錄列出實際案例的情境與效果', async () => {
@@ -112,13 +150,26 @@ function section(page: HTMLElement, heading: string): HTMLElement {
   return container;
 }
 
-function gateItem(gates: HTMLElement, name: string): HTMLElement {
-  const heading = Array.from(gates.querySelectorAll('h3')).find(
-    (element) => element.textContent?.trim() === name,
-  );
-  const item = heading?.closest<HTMLElement>('li');
-  if (!item) {
-    throw new Error(`找不到關卡「${name}」`);
+function gateTabs(gates: HTMLElement): HTMLElement[] {
+  const tablist = gates.querySelector('[role="tablist"]');
+  if (!tablist) {
+    throw new Error('找不到關卡列');
   }
-  return item;
+  return Array.from(tablist.querySelectorAll<HTMLElement>('[role="tab"]'));
+}
+
+/** 選取中的 tab 的關卡名稱（去掉序號）。 */
+function selectedTabs(tabs: HTMLElement[]): string[] {
+  return tabs
+    .filter((tab) => tab.getAttribute('aria-selected') === 'true')
+    .map((tab) => tab.textContent?.replace(/[\s\d]+/g, '') ?? '');
+}
+
+function visiblePanel(gates: HTMLElement): HTMLElement {
+  const panels = Array.from(gates.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+  const visible = panels.filter((panel) => !panel.hidden);
+  if (visible.length !== 1) {
+    throw new Error(`應該只有一個顯示中的面板，實際有 ${visible.length} 個`);
+  }
+  return visible[0];
 }

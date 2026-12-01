@@ -1,53 +1,67 @@
 <app-case-study-layout>
-  <header class="card intro">
-    <div>
-      <p class="kicker">案例研究</p>
-      <h1>{{ caseStudy.title }}</h1>
-      <p class="lede">{{ caseStudy.lede }}</p>
-    </div>
-    <!-- 只列關卡名稱當整頁的地圖，規則與失敗由下面的「六道關卡」展開。 -->
-    <div class="flow">
-      <p class="kicker">關卡流程</p>
-      <ol>
-        @for (gate of caseStudy.gates; track gate.name) {
-          <li>{{ gate.name }}</li>
-        }
-      </ol>
-    </div>
+  <header class="card">
+    <p class="kicker">案例研究</p>
+    <h1>{{ caseStudy.title }}</h1>
+    <p class="lede">{{ caseStudy.lede }}</p>
   </header>
 
-  <!-- 每道關卡用原生 <details>，預設展開：沒有 JavaScript 也讀得到，讀完一道可以收合，往下讀比較輕鬆（手機尤其明顯）。 -->
-  <section class="card" aria-labelledby="gates-heading">
+  <!-- 設計導覽：關卡列是 WAI-ARIA tabs，一次看一道；沒有 JavaScript 時六個面板都顯示，各自帶關卡標題。 -->
+  <section class="card" [class.interactive]="interactive()" aria-labelledby="gates-heading">
     <p class="kicker">設計導覽</p>
     <h2 id="gates-heading">六道關卡</h2>
-    <ol class="gates">
-      @for (gate of caseStudy.gates; track gate.name) {
-        <li>
-          <details class="gate" open>
-            <summary>
-              <h3>{{ gate.name }}</h3>
-            </summary>
-            <dl>
-              <dt>規則</dt>
-              <dd>{{ gate.rule }}</dd>
-              <dt>它防止的失敗</dt>
-              <dd>{{ gate.failurePrevented }}</dd>
-              <dt>示意片段</dt>
-              <dd>
-                <figure class="sample">
-                  <!-- 片段是自己重寫、去識別化的規則摘錄，一律標示「示意」（spec）。 -->
-                  <figcaption>
-                    <span class="sketch-tag">示意</span>{{ gate.snippet.caption }}
-                  </figcaption>
-                  <!-- 片段可能比紙片寬，橫向捲動區要能用鍵盤聚焦。 -->
-                  <pre tabindex="0"><code>{{ gate.snippet.code }}</code></pre>
-                </figure>
-              </dd>
-            </dl>
-          </details>
-        </li>
+    <div class="gate-tabs" role="tablist" aria-labelledby="gates-heading">
+      @for (gate of gateViews(); track gate.tabId) {
+        <button
+          #gateTab
+          type="button"
+          role="tab"
+          class="gate-tab"
+          [id]="gate.tabId"
+          [attr.aria-selected]="gate.selected"
+          [attr.aria-controls]="gate.panelId"
+          [tabIndex]="gate.tabIndex"
+          (click)="selectedIndex.set(gate.index)"
+          (keydown.arrowright)="selectNext($event)"
+          (keydown.arrowleft)="selectPrevious($event)"
+          (keydown.home)="selectFirst($event)"
+          (keydown.end)="selectLast($event)"
+        >
+          <span class="gate-number">{{ gate.number }}</span>{{ gate.name }}
+        </button>
       }
-    </ol>
+    </div>
+
+    @for (gate of gateViews(); track gate.panelId) {
+      <div
+        class="gate-panel"
+        role="tabpanel"
+        [id]="gate.panelId"
+        [attr.aria-labelledby]="gate.tabId"
+        [hidden]="gate.panelHidden"
+      >
+        <h3>
+          <span class="gate-number">{{ gate.number }}</span>
+          {{ gate.name }}
+        </h3>
+        <dl>
+          <dt>規則</dt>
+          <dd>{{ gate.rule }}</dd>
+          <dt>它防止的失敗</dt>
+          <dd>{{ gate.failurePrevented }}</dd>
+          <dt>示意片段</dt>
+          <dd>
+            <figure class="sample">
+              <!-- 片段是自己重寫、去識別化的規則摘錄，一律標示「示意」（spec）。 -->
+              <figcaption>
+                <span class="sketch-tag">示意</span>{{ gate.snippet.caption }}
+              </figcaption>
+              <!-- 片段可能比紙片寬，橫向捲動區要能用鍵盤聚焦。 -->
+              <pre tabindex="0"><code>{{ gate.snippet.code }}</code></pre>
+            </figure>
+          </dd>
+        </dl>
+      </div>
+    }
   </section>
 
   @let record = caseStudy.fieldRecord;
