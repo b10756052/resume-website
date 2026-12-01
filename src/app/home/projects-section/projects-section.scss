@@ -35,3 +35,12 @@ h2 {
 h3 {
   @include typography.title;
 }
+
+/* 和證照「線上驗證 ↗」同一種外部連結；可點高度至少 44px（DESIGN.md Do's）。 */
+.source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--space-xs);
+  font-weight: 700;
+}

@@ -160,7 +160,7 @@ export const siteContent: SiteContent = {
       ],
     },
   ],
-  // 「看原始碼」連結等 repo 公開後在 ticket 12 加上。
+  // 「這個網站」等 repo 公開後才填 sourceUrl，填了作品卡才出現「看原始碼」連結（ticket 12）。
   projects: [
     {
       title: '這個網站',
