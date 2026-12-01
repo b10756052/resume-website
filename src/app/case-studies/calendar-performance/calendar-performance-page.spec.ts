@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { fakeSiteContent } from '../../../testing/fake-site-content';
 import { openRoute, settle } from '../../../testing/open-route';
-import { rowButton, textsOf } from '../../../testing/page-queries';
+import { rowButton, sectionByLabel, textsOf } from '../../../testing/page-queries';
 
 const CASE_STUDY_URL = '/case-studies/calendar-performance';
 
@@ -146,7 +146,7 @@ describe('案例研究路由：行事曆效能優化', () => {
   it('以為什麼不升級的判斷作結', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
 
-    expect(section(page, '測試判斷').textContent).toContain('判斷段落。');
+    expect(sectionByLabel(page, '測試判斷').textContent).toContain('判斷段落。');
   });
 
   it('有回到主頁的連結', async () => {
@@ -162,14 +162,6 @@ describe('案例研究路由：行事曆效能優化', () => {
     expect(TestBed.inject(Title).getTitle()).toBe('測試案例研究｜案例研究｜王小明 Ming Wang');
   });
 });
-
-function section(page: HTMLElement, label: string): HTMLElement {
-  const found = page.querySelector<HTMLElement>(`section[aria-label="${label}"]`);
-  if (!found) {
-    throw new Error(`找不到段落「${label}」`);
-  }
-  return found;
-}
 
 // 階段卡以標題當無障礙名稱（aria-labelledby），用標題文字找。
 function stageCard(page: HTMLElement, heading: string): HTMLElement {

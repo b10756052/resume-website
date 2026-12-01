@@ -11,6 +11,15 @@ export function textsOf(root: ParentNode, selector: string): string[] {
   );
 }
 
+/** 依 aria-label 找區塊或段落（主頁的各區塊、案例研究的段落都用 aria-label 命名）。 */
+export function sectionByLabel(page: HTMLElement, label: string): HTMLElement {
+  const section = page.querySelector<HTMLElement>(`section[aria-label="${label}"]`);
+  if (!section) {
+    throw new Error(`找不到「${label}」`);
+  }
+  return section;
+}
+
 export function achievementCard(page: HTMLElement, title: string): HTMLElement {
   const heading = Array.from(page.querySelectorAll('h3')).find(
     (element) => element.textContent?.trim() === title,

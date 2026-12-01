@@ -1,15 +1,9 @@
 import { fakeSiteContent } from '../../../testing/fake-site-content';
 import { openRoute } from '../../../testing/open-route';
+import { textsOf } from '../../../testing/page-queries';
 
 function skillTiers(page: HTMLElement): HTMLElement[] {
   return Array.from(page.querySelectorAll<HTMLElement>('section[aria-label="技能"] li:has(> h3)'));
-}
-
-function textsOf(root: ParentNode, selector: string): string[] {
-  return Array.from(
-    root.querySelectorAll(selector),
-    (element) => element.textContent?.trim() ?? '',
-  );
 }
 
 describe('主頁路由：技能', () => {

@@ -1,16 +1,9 @@
 import { fakeSiteContent } from '../../../testing/fake-site-content';
 import { openRoute } from '../../../testing/open-route';
-
-function aboutSection(page: HTMLElement): HTMLElement {
-  const section = page.querySelector<HTMLElement>('section[aria-label="關於我"]');
-  if (!section) {
-    throw new Error('找不到關於我');
-  }
-  return section;
-}
+import { sectionByLabel } from '../../../testing/page-queries';
 
 function stages(page: HTMLElement): HTMLElement[] {
-  return Array.from(aboutSection(page).querySelectorAll<HTMLElement>('.stage'));
+  return Array.from(sectionByLabel(page, '關於我').querySelectorAll<HTMLElement>('.stage'));
 }
 
 describe('主頁路由：關於我的成長歷程', () => {
@@ -51,7 +44,9 @@ describe('主頁路由：關於我的成長歷程', () => {
   it('帶數字的里程碑連到對應成果的錨點，定性里程碑不是連結', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
-    const links = Array.from(aboutSection(page).querySelectorAll<HTMLAnchorElement>('.stage a'));
+    const links = Array.from(
+      sectionByLabel(page, '關於我').querySelectorAll<HTMLAnchorElement>('.stage a'),
+    );
     expect(links.map((link) => link.textContent?.trim())).toEqual(['測試載入 20 秒 → 2 秒']);
     const target = page.querySelector(links[0].getAttribute('href') ?? '');
     expect(links[0].getAttribute('href')).toBe('#test-achievement-b');
@@ -64,7 +59,7 @@ describe('主頁路由：關於我的工作方式', () => {
     const page = await openRoute('/', fakeSiteContent());
 
     const principles = Array.from(
-      aboutSection(page).querySelectorAll('.principles > li'),
+      sectionByLabel(page, '關於我').querySelectorAll('.principles > li'),
       (principle) => ({
         title: principle.querySelector('.sticker')?.textContent?.trim(),
         detail: principle.querySelector('p')?.textContent?.trim(),
