@@ -36,7 +36,7 @@ export const siteContent: SiteContent = {
           title: '行事曆效能優化與重構',
           summary:
             '找出共用元件在每次變更偵測都逼瀏覽器重算版面，2,100 筆行程的行事曆打開不用再等 15 秒；再用 OnPush 搭配 Signals 與閒置元件池，點日期格子也不再卡頓。',
-          period: '2026-04～06',
+          label: 'perf(calendar)',
           howItWasDone:
             '找出共用的文字截斷元件在每次變更偵測都讀取版面尺寸、逼瀏覽器反覆重算版面；自己的程式碼從根本修正，FullCalendar 內部的問題則降低每次觸發的成本。之後再重構頁面與元件的 effect，釐清觸發時機與職責。',
           caseStudy: { path: CaseStudyPath.CalendarPerformance, label: '案例研究：15 秒花在哪裡' },
@@ -66,7 +66,7 @@ export const siteContent: SiteContent = {
           title: '共用套件切版與 hotfix 自動化',
           summary:
             '用 Azure Pipelines 把兩條手動流程改成平行的 stage。\n例行切版：每個衝刺要有人盯約 60 分鐘，現在按一下就在背景跑完。\nhotfix：升版、發佈、裝進使用端專案、寫版本紀錄一鍵完成，每次省下約 1 小時。',
-          period: '2026-09～11',
+          label: 'ci(pipeline)',
           howItWasDone:
             '先自動化每個衝刺必做、人工耗時最長的「開發 → 測試」切版，再接著完成 hotfix 切版。整理每個步驟的相依關係，把線性的手動流程改成平行的 stage；失敗時只重跑失敗的 stage，刻意禁止整條重跑，確保切版結果正確；用不佔用建置 agent 的方式呼叫檢查 API，並自動解析版號、寫入團隊 wiki 的版本紀錄。Hotfix 先平行預檢建置，全部通過才發佈，自動決定 patch 版號並裝進使用端專案。',
           metrics: [
@@ -90,7 +90,7 @@ export const siteContent: SiteContent = {
           title: 'App 開發的打包流程自動化',
           summary:
             '每次異動程式碼到 App 上看到結果的等待時間少一半，重寫打包邏輯改用 watch 增量建置加自動壓縮，不用每次整包重建。修一個 bug 常要來回改好幾輪，每輪都只等一半，省下的時間跟著輪數累加。列入團隊 OKR 成果。',
-          period: '2026-02',
+          label: 'perf(build)',
           howItWasDone:
             '原本的腳本每次都刪掉建置結果、從頭完整建置再壓縮。改成兩個終端分工：一個用 Angular 的 watch 模式增量建置，改了程式碼就只重建有變的部分；另一個監看建置結果，有更新就自動壓縮並印出提示。',
           metrics: [
@@ -115,7 +115,7 @@ export const siteContent: SiteContent = {
           title: 'AI Agent 前端開發流程',
           summary:
             '把公司從 Azure DevOps Story 到交付的前端開發流程寫成 AI Agent 的 skill：過去需求都靠人工描述給 Agent，現在改用 Azure DevOps MCP 直接讀取 Story 與 API 文件；Agent 先產出規格與實作計畫，經人核准才改程式碼。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
-          period: '2026-09～11',
+          label: 'feat(agent)',
           caseStudy: { path: CaseStudyPath.AgentWorkflow, label: '案例研究：看設計導覽' },
           howItWasDone:
             '把流程拆成調查、規格、核准、實作、審查、交付六道關卡，每道都有明確的完成條件；規格經人確認才動程式，交付前再由兩個審查 Agent 分別對照程式規範與需求。規則在實際使用中持續補強，六道關卡與實際案例整理在案例研究。',
@@ -126,7 +126,7 @@ export const siteContent: SiteContent = {
           highlightRank: 5,
           title: '架構整合與程式碼品質',
           summary: '把表單欄位間分散的多條溝通資料流，整合成統一的溝通邏輯層，降低重複與維護成本。',
-          period: '2026-07～09',
+          label: 'refactor(form)',
           howItWasDone:
             'BPM 表單以 dialog 開啟，裡面有表單資訊與要填寫的欄位。在 dialog 的進入點用裝飾器注入統一的溝通邏輯層，由它管理表單狀態，並封裝 Subject 的發送與接收事件。欄位之間不再各自訂閱分散的資料流，資料流向變得明確，跨多層元件的溝通也更直觀。',
         },
@@ -137,7 +137,7 @@ export const siteContent: SiteContent = {
           title: '知識分享與團隊影響力',
           summary:
             '為新人與初階工程師做 Code Review 與開發協助；負責新人教育訓練；把本機環境與機制寫成團隊文件。',
-          period: '2025～2026',
+          label: 'docs(team)',
           talks: [
             { title: 'AI 開發 skill 分享', venue: '團隊分享', date: '2026 Q4' },
             {
@@ -159,7 +159,7 @@ export const siteContent: SiteContent = {
           highlightRank: 7,
           title: '往後端延伸',
           summary: '開始處理後端議題，以 C# 修正商業邏輯為主，並建好本機後端整合環境。',
-          period: '2026 下半年起',
+          label: 'feat(backend)',
         },
       ],
     },

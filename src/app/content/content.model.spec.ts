@@ -2,7 +2,13 @@ import { Achievement, AchievementKind, Milestone, MilestoneKind } from './conten
 
 // 「沒有證據就不能有數字」的第一道防線在編譯期：下面每個 @ts-expect-error 都是刻意寫錯的成果，
 // 型別沒擋下來時 @ts-expect-error 會變成多餘的指令，測試建置就會失敗。
-const base = { id: 'test', highlightRank: 1, title: '標題', summary: '摘要。', period: '2026' };
+const base = {
+  id: 'test',
+  highlightRank: 1,
+  title: '標題',
+  summary: '摘要。',
+  label: 'feat(test)',
+};
 const metric = {
   label: '載入',
   before: '10 秒',

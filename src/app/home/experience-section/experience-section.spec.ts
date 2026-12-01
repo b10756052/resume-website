@@ -73,6 +73,19 @@ describe('主頁路由：工作經歷', () => {
     expect(textsOf(achievementCard(page, '測試成果乙'), '.summary')).toEqual(['乙的摘要。']);
   });
 
+  // 成果依亮點排序而不是時間，時間欄寫日期看起來像排錯了；改放和成長歷程里程碑同一套的 commit 風格標籤（2026-12-02 ticket 18 使用者決定）。
+  it('每項成果的時間欄顯示 commit 風格標籤，不顯示日期', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const [experience] = experienceArticles(page);
+    expect(textsOf(experience, '.achievement > .when')).toEqual([
+      'docs(test)',
+      'perf(test)',
+      'feat(test-agent)',
+    ]);
+    expect(experience.textContent).not.toContain('2025-06');
+  });
+
   it('每項成果以資料裡的 id 當錨點，不受亮點排序影響', async () => {
     const page = await openRoute('/', fakeSiteContent());
 

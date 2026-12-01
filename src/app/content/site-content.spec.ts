@@ -62,8 +62,8 @@ describe('真實內容完整性：成長歷程', () => {
   const qualitativeMilestones = milestones.filter(
     (milestone): milestone is QualitativeMilestone => milestone.kind === MilestoneKind.Qualitative,
   );
-  const metricAchievementIds = siteContent.experiences
-    .flatMap((experience) => experience.achievements)
+  const achievements = siteContent.experiences.flatMap((experience) => experience.achievements);
+  const metricAchievementIds = achievements
     .filter((achievement) => achievement.kind === AchievementKind.Metric)
     .map((achievement) => achievement.id);
 
@@ -75,6 +75,16 @@ describe('真實內容完整性：成長歷程', () => {
     '「%s」指向存在且帶證據的成果',
     (_summary, milestone) => {
       expect(metricAchievementIds).toContain(milestone.achievementId);
+    },
+  );
+
+  // 工作經歷的時間欄和里程碑用同一個標籤當對照，改了一邊忘了另一邊，讀者點過去會對不上（ticket 18）。
+  it.each(metricMilestones.map((milestone) => [milestone.label, milestone] as const))(
+    '里程碑「%s」和它連到的成果用同一個標籤',
+    (_label, milestone) => {
+      const achievement = achievements.find(({ id }) => id === milestone.achievementId);
+
+      expect(achievement?.label).toBe(milestone.label);
     },
   );
 

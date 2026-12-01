@@ -373,8 +373,11 @@ interface AchievementBase {
   /** 白話的結果摘要，顯示在標題下方；一張卡講兩種情境時用 `
 ` 換行，畫面上各自成段。 */
   readonly summary: string;
-  /** 時間軌上顯示的時間，例如 `2026-07～09`、`2026 下半年起`。 */
-  readonly period: string;
+  /**
+   * 時間軌上顯示的 commit 風格標籤，例如 `perf(calendar)`；成果依亮點排序而不是時間，所以不寫日期。
+   * 和連到這項成果的成長歷程里程碑用同一個標籤，讀者從里程碑點過來時對得上。
+   */
+  readonly label: string;
   /** 「怎麼做到的」展開列的文字；帶數字的成果必填，定性成果沒填就不顯示這列。 */
   readonly howItWasDone?: string;
   /** 只有「知識分享與團隊影響力」這類成果才有；演講不是獨立的內容類別。 */

@@ -40,7 +40,7 @@ export function fakeSiteContent(): SiteContent {
             highlightRank: 3,
             title: '測試成果丙',
             summary: '丙的摘要。',
-            period: '2025-01',
+            label: 'feat(test-agent)',
             howItWasDone: '丙的做法說明。',
             caseStudy: {
               path: CaseStudyPath.AgentWorkflow,
@@ -53,7 +53,7 @@ export function fakeSiteContent(): SiteContent {
             highlightRank: 1,
             title: '測試成果甲',
             summary: '甲的摘要。',
-            period: '2025-06',
+            label: 'docs(test)',
             talks: [
               { title: '測試演講一', venue: '測試月會', date: '2025-02', note: '測試用備註' },
               { title: '測試演講二', venue: '測試讀書會', date: '2025-04' },
@@ -65,7 +65,7 @@ export function fakeSiteContent(): SiteContent {
             highlightRank: 2,
             title: '測試成果乙',
             summary: '乙的摘要。',
-            period: '2024-09',
+            label: 'perf(test)',
             howItWasDone: '乙的做法說明。',
             caseStudy: {
               path: CaseStudyPath.CalendarPerformance,
@@ -274,7 +274,7 @@ export function fakeTwoExperienceContent(): SiteContent {
         highlightRank: 5,
         title: '舊公司成果二',
         summary: '舊公司成果二的摘要。',
-        period: '2023',
+        label: 'feat(old-two)',
       },
       {
         kind: AchievementKind.Qualitative,
@@ -282,7 +282,7 @@ export function fakeTwoExperienceContent(): SiteContent {
         highlightRank: 4,
         title: '舊公司成果一',
         summary: '舊公司成果一的摘要。',
-        period: '2022',
+        label: 'feat(old-one)',
       },
     ],
   };

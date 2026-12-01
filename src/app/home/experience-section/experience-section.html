@@ -18,7 +18,7 @@
         @for (achievement of experience.achievements; track achievement.id) {
           <!-- id 是成長歷程里程碑連過來的錨點。 -->
           <li class="row two achievement" [id]="achievement.id">
-            <p class="when">{{ achievement.period }}</p>
+            <p class="when">{{ achievement.label }}</p>
             <div class="what">
               <div class="card">
                 <div class="deal">
