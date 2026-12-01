@@ -3,52 +3,47 @@
 
 .hero {
   padding: 60px 0 56px;
-  align-items: center;
 
-  /* 紙上抬頭佔滿整寬；和工作經歷之間多留一點，抬頭自成一塊。 */
+  /* 和工作經歷之間多留一點，抬頭自成一塊。 */
   @media print {
-    display: block;
     padding: 0 0 6mm;
   }
 }
 
-/* 左欄的標籤拿掉後留白，內容維持在右欄，和下方工作經歷對齊（2026-12-01 ticket 19；抬頭怎麼補見 ticket 20）。 */
+/* 照片在左欄、左緣對齊下方時間軌的節點，當時間軌的起點；文字在右欄，和工作經歷對齊（2026-12-02 ticket 20）。
+   subgrid 沿用 .two 的欄寬與欄距：螢幕上 22%，紙上是 24mm 的時間欄，照片剛好放進去。 */
 .main {
-  grid-column: 2;
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
+  grid-template-columns: subgrid;
+  align-items: start;
 
-  /* 有個人照才多出照片欄；沒照片時文字佔滿，不留空框。 */
-  &:has(> .frame) {
-    grid-template-columns: minmax(0, 1fr) 190px;
-  }
-
-  /* 手機版照片和姓名並排，定位語與聯絡方式接在下方佔滿整列。 */
+  /* 手機版照片放在名牌左邊（和桌機同側），定位語與聯絡方式接在下方佔滿整列；沒照片時文字佔滿，不留空框。
+     欄距 28px：照片後的色塊與螢光筆塊都往外凸，22px 時兩者只隔約 6px。 */
   @media (max-width: breakpoints.$mobile-max) {
-    grid-column: auto;
-    gap: 0 var(--space-md);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 28px;
 
     &:has(> .frame) {
-      grid-template-columns: minmax(0, 1fr) clamp(72px, 24vw, 150px);
+      grid-template-columns: clamp(72px, 24vw, 150px) minmax(0, 1fr);
     }
   }
 
-  /* A4 寬度落在手機斷點內：列印寫在手機規則後面，照片維持在文字右邊。 */
+  /* A4 寬度落在手機斷點內：列印寫在手機規則後面，蓋回 subgrid；gap: normal 讓欄距沿用 .two 紙上的 5mm。 */
   @media print {
-    gap: 6mm;
-    align-items: start;
+    gap: normal;
 
+    &,
     &:has(> .frame) {
-      grid-template-columns: minmax(0, 1fr) 24mm;
+      grid-template-columns: subgrid;
     }
   }
 }
 
-/* 手機版拆開文字欄，姓名與職稱才能和照片同列。 */
+/* 手機版拆開文字欄，名牌才能和照片同列。 */
 .intro {
+  grid-column: 2;
+
   @media (max-width: breakpoints.$mobile-max) {
     display: contents;
   }
@@ -58,11 +53,33 @@
   }
 }
 
+/* 名牌：桌機上英文名與職稱排在中文名右邊、和中文名頂端對齊（使用者看過頂端與底部對齊兩版草圖後選頂端）。
+   h1 用 subgrid 把中英文名分進兩欄，職稱疊在 h1 第二列，英文名下方。 */
+.nameplate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 28px;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    display: block;
+  }
+}
+
 h1 {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   font-family: var(--font-serif);
   font-weight: 900;
   font-size: clamp(56px, 7vw, 96px);
   line-height: 1.05;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    display: block;
+  }
 
   @media print {
     font-size: 22pt;
@@ -71,6 +88,8 @@ h1 {
 
 /* 芥末螢光筆塊佔字身 58%–92% 的高度（DESIGN.md Typography）。 */
 .name {
+  grid-column: 1;
+  grid-row: 1 / -1;
   background: linear-gradient(
     transparent 58%,
     var(--mustard-marker) 58%,
@@ -88,11 +107,20 @@ h1 {
   }
 }
 
+/* 桌機下移 0.1em：只對齊墨跡頂端（0.05em）時，中文名頂端是細的筆畫尖，看起來英文名仍偏高；
+   使用者覺得英文名微超出中文名後，比較 0.05／0.1／0.15em 的放大圖選 0.1em。 */
 .en {
+  grid-column: 2;
+  grid-row: 1;
   display: block;
+  margin-top: 0.1em;
   font-size: 0.42em;
-  margin-top: 10px;
   white-space: nowrap;
+
+  /* 手機上英文名在中文名下方，和上下的間距都約 15px。 */
+  @media (max-width: breakpoints.$mobile-max) {
+    margin-top: 14px;
+  }
 
   @media print {
     margin-top: 1mm;
@@ -101,7 +129,9 @@ h1 {
 
 .role {
   @include typography.label;
-  margin-top: 16px;
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: var(--space-xs);
 
   @media print {
     margin-top: 2mm;
@@ -109,25 +139,22 @@ h1 {
   }
 }
 
+/* 桌機上定位語只有一句，拉滿右欄排成一行。 */
 .pos {
   margin-top: 20px;
-  max-width: 30em;
   font-size: 19px;
   background: var(--paper-cream);
   border: 2px solid var(--press-ink);
   padding: var(--space-sm) 18px;
-  box-shadow: 5px 5px 0 var(--press-ink);
-  transform: rotate(-1.2deg);
+  box-shadow: 4px 4px 0 var(--press-ink);
 
-  /* 紙上不歪、不加陰影（DESIGN.md Layout 列印）。 */
+  /* 紙上不加框與陰影（DESIGN.md Layout 列印）。 */
   @media print {
-    max-width: none;
     margin-top: 2mm;
     font-size: 10pt;
     border: 0;
     padding: 0;
     box-shadow: none;
-    transform: none;
   }
 }
 
@@ -146,6 +173,11 @@ h1 {
   margin-top: var(--space-md);
   padding: 0;
   list-style: none;
+
+  /* 手機上 Email 與 GitHub 在 375px 寬排得下一行；更窄時換行，連結已有 44px 高，不再加列距。 */
+  @media (max-width: breakpoints.$mobile-max) {
+    gap: 0 var(--space-sm);
+  }
 
   @media print {
     gap: 0 5mm;
@@ -166,7 +198,11 @@ h1 {
 }
 
 .frame {
+  grid-column: 1;
+  grid-row: 1;
   position: relative;
+  width: 100%;
+  max-width: 190px;
   aspect-ratio: 3 / 4;
 
   /* 照片後的鈷藍色塊與左下的橄欖圓，只露出一小截，讓姓名當第一眼；紙上不印裝飾。 */
@@ -182,7 +218,6 @@ h1 {
     position: absolute;
     inset: 4% -4% -3% 6%;
     background: var(--cobalt-pin);
-    transform: rotate(2deg);
   }
 
   &::after {
@@ -196,16 +231,13 @@ h1 {
     background: var(--olive-moss);
   }
 
-  /* 手機版放在姓名與職稱右邊。 */
+  /* 手機版放在名牌左邊，寬度跟著照片欄；下移 5px 讓照片頂和 56px 中文名的字頂對齊（截圖像素量測）。 */
   @media (max-width: breakpoints.$mobile-max) {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    margin-top: var(--space-xs);
+    max-width: none;
+    margin-top: 5px;
   }
 
   @media print {
-    grid-column: auto;
-    grid-row: auto;
     margin-top: 0;
   }
 }
@@ -219,10 +251,8 @@ h1 {
   object-fit: cover;
   border: 2px solid var(--press-ink);
   background: var(--paper-cream);
-  transform: rotate(-1deg);
 
   @media print {
     border-width: 1px;
-    transform: none;
   }
 }

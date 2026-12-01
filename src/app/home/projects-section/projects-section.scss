@@ -27,26 +27,16 @@ h2 {
   }
 }
 
-/* 作品卡：紙片卡，相鄰卡片交錯微歪（DESIGN.md Elevation、The Slight Tilt Rule）。 */
+/* 作品卡：擺正的紙片卡（DESIGN.md Elevation、The Straight Paper Rule）。 */
 .card {
-  transform: rotate(-1.2deg);
   @include card.paper;
 
-  /* 紙上不歪、不加陰影（DESIGN.md Layout 列印）。 */
+  /* 紙上不加陰影（DESIGN.md Layout 列印）。 */
   @media print {
     border-width: 1px;
     padding: 2.5mm 3.5mm;
     box-shadow: none;
-    transform: none;
     break-inside: avoid;
-  }
-
-  &:nth-child(even) {
-    transform: rotate(1deg);
-
-    @media print {
-      transform: none;
-    }
   }
 
   p {

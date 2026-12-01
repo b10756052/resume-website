@@ -7,7 +7,7 @@
 @mixin paper {
   background: var(--paper-cream);
   border: 2px solid var(--press-ink);
-  box-shadow: 6px 6px 0 var(--press-ink);
+  box-shadow: 4px 4px 0 var(--press-ink);
   padding: var(--space-lg) 44px;
 
   @media (max-width: breakpoints.$mobile-max) {
@@ -97,14 +97,13 @@
   margin-top: var(--space-xs);
 }
 
-// 「示意」貼紙：芥末底、2px 墨框、Sticker lift、微歪（DESIGN.md 工作方式貼紙）。
+// 「示意」貼紙：芥末底、2px 墨框、Sticker lift，擺正（DESIGN.md 工作方式貼紙）。
 @mixin sketch-tag {
   @include typography.label;
   padding: 1px 8px;
   border: 2px solid var(--press-ink);
   background: var(--mustard-marker);
   box-shadow: 3px 3px 0 var(--press-ink);
-  transform: rotate(-2deg);
 }
 
 // 示意片段的說明列：「示意」貼紙接在說明文字前面。

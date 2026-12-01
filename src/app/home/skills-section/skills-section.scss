@@ -23,7 +23,7 @@
   }
 }
 
-/* 分層名稱：2px 墨框、歪 -2°，底色依分層；紅色只代表結果，這裡不用（DESIGN.md Chips）。 */
+/* 分層名稱：2px 墨框，底色依分層；紅色只代表結果，這裡不用（DESIGN.md Chips）。 */
 .tier-name {
   display: inline-block;
   font-size: 16px;
@@ -31,14 +31,12 @@
   padding: 3px 12px;
   border: 2px solid var(--press-ink);
   background: var(--paper-cream);
-  transform: rotate(-2deg);
 
-  /* 紙上不歪；底色預設不印，墨底米白字的分層一律改成白底墨字才看得到。 */
+  /* 底色預設不印，墨底米白字的分層一律改成白底墨字才看得到。 */
   @media print {
     padding: 0 2mm;
     font-size: 8.5pt;
     border-width: 1px;
-    transform: none;
   }
 
   &[data-tier='core'] {

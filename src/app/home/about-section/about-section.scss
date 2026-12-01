@@ -35,7 +35,6 @@
 
 /* 成長歷程卡：紙片卡，上緣一道 10px 階段色。 */
 .card {
-  transform: rotate(-1.2deg);
   @include card.paper;
 }
 
@@ -97,7 +96,7 @@ code {
   border-left: 5px solid var(--node);
 }
 
-/* 階段色依序橄欖、鈷藍、梅紫、墨（現在最重）；節點形狀圓→方→三角，相鄰卡片交錯微歪。 */
+/* 階段色依序橄欖、鈷藍、梅紫、墨（現在最重）；節點形狀圓→方→三角。 */
 .stage {
   &:nth-child(4n + 1) {
     --node: var(--olive-moss);
@@ -122,10 +121,6 @@ code {
   &:nth-child(3n) .when {
     @include rail.triangle-node;
   }
-
-  &:nth-child(even) .card {
-    transform: rotate(1deg);
-  }
 }
 
 /* 工作方式：標題是撞色貼紙，說明放在同一張紙片上（DESIGN.md 工作方式貼紙、The Paper Under Words Rule）。 */
@@ -134,7 +129,6 @@ code {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md) 28px;
-  transform: rotate(1deg);
   @include card.paper;
 
   @media (max-width: breakpoints.$mobile-max) {
@@ -147,50 +141,43 @@ code {
   }
 }
 
-/* 貼紙底色與角度依位置輪替：芥末、米白、墨、鈷藍、米白、梅紫，各自歪 -3°～3°。 */
+/* 貼紙底色依位置輪替：芥末、米白、墨、鈷藍、米白、梅紫；擺正，只有標價籤歪（DESIGN.md The Straight Paper Rule）。 */
 .sticker {
   display: inline-block;
   font-size: 18px;
   font-weight: 700;
   padding: 8px 16px;
   border: 2px solid var(--press-ink);
-  box-shadow: 4px 4px 0 var(--press-ink);
+  box-shadow: 3px 3px 0 var(--press-ink);
   background: var(--sticker);
   color: var(--sticker-ink, var(--press-ink));
-  transform: rotate(var(--sticker-tilt));
 }
 
 .principles > li {
   &:nth-child(6n + 1) {
     --sticker: var(--mustard-marker);
-    --sticker-tilt: -3deg;
   }
 
   &:nth-child(6n + 2) {
     --sticker: var(--paper-cream);
-    --sticker-tilt: 2deg;
   }
 
   &:nth-child(6n + 3) {
     --sticker: var(--press-ink);
     --sticker-ink: var(--paper-cream);
-    --sticker-tilt: -1deg;
   }
 
   &:nth-child(6n + 4) {
     --sticker: var(--cobalt-pin);
     --sticker-ink: var(--paper-cream);
-    --sticker-tilt: 3deg;
   }
 
   &:nth-child(6n + 5) {
     --sticker: var(--paper-cream);
-    --sticker-tilt: -2deg;
   }
 
   &:nth-child(6n) {
     --sticker: var(--plum-press);
     --sticker-ink: var(--paper-cream);
-    --sticker-tilt: 1.5deg;
   }
 }

@@ -126,15 +126,15 @@ nav {
     right: 18px;
     background: var(--paper-cream);
     border: 2px solid var(--press-ink);
-    box-shadow: 6px 6px 0 var(--press-ink);
+    box-shadow: 4px 4px 0 var(--press-ink);
     visibility: hidden;
     opacity: 0;
-    transform: translateY(-8px) rotate(-1.2deg);
+    transform: translateY(-8px);
 
     &.open {
       visibility: visible;
       opacity: 1;
-      transform: rotate(-1.2deg);
+      transform: none;
     }
   }
 

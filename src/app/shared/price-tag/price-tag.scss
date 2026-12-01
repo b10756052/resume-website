@@ -1,6 +1,6 @@
 @use 'breakpoints';
 
-/* 標價籤：紅底、2px 墨框、Tag lift，旋轉 3° 與 -2° 交錯；全頁唯一大面積的紅。 */
+/* 標價籤：紅底、2px 墨框、Tag lift，旋轉 2° 與 -1.5° 交錯；全頁唯一大面積的紅，也是唯一歪的東西（DESIGN.md The Straight Paper Rule）。 */
 :host {
   display: block;
   background: var(--result-red);
@@ -9,7 +9,7 @@
   box-shadow: 5px 5px 0 var(--press-ink);
   padding: 14px 20px 16px;
   min-width: 240px;
-  transform: rotate(3deg);
+  transform: rotate(2deg);
 
   @media (max-width: breakpoints.$mobile-max) {
     min-width: 0;
@@ -33,7 +33,7 @@
 }
 
 :host(:nth-child(even)) {
-  transform: rotate(-2deg);
+  transform: rotate(-1.5deg);
 
   @media print {
     transform: none;

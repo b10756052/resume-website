@@ -25,8 +25,7 @@ h2 {
   list-style: none;
   background: var(--cobalt-pin);
   color: var(--paper-cream);
-  box-shadow: 8px 8px 0 var(--press-ink);
-  transform: rotate(-1.2deg);
+  box-shadow: 5px 5px 0 var(--press-ink);
 
   @media (max-width: breakpoints.$mobile-max) {
     padding: 24px 20px;

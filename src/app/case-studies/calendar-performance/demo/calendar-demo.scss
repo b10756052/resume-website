@@ -11,7 +11,7 @@
   font-size: 17px;
 }
 
-/* 「示意」貼紙：芥末底、2px 墨框、Sticker lift、微歪，和案例研究的示意程式碼同一張貼紙。 */
+/* 「示意」貼紙：芥末底、2px 墨框、Sticker lift、擺正，和案例研究的示意程式碼同一張貼紙。 */
 .sketch-tag {
   @include typography.label;
   display: inline-block;
@@ -20,7 +20,6 @@
   background: var(--mustard-marker);
   box-shadow: 3px 3px 0 var(--press-ink);
   color: var(--press-ink);
-  transform: rotate(-2deg);
 }
 
 /* 控制列：左邊模式切換（兩顆相連的方塊鈕），右邊重新渲染；可點高度至少 44px。 */

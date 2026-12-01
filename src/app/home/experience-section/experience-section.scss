@@ -96,24 +96,20 @@ h2 {
   }
 }
 
-/* 成果卡：紙片卡加上 Pinned backdrop，左上墊一塊和節點同色的底板。 */
+/* 成果卡：擺正的紙片卡加上 Pinned backdrop，左上墊一塊和節點同色的底板（DESIGN.md The Straight Paper Rule）。 */
 .card {
-  transform: rotate(-1.2deg);
-  /* 以上緣為旋轉中心：展開列改變卡片高度時，標題與虛線不會跟著橫移、閃一下。 */
-  transform-origin: top center;
   @include card.paper(
     $shadow: (
-      6px 6px 0 var(--press-ink),
-      -9px -8px 0 var(--node),
+      4px 4px 0 var(--press-ink),
+      -7px -6px 0 var(--node),
     )
   );
 
-  /* 紙上不歪、不加陰影與底板（DESIGN.md Layout 列印）；一張成果卡不切在兩頁。 */
+  /* 紙上不加陰影與底板（DESIGN.md Layout 列印）；一張成果卡不切在兩頁。 */
   @media print {
     border-width: 1px;
     padding: 2.5mm 3.5mm;
     box-shadow: none;
-    transform: none;
     break-inside: avoid;
   }
 }
@@ -277,7 +273,7 @@ h3 {
   }
 }
 
-/* 成果依位置輪替：節點顏色鈷藍→芥末→橄欖→梅紫，形狀方→圓→三角，相鄰卡片交錯微歪。 */
+/* 成果依位置輪替：節點顏色鈷藍→芥末→橄欖→梅紫，形狀方→圓→三角。 */
 .achievement {
   /*
    * 紙上的成果不印時間欄，佔滿整寬排在公司底下（2026-12-01 ticket 13 使用者決定）；
@@ -323,13 +319,5 @@ h3 {
 
   &:nth-child(3n) .when {
     @include rail.triangle-node;
-  }
-
-  &:nth-child(even) .card {
-    transform: rotate(1deg);
-
-    @media print {
-      transform: none;
-    }
   }
 }
