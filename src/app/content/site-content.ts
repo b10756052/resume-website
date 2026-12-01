@@ -593,7 +593,6 @@ eventContent: (arg) => {
         {
           context: '畫布新功能 POC',
           outcome: '原估 15 小時，約 5 小時完成功能與細節調整。',
-          caveats: ['不含 review 時間', '單一案例'],
         },
         {
           context: 'UI bug',

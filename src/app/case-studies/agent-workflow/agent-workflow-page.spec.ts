@@ -33,7 +33,23 @@ describe('案例研究路由：Agent 工作流', () => {
     expect(gates.querySelector('[hidden]')).toBeNull();
   });
 
-  it('實戰紀錄列出實際案例的情境與效果，帶數字的案例緊接著標註限制', async () => {
+  // 用原生 <details>：預先產生的 HTML 預設展開，沒有 JavaScript 也讀得到，讀完可以自己收合。
+  it('每道關卡預設展開，點標題可以收合再展開', async () => {
+    const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
+
+    const gates = Array.from(section(page, '六道關卡').querySelectorAll('details'));
+    expect(gates).toHaveLength(GATE_NAMES.length);
+    expect(gates.every((gate) => gate.open)).toBe(true);
+    const investigation = gates[0];
+    expect(investigation.querySelector('summary')?.textContent).toContain('測試調查');
+
+    investigation.querySelector('summary')?.click();
+    expect(investigation.open).toBe(false);
+    investigation.querySelector('summary')?.click();
+    expect(investigation.open).toBe(true);
+  });
+
+  it('實戰紀錄列出實際案例的情境與效果', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
 
     const record = section(page, '實戰紀錄');
@@ -44,8 +60,6 @@ describe('案例研究路由：Agent 工作流', () => {
       '測試情境二',
     ]);
     expect(cases[1].textContent).toContain('測試原估 9 小時約 3 小時完成。');
-    expect(textsOf(cases[1], '.caveats > li')).toEqual(['測試限制一', '測試限制二']);
-    expect(cases[0].querySelector('.caveats')).toBeNull();
   });
 
   it('持續優化是一張碰到的狀況 → 補上的規則對照表', async () => {

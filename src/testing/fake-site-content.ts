@@ -170,16 +170,11 @@ function fakeAgentWorkflowCaseStudy(): AgentWorkflowCaseStudy {
       failurePrevented: `${name}防止的失敗。`,
       snippet: { caption: `${name}的片段說明`, code: `- [ ] ${name}的片段` },
     })),
-    // 只有帶數字的案例有限制標註，證明限制跟著案例走。
     fieldRecord: {
       intro: '測試實戰紀錄的開場。',
       cases: [
         { context: '測試情境一', outcome: '測試效果一。' },
-        {
-          context: '測試情境二',
-          outcome: '測試原估 9 小時約 3 小時完成。',
-          caveats: ['測試限制一', '測試限制二'],
-        },
+        { context: '測試情境二', outcome: '測試原估 9 小時約 3 小時完成。' },
       ],
     },
     ruleOriginsIntro: '測試持續優化的開場。',

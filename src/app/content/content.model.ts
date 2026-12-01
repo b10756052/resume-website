@@ -63,8 +63,6 @@ export interface FieldCase {
   /** 例如「功能 Story」。 */
   readonly context: string;
   readonly outcome: string;
-  /** 數字的限制，例如「不含 review 時間」；只有帶數字的案例才填，頁面緊接在效果後面顯示。 */
-  readonly caveats?: readonly string[];
 }
 
 /** 對照表的一列：碰到的狀況 → 補上的規則。 */
