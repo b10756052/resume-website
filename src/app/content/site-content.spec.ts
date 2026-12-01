@@ -1,5 +1,6 @@
 import {
   AchievementKind,
+  CaseStudyPath,
   MetricAchievement,
   MetricMilestone,
   MilestoneKind,
@@ -92,6 +93,27 @@ describe('真實內容完整性：成長歷程', () => {
       expect(summary).not.toMatch(/\d/);
     },
   );
+});
+
+// 案例研究頁只從成果連過去，沒有成果連到的頁面讀者找不到。
+describe('真實內容完整性：案例研究', () => {
+  it.each(Object.values(CaseStudyPath).map((path) => [path] as const))(
+    '有成果連到案例研究頁「%s」',
+    (path) => {
+      const linkedPaths = siteContent.experiences
+        .flatMap((experience) => experience.achievements)
+        .map((achievement) => achievement.caseStudy?.path);
+
+      expect(linkedPaths).toContain(path);
+    },
+  );
+
+  // spec 指定的關卡順序；ticket 11 的互動導覽也照這個順序。
+  it('Agent 工作流依序是調查、規格、核准、實作、審查、交付六道關卡', () => {
+    const names = siteContent.agentWorkflowCaseStudy.gates.map((gate) => gate.name);
+
+    expect(names).toEqual(['調查', '規格', '核准', '實作', '審查', '交付']);
+  });
 });
 
 // 回傳空白欄位的名稱，測試失敗時直接看得出缺哪一欄。選填欄位沒填（undefined）不算空白，有填就不能是空字串。

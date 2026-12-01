@@ -17,6 +17,60 @@ export interface SiteContent {
   readonly workingPrinciples: readonly WorkingPrinciple[];
   /** 行事曆效能優化的案例研究頁。 */
   readonly calendarCaseStudy: CalendarCaseStudy;
+  /** Agent 工作流的案例研究頁。 */
+  readonly agentWorkflowCaseStudy: AgentWorkflowCaseStudy;
+}
+
+/**
+ * Agent 工作流的案例研究，頁面依序是：抬頭（結論、關卡流程概覽）→ 六道關卡 → 實戰紀錄 → 持續優化 → 本站附註。
+ * 內容取自實際使用紀錄並去識別化；「它防止的失敗」只寫真實發生過的狀況，不虛構執行過程。
+ */
+export interface AgentWorkflowCaseStudy {
+  readonly title: string;
+  /** 一句話結論，放在標題下方。 */
+  readonly lede: string;
+  /** 陣列順序就是流程順序（調查 → 規格 → 核准 → 實作 → 審查 → 交付）；抬頭列名稱當概覽，下方逐一展開。 */
+  readonly gates: readonly WorkflowGate[];
+  readonly fieldRecord: FieldRecord;
+  /** 持續優化段的一句開場，說明規則是一路補上的。 */
+  readonly ruleOriginsIntro: string;
+  /** 持續優化的對照表：碰到的狀況 → 補上的規則（含研究其他做法後的改寫）；陣列順序就是顯示順序。 */
+  readonly ruleOrigins: readonly RuleOrigin[];
+  /** 「本站也是用 Agent 工作流開發的」附註。 */
+  readonly siteNote: string;
+}
+
+/** 一道關卡：規則、它防止的失敗、示意片段。 */
+export interface WorkflowGate {
+  /** 例如「調查」。 */
+  readonly name: string;
+  readonly rule: string;
+  /** 只寫真實發生過的狀況。 */
+  readonly failurePrevented: string;
+  /** 自己重寫、去識別化的規則片段；頁面一律標示「示意」。 */
+  readonly snippet: CodeSample;
+}
+
+/** 實戰紀錄：怎麼用、怎麼分享給團隊，以及幾個帶來效果的實際案例。 */
+export interface FieldRecord {
+  readonly intro: string;
+  /** 只放能當加分項的案例；陣列順序就是顯示順序。 */
+  readonly cases: readonly FieldCase[];
+}
+
+/** 一個實際案例：情境與效果。 */
+export interface FieldCase {
+  /** 例如「功能 Story」。 */
+  readonly context: string;
+  readonly outcome: string;
+  /** 數字的限制，例如「不含 review 時間」；只有帶數字的案例才填，頁面緊接在效果後面顯示。 */
+  readonly caveats?: readonly string[];
+}
+
+/** 對照表的一列：碰到的狀況 → 補上的規則。 */
+export interface RuleOrigin {
+  readonly failure: string;
+  readonly rule: string;
 }
 
 /**
@@ -321,6 +375,7 @@ interface AchievementBase {
 /** 案例研究頁的網址路徑（相對於網站根目錄）；路由表也用它定義，成果的連結和路由不會對不上。 */
 export enum CaseStudyPath {
   CalendarPerformance = 'case-studies/calendar-performance',
+  AgentWorkflow = 'case-studies/agent-workflow',
 }
 
 /** 成果連到案例研究的那一列。 */

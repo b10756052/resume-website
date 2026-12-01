@@ -1,0 +1,22 @@
+@use 'breakpoints';
+
+// DESIGN.md 的定義列（證據展開列、案例研究的關卡內容）：左欄列名 6.5em、右欄內容、15px；
+// ≤860px 改成單欄，列名移到內容上方。套在 <dl> 上；列名的字體由各區塊決定。
+// 內含 @media，各區塊自己的宣告寫在 include 之前。
+@mixin layout {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 6px 14px;
+  font-size: 15px;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  dd {
+    @media (max-width: breakpoints.$mobile-max) {
+      margin-bottom: 8px;
+    }
+  }
+}

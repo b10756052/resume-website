@@ -1,11 +1,4 @@
-<!-- 相對於 <base href> 的「./」就是主頁；整頁載入，和主頁連過來的方式一致。 -->
-<header class="top">
-  <div class="wrap bar">
-    <a class="back" href="./">回到履歷</a>
-    <span class="me">{{ profile.name }} {{ profile.englishName }}</span>
-  </div>
-</header>
-<main class="wrap">
+<app-case-study-layout>
   <!-- 每段一張不歪的紙片；視覺重點只留各階段的標價籤與圖解。 -->
   <header class="card intro">
     <div>
@@ -139,8 +132,4 @@
       }
     }
   </div>
-
-  <footer>
-    <a class="back" href="./">回到履歷</a>
-  </footer>
-</main>
+</app-case-study-layout>

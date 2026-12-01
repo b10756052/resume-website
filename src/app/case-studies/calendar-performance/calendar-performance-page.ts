@@ -11,6 +11,7 @@ import { CaseStudyFix, CaseStudyStage, FixScope } from '../../content/content.mo
 import { SITE_CONTENT } from '../../content/site-content.token';
 import { DisclosureRow } from '../../shared/disclosure-row/disclosure-row';
 import { PriceTag } from '../../shared/price-tag/price-tag';
+import { CaseStudyLayout } from '../case-study-layout/case-study-layout';
 import { CalendarDemo } from './demo/calendar-demo';
 import { ReflowDiagram } from './reflow-diagram/reflow-diagram';
 
@@ -44,7 +45,7 @@ interface StageView extends CaseStudyStage {
 @Component({
   selector: 'app-calendar-performance-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PriceTag, ReflowDiagram, DisclosureRow, CalendarDemo],
+  imports: [CaseStudyLayout, PriceTag, ReflowDiagram, DisclosureRow, CalendarDemo],
   templateUrl: './calendar-performance-page.html',
   styleUrl: './calendar-performance-page.scss',
 })
@@ -55,9 +56,7 @@ export class CalendarPerformancePage {
     [FixScope.ThirdParty]: '不可控・第三方',
   };
 
-  private readonly content = inject(SITE_CONTENT);
-  protected readonly caseStudy = this.content.calendarCaseStudy;
-  protected readonly profile = this.content.profile;
+  protected readonly caseStudy = inject(SITE_CONTENT).calendarCaseStudy;
 
   /** tab 的順序：先讀文章、再親手試試。 */
   private static readonly TABS: readonly TabDefinition[] = [

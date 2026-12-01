@@ -1,0 +1,14 @@
+<!-- 相對於 <base href> 的「./」就是主頁；整頁載入，和主頁連過來的方式一致。 -->
+<header class="top">
+  <div class="wrap bar">
+    <a class="back" href="./">回到履歷</a>
+    <span class="me">{{ profile.name }} {{ profile.englishName }}</span>
+  </div>
+</header>
+<main class="wrap">
+  <ng-content />
+
+  <footer>
+    <a class="back" href="./">回到履歷</a>
+  </footer>
+</main>

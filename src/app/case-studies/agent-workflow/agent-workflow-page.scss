@@ -1,0 +1,171 @@
+@use 'definition-list';
+@use 'reading-page';
+@use 'typography';
+
+/* 閱讀頁：每段一張不歪的紙片，裝飾減到最少（DESIGN.md「案例研究頁（閱讀頁）」）。
+   這頁沒有可驗證的數字，所以沒有標價籤，也不用紅色。 */
+.card {
+  @include reading-page.paper;
+}
+
+.intro {
+  @include reading-page.intro;
+}
+
+.kicker {
+  @include reading-page.kicker;
+}
+
+h1 {
+  @include typography.headline;
+}
+
+.lede {
+  @include reading-page.lede;
+}
+
+.flow {
+  @include reading-page.step-list;
+}
+
+h2 {
+  @include reading-page.section-heading;
+}
+
+.kicker + h2 {
+  margin-top: 4px;
+}
+
+h3 {
+  @include reading-page.subsection-heading;
+}
+
+.prose {
+  @include reading-page.prose;
+}
+
+/* 六道關卡：序號和抬頭的關卡流程對得上，每道關卡以小節的虛線分隔。 */
+.gates {
+  padding: 0;
+  list-style: none;
+  counter-reset: gate;
+}
+
+.gate {
+  counter-increment: gate;
+
+  h3::before {
+    content: counter(gate);
+    margin-right: 10px;
+    font-family: var(--font-number);
+    font-weight: 400;
+  }
+}
+
+/* 規則、它防止的失敗、示意片段：和證據列同一種定義列。 */
+dl {
+  margin-top: var(--space-sm);
+  @include definition-list.layout;
+}
+
+dt {
+  @include typography.label;
+  padding-top: 2px;
+  color: var(--faded-ink);
+}
+
+dd {
+  max-width: 44em;
+}
+
+figcaption {
+  @include reading-page.sample-caption;
+}
+
+.sketch-tag {
+  @include reading-page.sketch-tag;
+}
+
+pre {
+  @include reading-page.code-block;
+}
+
+/* 實戰紀錄：每個案例一列，情境粗體在上、效果在下，列與列之間牛皮紙細線；帶數字的案例緊接著虛框限制標籤。 */
+.cases {
+  max-width: 44em;
+  margin-top: var(--space-xs);
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: 12px 0;
+  }
+
+  > li + li {
+    border-top: 1px solid var(--kraft-rule);
+  }
+
+  p {
+    margin-top: 2px;
+    font-size: 15px;
+  }
+}
+
+.caveats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: var(--space-xs);
+  padding: 0;
+  list-style: none;
+
+  /* 清單已有 aria-label「限制」，可見的字只是視覺提示。 */
+  &::before {
+    @include typography.label;
+    content: '限制' / '';
+  }
+
+  li {
+    @include typography.label;
+    padding: 1px 8px;
+    border: 2px dashed var(--press-ink);
+  }
+}
+
+/* 持續優化對照表：表頭墨線，列與列之間牛皮紙細線。 */
+.origins {
+  width: 100%;
+  margin-top: var(--space-sm);
+  border-collapse: collapse;
+  font-size: 15px;
+
+  th,
+  td {
+    width: 50%;
+    padding: 12px 16px 12px 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    @include typography.label;
+    padding-top: 0;
+    border-bottom: 2px solid var(--press-ink);
+    color: var(--faded-ink);
+  }
+
+  tbody tr + tr {
+    border-top: 1px solid var(--kraft-rule);
+  }
+
+  tbody th {
+    font-weight: 700;
+  }
+}
+
+/* 附註是旁支：虛框、不加陰影，和正文的紙片區隔。 */
+.note {
+  border-style: dashed;
+  box-shadow: none;
+}

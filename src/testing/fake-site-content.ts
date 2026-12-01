@@ -1,5 +1,6 @@
 import {
   AchievementKind,
+  AgentWorkflowCaseStudy,
   CalendarCaseStudy,
   CaseStudyPath,
   DemoViewport,
@@ -40,6 +41,10 @@ export function fakeSiteContent(): SiteContent {
             summary: '丙的摘要。',
             period: '2025-01',
             howItWasDone: '丙的做法說明。',
+            caseStudy: {
+              path: CaseStudyPath.AgentWorkflow,
+              label: '案例研究：測試設計導覽',
+            },
           },
           {
             kind: AchievementKind.Qualitative,
@@ -149,6 +154,40 @@ export function fakeSiteContent(): SiteContent {
       { title: '測試原則二', detail: '原則二的說明。' },
     ],
     calendarCaseStudy: fakeCalendarCaseStudy(),
+    agentWorkflowCaseStudy: fakeAgentWorkflowCaseStudy(),
+  };
+}
+
+// 六道關卡用不同的名稱與片段，證明每道關卡的內容都來自資料。
+function fakeAgentWorkflowCaseStudy(): AgentWorkflowCaseStudy {
+  const gateNames = ['測試調查', '測試規格', '測試核准', '測試實作', '測試審查', '測試交付'];
+  return {
+    title: '測試工作流',
+    lede: '測試工作流的一句話。',
+    gates: gateNames.map((name) => ({
+      name,
+      rule: `${name}的規則。`,
+      failurePrevented: `${name}防止的失敗。`,
+      snippet: { caption: `${name}的片段說明`, code: `- [ ] ${name}的片段` },
+    })),
+    // 只有帶數字的案例有限制標註，證明限制跟著案例走。
+    fieldRecord: {
+      intro: '測試實戰紀錄的開場。',
+      cases: [
+        { context: '測試情境一', outcome: '測試效果一。' },
+        {
+          context: '測試情境二',
+          outcome: '測試原估 9 小時約 3 小時完成。',
+          caveats: ['測試限制一', '測試限制二'],
+        },
+      ],
+    },
+    ruleOriginsIntro: '測試持續優化的開場。',
+    ruleOrigins: [
+      { failure: '測試失敗一', rule: '測試規則一' },
+      { failure: '測試失敗二', rule: '測試規則二' },
+    ],
+    siteNote: '測試本站附註。',
   };
 }
 

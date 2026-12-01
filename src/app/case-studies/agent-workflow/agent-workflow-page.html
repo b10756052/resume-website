@@ -1,0 +1,96 @@
+<app-case-study-layout>
+  <header class="card intro">
+    <div>
+      <p class="kicker">案例研究</p>
+      <h1>{{ caseStudy.title }}</h1>
+      <p class="lede">{{ caseStudy.lede }}</p>
+    </div>
+    <!-- 只列關卡名稱當整頁的地圖，規則與失敗由下面的「六道關卡」展開。 -->
+    <div class="flow">
+      <p class="kicker">關卡流程</p>
+      <ol>
+        @for (gate of caseStudy.gates; track gate.name) {
+          <li>{{ gate.name }}</li>
+        }
+      </ol>
+    </div>
+  </header>
+
+  <!-- 每道關卡的三段內容都直接寫在頁面上：互動導覽（ticket 11）之前、沒有 JavaScript 時都讀得到。 -->
+  <section class="card" aria-labelledby="gates-heading">
+    <p class="kicker">設計導覽</p>
+    <h2 id="gates-heading">六道關卡</h2>
+    <ol class="gates">
+      @for (gate of caseStudy.gates; track gate.name) {
+        <li class="gate">
+          <h3>{{ gate.name }}</h3>
+          <dl>
+            <dt>規則</dt>
+            <dd>{{ gate.rule }}</dd>
+            <dt>它防止的失敗</dt>
+            <dd>{{ gate.failurePrevented }}</dd>
+            <dt>示意片段</dt>
+            <dd>
+              <figure class="sample">
+                <!-- 片段是自己重寫、去識別化的規則摘錄，一律標示「示意」（spec）。 -->
+                <figcaption>
+                  <span class="sketch-tag">示意</span>{{ gate.snippet.caption }}
+                </figcaption>
+                <!-- 片段可能比紙片寬，橫向捲動區要能用鍵盤聚焦。 -->
+                <pre tabindex="0"><code>{{ gate.snippet.code }}</code></pre>
+              </figure>
+            </dd>
+          </dl>
+        </li>
+      }
+    </ol>
+  </section>
+
+  @let record = caseStudy.fieldRecord;
+  <section class="card" aria-labelledby="record-heading">
+    <h2 id="record-heading">實戰紀錄</h2>
+    <p class="prose">{{ record.intro }}</p>
+    <ul class="cases">
+      @for (item of record.cases; track item.context) {
+        <li>
+          <strong>{{ item.context }}</strong>
+          <p>{{ item.outcome }}</p>
+          <!-- 數字沒有可驗證的證據，不用標價籤（紅色只代表有證據的結果）；限制緊跟在數字後面，讀者不會只看到數字。 -->
+          @if (item.caveats; as caveats) {
+            <ul class="caveats" aria-label="限制">
+              @for (caveat of caveats; track caveat) {
+                <li>{{ caveat }}</li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="origins-heading">
+    <h2 id="origins-heading">持續優化</h2>
+    <p class="prose">{{ caseStudy.ruleOriginsIntro }}</p>
+    <table class="origins">
+      <thead>
+        <tr>
+          <th scope="col">碰到的狀況</th>
+          <th scope="col">補上的規則</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (origin of caseStudy.ruleOrigins; track origin.failure) {
+          <tr>
+            <th scope="row">{{ origin.failure }}</th>
+            <td>{{ origin.rule }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <aside class="card note" aria-label="附註">
+    <p class="kicker">附註：本站也是用 Agent 工作流開發的</p>
+    <p class="prose">{{ caseStudy.siteNote }}</p>
+  </aside>
+</app-case-study-layout>

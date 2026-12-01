@@ -238,8 +238,14 @@ describe('主頁路由：案例研究連結', () => {
     const link = achievementCard(page, '測試成果乙').querySelector('a');
     expect(link?.textContent?.trim()).toBe('案例研究：測試瓶頸在哪裡');
     expect(link?.getAttribute('href')).toBe('case-studies/calendar-performance');
-    for (const title of ['測試成果甲', '測試成果丙']) {
-      expect(achievementCard(page, title).querySelector('a')).toBeNull();
-    }
+    expect(achievementCard(page, '測試成果甲').querySelector('a')).toBeNull();
+  });
+
+  it('定性成果也可以連到案例研究頁（例如 Agent 工作流的設計導覽）', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const link = achievementCard(page, '測試成果丙').querySelector('a');
+    expect(link?.textContent?.trim()).toBe('案例研究：測試設計導覽');
+    expect(link?.getAttribute('href')).toBe('case-studies/agent-workflow');
   });
 });

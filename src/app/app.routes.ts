@@ -1,14 +1,18 @@
 import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
+import { AgentWorkflowPage } from './case-studies/agent-workflow/agent-workflow-page';
 import { CalendarPerformancePage } from './case-studies/calendar-performance/calendar-performance-page';
-import { CaseStudyPath } from './content/content.model';
+import { CaseStudyPath, SiteContent } from './content/content.model';
 import { SITE_CONTENT } from './content/site-content.token';
 import { HomePage } from './home/home-page';
 
 // 主頁沿用 index.html 的標題；案例研究的分頁標題帶上頁名與姓名，分享或加書籤時認得出是哪一頁。
-function calendarCaseStudyTitle(): string {
-  const { calendarCaseStudy, profile } = inject(SITE_CONTENT);
-  return `${calendarCaseStudy.title}｜案例研究｜${profile.name} ${profile.englishName}`;
+function caseStudyTitle(pickTitle: (content: SiteContent) => string): () => string {
+  return () => {
+    const content = inject(SITE_CONTENT);
+    const { name, englishName } = content.profile;
+    return `${pickTitle(content)}｜案例研究｜${name} ${englishName}`;
+  };
 }
 
 export const routes: Routes = [
@@ -16,6 +20,11 @@ export const routes: Routes = [
   {
     path: CaseStudyPath.CalendarPerformance,
     component: CalendarPerformancePage,
-    title: calendarCaseStudyTitle,
+    title: caseStudyTitle((content) => content.calendarCaseStudy.title),
+  },
+  {
+    path: CaseStudyPath.AgentWorkflow,
+    component: AgentWorkflowPage,
+    title: caseStudyTitle((content) => content.agentWorkflowCaseStudy.title),
   },
 ];

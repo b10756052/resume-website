@@ -1,4 +1,4 @@
-@use 'breakpoints';
+@use 'definition-list';
 
 /* 證據的定義列：左欄列名、右欄內容；單欄版面時列名移到內容上方（DESIGN.md 證據展開列）。 */
 :host {
@@ -6,24 +6,10 @@
 }
 
 dl {
-  display: grid;
-  grid-template-columns: 6.5em minmax(0, 1fr);
-  gap: 6px 14px;
   padding: 2px 0 14px;
-  font-size: 15px;
-
-  @media (max-width: breakpoints.$mobile-max) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
+  @include definition-list.layout;
 }
 
 dt {
   font-weight: 700;
-}
-
-dd {
-  @media (max-width: breakpoints.$mobile-max) {
-    margin-bottom: 8px;
-  }
 }

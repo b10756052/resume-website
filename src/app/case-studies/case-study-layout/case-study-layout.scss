@@ -1,0 +1,63 @@
+@use 'typography';
+
+:host {
+  display: block;
+  padding-bottom: var(--space-xl);
+}
+
+/* 頂欄：和主頁一樣 sticky、米色半透明、底部 2px 墨線；左側是回到履歷的連結。 */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: color-mix(in srgb, var(--corkboard-sand) 95%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--press-ink);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: calc(var(--top-bar-height) - 2px);
+}
+
+.me {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 17px;
+}
+
+/* 可點高度至少 44px；「←」只是視覺提示。 */
+.back {
+  @include typography.label;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+
+  &::before {
+    content: '←' / '';
+  }
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+/* 紙片一張接一張往下排。 */
+main {
+  display: grid;
+  /* minmax(0, …)：展開的程式碼不會用最長的一行撐寬紙片，改在區塊內橫向捲動。 */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-top: 56px;
+}
+
+footer {
+  padding-top: var(--space-xs);
+}

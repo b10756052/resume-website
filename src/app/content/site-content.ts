@@ -111,6 +111,7 @@ export const siteContent: SiteContent = {
           summary:
             '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 必須照著走的關卡：過去需求都靠人工描述給 Agent，現在改用 Azure DevOps MCP 直接讀取 Story 與 SD 等關聯文件；流程盡量自動化，再用核准關卡降低隨機性。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
           period: '2026-09～11',
+          caseStudy: { path: CaseStudyPath.AgentWorkflow, label: '案例研究：看設計導覽' },
           howItWasDone:
             '規格與實作計畫都經人核准才動程式；每個階段開始前先讀完指定的團隊規範，context 壓縮後第一件事就是重讀；交付時附自查清單與 Standards／Spec 雙軸審查。實際使用時，規格關卡在實作前就抓出後端設計文件少列的一組 API。',
         },
@@ -474,5 +475,165 @@ eventContent: (arg) => {
       // 桌機約 2,100 筆（68 筆 × 31 天），和案例研究第一階段的測試條件一致。
       eventsPerDay: { [DemoViewport.Desktop]: 68, [DemoViewport.Mobile]: 32 },
     },
+  },
+  // 素材是 notes/content/projects.md 的 Agent skill 段落，並對照 skill repo 的實際內容（2026-12-01，commit 33a418d）；
+  // skill repo 維持私有，頁面不附連結。示意片段摘錄自 skill 的規則，拿掉公司名稱、系統與工具細節。
+  // 規則只寫一句重點，細節留給示意片段，兩邊不重複。
+  agentWorkflowCaseStudy: {
+    title: 'AI Agent 前端開發流程',
+    lede: '把 Agent 開發 Story、功能與 Bug 的過程，變成有核准關卡、可驗證、可追溯的流程；許多規則是實際使用時碰到問題後才補上的。',
+    gates: [
+      {
+        name: '調查',
+        rule: '用明確的完成條件決定什麼時候停止調查：每條驗收條件五項證據齊備才停。',
+        failurePrevented: '調查不足或過度調查。',
+        snippet: {
+          caption: '調查完成條件',
+          code: `## 調查完成條件（每條驗收條件）
+1. 修改位置：檔案 → 方法／模板區塊
+2. 涉及 API 者的契約證據
+3. 一處可沿用的同類既有實作
+4. 已讀適用的 repo instructions
+5. 面向清單已逐項處理
+五項齊備即停止；實作中遇到新依賴，再針對它調查。`,
+        },
+      },
+      {
+        name: '規格',
+        rule: '使用者確認的是需求加做法，不只是效果；涉及 UI 時寫出版面結構樹與設計稿細節清單，圖看不清就直說，向使用者索取。',
+        failurePrevented: '實作結果和期望有出入，交付後還要回頭改。',
+        snippet: {
+          caption: '規格共識摘要（固定標題，沒有內容也寫「無」）',
+          code: `## 規格共識摘要
+1. 目標與範圍
+2. 驗收條件（表）
+3. UI 狀態與不變行為
+   版面結構：
+   篩選區塊（共用灰底）
+   ├─ 標題＋說明圖示（緊鄰標題右側）
+   └─ 選項群組 → 子選項
+   設計稿細節：色碼、框線、間距、狀態樣式…
+4. 預期做法概要
+5. 未知事項與預設假設`,
+        },
+      },
+      {
+        name: '核准',
+        rule: '明定每個階段能不能改程式碼，「方向正確」不算核准；小任務可以選擇計畫產出後直接實作，只省掉等待，計畫照寫。',
+        failurePrevented: 'Agent 還沒取得共識就先改程式碼；小任務也得多等一輪計畫核准。',
+        snippet: {
+          caption: '各階段能不能改程式碼',
+          code: `## 核准關卡
+- 調查、規格確認、計畫核准：否（只讀）
+- 實作：是，僅限核准範圍
+- 驗證：只修本次造成、範圍內的問題
+「方向正確」「沒問題」是討論，不是核准。
+
+規格確認輪的選項：
+- 確認規格，進入計畫（預設，等計畫核准）
+- 確認規格，計畫產出後直接實作
+  計畫照常完整產出；碰到規則例外、需要比較做法、
+  需另外授權的操作，仍停下來問`,
+        },
+      },
+      {
+        name: '實作',
+        rule: '動手前讀完規範全文，並把「必讀」段寫進 session 記錄，context 壓縮後第一件事是重讀；安裝套件、commit、push 都要另外授權。',
+        failurePrevented: '長對話的 context 壓縮後，Agent 忘了規範。',
+        snippet: {
+          caption: 'session 記錄的「必讀」段',
+          code: `## 必讀（原樣保留，也保留在任何對話摘要中）
+1. 計畫列出的「適用規則」原文
+2. 程式品質規範與 repo instructions 的路徑
+   （壓縮、中斷或全新上下文時讀全文）
+3. 對照規則前不得編輯程式碼`,
+        },
+      },
+      {
+        name: '審查',
+        rule: '自查 13 項後，同時啟動 Standards／Spec 兩個唯讀審查 subagent；審查發現要由主 agent 對照程式碼核實才採納。',
+        failurePrevented: '自己改、自己驗，盲點抓不到。',
+        snippet: {
+          caption: '交付前審查的順序',
+          code: `## 交付前審查
+1. 自查：13 項＋適用規則，任一項為「是」就修正重查
+2. 產生 diff 檔
+3. 同時啟動兩個唯讀 subagent（低價模型）
+   - Standards：對照程式品質規範與 repo instructions
+   - Spec：對照驗收條件、計畫、版面結構樹與設計稿細節
+4. 主 agent 對照程式碼核實後才採納；兩軸分開呈現`,
+        },
+      },
+      {
+        name: '交付',
+        rule: '畫面驗證要不要做、用 mock 還是實際環境，在規格確認時就問；只用內建瀏覽器、不猜頁面；交付報告只寫實際驗證過的項目。',
+        failurePrevented:
+          'Agent 自己決定要不要開瀏覽器驗證；不確定該到哪個頁面、哪個設定時自己猜，例如把設定檔裡的某個開關誤認為環境設定。',
+        snippet: {
+          caption: '畫面驗證題：先查操作路徑會不會寫入資料',
+          code: `## 畫面驗證（規格確認輪一起問）
+不會寫入，或有 mock：
+- 不執行／執行（mock）／執行（實際環境）
+只能用實際環境且會寫入：先列出寫入內容，再選
+- 不執行（標未驗證）
+- 我操作到寫入後的狀態，你接手觀察（建議）
+- 照跑（授權上述寫入，確認目標是測試環境）`,
+        },
+      },
+    ],
+    fieldRecord: {
+      intro:
+        '在日常的 Story 與 Bug 開發中使用，並整理幾個實際用法與案例分享到團隊 wiki，讓同事了解這個 skill、動手試用。',
+      cases: [
+        {
+          context: '功能 Story',
+          outcome:
+            '規格問答時發現後端設計文件少列了一組 API，在實作前就請後端補上，不會做到一半才卡住。',
+        },
+        {
+          context: '畫布新功能 POC',
+          outcome: '原估 15 小時，約 5 小時完成功能與細節調整。',
+          caveats: ['不含 review 時間', '單一案例'],
+        },
+        {
+          context: 'UI bug',
+          outcome: '用 mock 資料開瀏覽器重現問題再修復，交付時附上驗證結果。',
+        },
+        {
+          context: '交付後追加需求',
+          outcome: '同一段對話裡追加需求，Agent 仍重新分析、問答確認、驗證畫面，不會直接改程式碼。',
+        },
+      ],
+    },
+    ruleOriginsIntro: '規則不是一開始就寫好的：Agent 每犯一種錯，就補一條規則擋住它。',
+    // Agent 犯的錯 → 補上的規則；每列都對照過 skill repo。瑣碎的環境問題（port、瀏覽器工具）不列。
+    ruleOrigins: [
+      {
+        failure: 'Agent 自己決定要不要開瀏覽器驗證',
+        rule: '要不要做畫面驗證、用 mock 還是實際環境，改由使用者在規格確認時選',
+      },
+      {
+        failure: 'Agent 不確定該到哪個頁面、哪個設定時，會自己猜',
+        rule: '不猜測：沒把握就請使用者確認，或請使用者先開到指定頁面',
+      },
+      {
+        failure: '實作結果和期望有出入，交付後還要回頭改',
+        rule: '規格寫出版面結構樹與設計稿細節清單；圖看不清就直說，向使用者索取',
+      },
+      {
+        failure: '只需要一小段規範，卻得讀整份 reference',
+        rule: 'reference 拆細、符合條件才載入，減少常駐的 token',
+      },
+      {
+        failure: '小任務也得多等一輪計畫核准',
+        rule: '規格確認時可以選「計畫產出後直接實作」：計畫照寫，只省掉等待',
+      },
+      {
+        failure: '自己改、自己驗，盲點抓不到',
+        rule: '研究 Matt Pocock 的 Skills 後挑出雙軸審查改寫：Standards／Spec 兩個唯讀 subagent 同時審查，發現由主 agent 核實才採納',
+      },
+    ],
+    siteNote:
+      '這個網站也是和 AI Agent 協作開發的：同樣先寫規格、拆 tickets，再用 TDD、lint 與 code review 把關。',
   },
 };
