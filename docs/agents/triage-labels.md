@@ -14,4 +14,6 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
+完成的 ticket 寫 `Status: resolved`：它不是 triage 角色，不加中文對照；`Blocked by` 依它判斷解除阻擋（見 `issue-tracker.md`）。
+
 Edit the "Label in our tracker" column to match whatever vocabulary you actually use.

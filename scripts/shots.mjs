@@ -1,8 +1,13 @@
 // 用無頭 Chrome 截一個網址的首屏：桌機 1280×900、手機 375×812（2 倍解析度、模擬觸控）。
 // 用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>] [--click <CSS 選擇器>]
-// （輸出預設 ./shots，檔名 desktop.png、mobile.png）
+//        [--css <CSS 檔>] [--height <px>] [--scale <倍數>] [--print]
+// （輸出預設 ./shots，檔名 desktop.png、mobile.png；--print 時是 print.png）
 // --selector 改成只截符合的第一個元素（整個元素，超出首屏也截），比較某個區塊的草圖時用，不必靠網址錨點捲過去。
 // --click 截圖前先點每個符合的元素，例如展開「怎麼做到的」：--click "#calendar-performance button"。
+// --css 截圖前把這個檔案的 CSS 插進頁面：做草圖變體不改原始碼（樣式被元件封裝時規則加 !important）。
+// --height 改截圖高度（桌機與手機都改），首屏之外想多看一段時用。
+// --scale 改解像倍數（桌機預設 1、手機 2），放大檢查對齊用，例如 --scale 3；量對齊見 scripts/ink-bounds.mjs。
+// --print 模擬列印媒體，只截一張寬 695px（A4 扣掉 12mm／13mm 邊界）的列印版面；截圖會畫出背景色，紙上預設不印，頁數仍用 npm run print-pdf 確認。
 // 為什麼不用內建瀏覽器面板：面板隱藏時截圖是舊畫面、requestAnimationFrame 會暫停（2026-11-30 retro）。
 // 用獨立的暫存設定檔，不碰使用者的瀏覽器；Chrome 路徑可用 CHROME_PATH 指定。
 import { spawn } from 'node:child_process';
@@ -10,10 +15,15 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const USAGE = '用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>] [--click <CSS 選擇器>]';
+const USAGE =
+  '用法：npm run shots -- <網址> [輸出資料夾] [--selector <CSS 選擇器>] [--click <CSS 選擇器>] [--css <CSS 檔>] [--height <px>] [--scale <倍數>] [--print]';
 const args = process.argv.slice(2);
 const selector = takeFlag('--selector');
 const clickSelector = takeFlag('--click');
+const cssFile = takeFlag('--css');
+const height = takeFlag('--height');
+const scale = takeFlag('--scale');
+const print = takeSwitch('--print');
 const [url, outDir = 'shots'] = args;
 if (!url) {
   console.error(USAGE);
@@ -35,10 +45,33 @@ function takeFlag(flag) {
   return value;
 }
 
-const VIEWPORTS = [
+// 取出沒有值的開關旗標。
+function takeSwitch(flag) {
+  const index = args.indexOf(flag);
+  if (index === -1) {
+    return false;
+  }
+  args.splice(index, 1);
+  return true;
+}
+
+const SCREEN_VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 900, deviceScaleFactor: 1, mobile: false },
   { name: 'mobile', width: 375, height: 812, deviceScaleFactor: 2, mobile: true },
 ];
+const PRINT_VIEWPORT = {
+  name: 'print',
+  width: 695,
+  height: 900,
+  deviceScaleFactor: 1,
+  mobile: false,
+};
+const VIEWPORTS = (print ? [PRINT_VIEWPORT] : SCREEN_VIEWPORTS).map((viewport) => ({
+  ...viewport,
+  ...(height && { height: Number(height) }),
+  ...(scale && { deviceScaleFactor: Number(scale) }),
+}));
+const injectedCss = cssFile ? readFileSync(cssFile, 'utf8') : '';
 /** 頁面載入後再等一下，讓字型與延遲載入的區塊畫完。 */
 const SETTLE_MS = 1500;
 
@@ -112,6 +145,9 @@ async function capture(port, { name, ...metrics }, file) {
   await send('Emulation.setDeviceMetricsOverride', metrics);
   await send('Emulation.setTouchEmulationEnabled', { enabled: metrics.mobile });
   await send('Page.enable');
+  if (print) {
+    await send('Emulation.setEmulatedMedia', { media: 'print' });
+  }
   const loaded = new Promise((done) =>
     socket.addEventListener('message', (event) => {
       if (JSON.parse(event.data).method === 'Page.loadEventFired') done();
@@ -120,6 +156,9 @@ async function capture(port, { name, ...metrics }, file) {
   await send('Page.navigate', { url });
   await loaded;
   await sleep(SETTLE_MS);
+  if (injectedCss) {
+    await injectCss(send);
+  }
   if (clickSelector) {
     await clickAll(send);
   }
@@ -131,6 +170,13 @@ async function capture(port, { name, ...metrics }, file) {
   writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
   socket.close();
   console.error(`${name} ok`);
+}
+
+// 插進一個 <style>，等版面重排完。
+async function injectCss(send) {
+  const expression = `document.head.append(Object.assign(document.createElement('style'), { textContent: ${JSON.stringify(injectedCss)} }))`;
+  await send('Runtime.evaluate', { expression });
+  await sleep(300);
 }
 
 // 點每個符合的元素，再等展開或切換的畫面畫完。
