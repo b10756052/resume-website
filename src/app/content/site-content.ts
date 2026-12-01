@@ -61,10 +61,11 @@ export const siteContent: SiteContent = {
           id: 'release-branch-pipeline',
           highlightRank: 2,
           title: '共用套件切版流程自動化',
-          summary: '原本要有人盯著約 60 分鐘的例行切版，現在按一下就在背景跑完。',
+          summary:
+            '原本要有人盯著約 60 分鐘的例行切版，現在按一下就在背景跑完；hotfix 切版也一鍵完成，每次省下約 1 小時，情境越複雜省得越多。',
           period: '2026-09～11',
           howItWasDone:
-            '先自動化每個衝刺必做、人工耗時最長的「開發 → 測試」切版，hotfix 切版放第二階段。整理每個步驟的相依關係，把線性的手動流程改成平行的 stage；失敗時只重跑失敗的 stage，刻意禁止整條重跑，確保切版結果正確；用不佔用建置 agent 的方式呼叫檢查 API，並自動解析版號、寫入團隊 wiki 的版本紀錄。',
+            '先自動化每個衝刺必做、人工耗時最長的「開發 → 測試」切版，再接著完成 hotfix 切版。整理每個步驟的相依關係，把線性的手動流程改成平行的 stage；失敗時只重跑失敗的 stage，刻意禁止整條重跑，確保切版結果正確；用不佔用建置 agent 的方式呼叫檢查 API，並自動解析版號、寫入團隊 wiki 的版本紀錄。Hotfix 先平行預檢建置，全部通過才發佈，自動決定 patch 版號並裝進使用端專案。',
           metrics: [
             {
               label: '每次切版的人工投入',
@@ -74,7 +75,7 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '每個衝刺固定執行的「開發 → 測試」切版',
+            condition: '每個衝刺固定執行的「開發 → 測試」切版；hotfix 以一次發佈一個套件計',
             method: '對照手動流程與 pipeline 的人工投入；pipeline 在背景執行約 30 分鐘',
           },
         },
@@ -304,7 +305,7 @@ export const siteContent: SiteContent = {
     {
       title: '重複的事交給自動化',
       detail:
-        '例行切版、App 打包都改成按一下就跑完；不把時間耗在重複的手動步驟上，專心處理需要判斷的工作，產出效率也跟著提升。',
+        '例行切版與 hotfix、App 打包都改成按一下就跑完；不把時間耗在重複的手動步驟上，專心處理需要判斷的工作，產出效率也跟著提升。',
     },
     {
       title: '對程式碼龜毛',
