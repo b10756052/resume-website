@@ -20,14 +20,15 @@
 
   /* 手機版照片放在名牌左邊（和桌機同側），定位語與聯絡方式接在下方佔滿整列；沒照片時文字佔滿，不留空框。
      照片、欄距、姓名都跟著螢幕寬等比例放大：固定 28px 欄距、56px 姓名時，照片後的色塊和螢光筆塊只隔 18px，
-     螢幕越寬名字右邊越空（2026-12-03 使用者看過草圖後選等比例、照片 26vw，名牌底部約和照片底部對齊）。
+     螢幕越寬名字右邊越空（2026-12-03 使用者看過草圖後選等比例、照片 26vw，名牌底部約和照片底部對齊；
+     上限放寬到和桌機相同的照片 190px、姓名 96px，500px 寬時名字右邊不再空 74px）。
      姓名取 17vw 與「文字欄放得下三個字」的較小值：cqi 是這個容器的寬，扣掉照片欄、欄距與螢光筆右側 6px（多留 2px），
      任何寬度都排成一行。 */
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     container-type: inline-size;
-    --photo-width: clamp(72px, 26vw, 150px);
-    --column-gap: clamp(28px, 10vw, 44px);
-    --name-size: min(17vw, 72px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3);
+    --photo-width: clamp(72px, 26vw, 190px);
+    --column-gap: clamp(28px, 10vw, 56px);
+    --name-size: min(17vw, 96px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3);
 
     grid-template-columns: minmax(0, 1fr);
     gap: 0 var(--column-gap);
@@ -35,6 +36,13 @@
     &:has(> .frame) {
       grid-template-columns: var(--photo-width) minmax(0, 1fr);
     }
+  }
+
+  /* 平板直放（768～860px）沿用桌機排法，但 .two 在這個寬度已是單欄、沒有欄可以 subgrid，自己給兩欄
+     （2026-12-03 使用者看過草圖後選：手機排法在這個寬度名字右邊空 200px 以上）。 */
+  @media (breakpoints.$tablet-min <= width <= breakpoints.$mobile-max) {
+    grid-template-columns: clamp(150px, 24vw, 190px) minmax(0, 1fr);
+    column-gap: 40px;
   }
 
   /* A4 寬度落在手機斷點內：列印寫在手機規則後面，蓋回 subgrid；gap: normal 讓欄距沿用 .two 紙上的 5mm。
@@ -54,7 +62,7 @@
 .intro {
   grid-column: 2;
 
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     display: contents;
   }
 
@@ -71,7 +79,7 @@
   grid-template-rows: auto 1fr;
   column-gap: 28px;
 
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     display: block;
   }
 }
@@ -87,9 +95,14 @@ h1 {
   font-size: clamp(56px, 7vw, 96px);
   line-height: 1.05;
 
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     display: block;
     font-size: var(--name-size);
+  }
+
+  /* 平板直放時文字欄比桌機窄，7vw 只有 56px，放大到 9vw，名字右邊才不會空一大塊。 */
+  @media (breakpoints.$tablet-min <= width <= breakpoints.$mobile-max) {
+    font-size: clamp(56px, 9vw, 80px);
   }
 
   @media print {
@@ -129,7 +142,7 @@ h1 {
   white-space: nowrap;
 
   /* 手機上英文名在中文名下方，和上下的間距都約 15px。 */
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     margin-top: 14px;
   }
 
@@ -171,7 +184,7 @@ h1 {
 
 .pos,
 .contact {
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     grid-column: 1 / -1;
   }
 }
@@ -186,7 +199,7 @@ h1 {
   list-style: none;
 
   /* 手機上 Email 與 GitHub 在 375px 寬排得下一行；更窄時換行，連結已有 44px 高，不再加列距。 */
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     gap: 0 var(--space-sm);
   }
 
@@ -252,7 +265,7 @@ h1 {
   }
 
   /* 手機版放在名牌左邊，寬度跟著照片欄；下移姓名字級的 0.09 倍讓照片頂和中文名的字頂對齊（56px 時 5px，截圖像素量測）。 */
-  @media (max-width: breakpoints.$mobile-max) {
+  @media (width < breakpoints.$tablet-min) {
     max-width: none;
     margin-top: calc(var(--name-size) * 0.09);
   }
