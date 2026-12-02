@@ -1,7 +1,7 @@
 @use 'breakpoints';
 @use 'typography';
 
-// DESIGN.md「案例研究頁（閱讀頁）」的共用語彙，兩個案例研究頁都用。
+// DESIGN.md「案例研究頁（閱讀頁）」的共用語彙，每個案例研究頁都用。
 
 // 紙片：米白、2px 墨線、Paper lift 硬陰影，不歪（長文字的閱讀頁）。
 @mixin paper {

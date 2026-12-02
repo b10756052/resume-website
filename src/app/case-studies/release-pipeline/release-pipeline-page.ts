@@ -74,19 +74,29 @@ export class ReleasePipelinePage {
     afterNextRender(() => this.interactive.set(true));
   }
 
-  /**
-   * 方向鍵到頭尾時循環（WAI-ARIA tabs 的慣例），焦點跟著移過去。
-   * 只有兩條 pipeline，左右鍵就到得了每一個，不另外處理 Home／End（行事曆頁的兩個 tab 也是）。
-   */
-  protected selectNext(): void {
-    this.selectAndFocus((this.selectedIndex() + 1) % this.pipelines.length);
+  /** 方向鍵到頭尾時循環（WAI-ARIA tabs 的慣例）；鍵盤行為和 Agent 頁的關卡列一致（ADR 0002）。 */
+  protected selectNext(event: Event): void {
+    this.selectByKey(event, (this.selectedIndex() + 1) % this.pipelines.length);
   }
 
-  protected selectPrevious(): void {
-    this.selectAndFocus((this.selectedIndex() - 1 + this.pipelines.length) % this.pipelines.length);
+  protected selectPrevious(event: Event): void {
+    this.selectByKey(
+      event,
+      (this.selectedIndex() - 1 + this.pipelines.length) % this.pipelines.length,
+    );
   }
 
-  private selectAndFocus(index: number): void {
+  protected selectFirst(event: Event): void {
+    this.selectByKey(event, 0);
+  }
+
+  protected selectLast(event: Event): void {
+    this.selectByKey(event, this.pipelines.length - 1);
+  }
+
+  /** 方向鍵與 Home／End 原本會捲動頁面，在 tab 列上改成移動選取，焦點跟著移過去。 */
+  private selectByKey(event: Event, index: number): void {
+    event.preventDefault();
     this.selectedIndex.set(index);
     this.tabButtons()[index].nativeElement.focus();
   }

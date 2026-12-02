@@ -87,6 +87,12 @@ img {
   outline-offset: 3px;
 }
 
+/* 反白文字像用芥末螢光筆劃過，取代瀏覽器預設的藍底。 */
+::selection {
+  background: var(--mustard-marker);
+  color: var(--press-ink);
+}
+
 /* 只印在紙上的內容（抬頭的網站網址、證據與做法的精簡段）：畫面上不顯示，讀屏也略過。 */
 .print-only {
   @media not print {

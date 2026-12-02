@@ -21,8 +21,10 @@ export const siteContent: SiteContent = {
       `${careerYears} 年企業應用的 Angular 開發經驗，專注效能與可維護性，也把團隊的重複工作變成自動化流程。`,
     email: 'b10756052@gmail.com',
     githubUsername: 'b10756052',
-    // 個人照試放中（2026-11-29），未定案；網站網址部署到 GitHub Pages 後再填。
+    // 個人照是暫時照，先用它上線（2026-12-02 ticket 14 決定）。
     portrait: { src: 'portrait.jpg', alt: '大頭照' },
+    // 只印在列印版抬頭；GitHub Pages 的預設網址，和 angular.json 的 baseHref 對應。
+    siteUrl: 'https://b10756052.github.io/resume-website/',
   },
   experiences: [
     {

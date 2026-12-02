@@ -68,11 +68,9 @@ h1 {
   margin-top: var(--space-lg);
 }
 
-/* 流程名稱由選取的 tab 表達，切成 tab 後螢幕上不再顯示；沒有 tab 時（無 JavaScript、列印）才看得到。 */
-@media screen {
-  .interactive .pipeline-name {
-    display: none;
-  }
+/* 流程名稱由選取的 tab 表達，切成 tab 後不再顯示；沒有 tab 時（無 JavaScript）才看得到。 */
+.interactive .pipeline-name {
+  display: none;
 }
 
 h2 {
@@ -171,20 +169,5 @@ pre {
 
   > li + li {
     border-top: 1px solid var(--kraft-rule);
-  }
-}
-
-/* 列印時不印 tab，兩條 pipeline 都印。 */
-@media print {
-  .tabs {
-    display: none;
-  }
-
-  .panel[hidden] {
-    display: block;
-  }
-
-  .panel + .panel {
-    margin-top: var(--space-lg);
   }
 }

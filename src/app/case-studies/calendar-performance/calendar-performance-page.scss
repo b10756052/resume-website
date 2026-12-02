@@ -49,18 +49,6 @@ h1 {
   color: var(--faded-ink);
 }
 
-/* 列印時只印文章：不印 tab 與 Demo，文章的內容即使切到 Demo 也照印。 */
-@media print {
-  .tabs,
-  .demo-panel {
-    display: none;
-  }
-
-  .panel[hidden]:not(.demo-panel) {
-    display: grid;
-  }
-}
-
 /* 階段卡的開頭：左邊標題與測試條件，右邊這個階段的標價籤；手機上下排。 */
 .stage-head {
   display: grid;

@@ -179,8 +179,10 @@ h1 {
     gap: 0 var(--space-sm);
   }
 
+  /* 紙上印完整網址，一行一個（使用者看過「不帶 https:// 排一行」與這版草圖後選這版，2026-12-02 ticket 14）。 */
   @media print {
-    gap: 0 5mm;
+    flex-direction: column;
+    gap: 0;
     margin-top: 1.5mm;
     font-size: 8.5pt;
   }
@@ -194,6 +196,13 @@ h1 {
     @media print {
       min-height: 0;
     }
+  }
+}
+
+/* 紙上改印完整網址（.print-only），短的寫法只留在畫面上。 */
+.screen-label {
+  @media print {
+    display: none;
   }
 }
 

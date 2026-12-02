@@ -17,7 +17,11 @@
           <a [href]="links().emailHref">{{ profile().email }}</a>
         </li>
         <li>
-          <a [href]="links().githubHref">{{ links().githubLabel }}</a>
+          <!-- 紙上點不了，印完整網址才打得出來；畫面上維持短的寫法。 -->
+          <a [href]="links().githubHref"
+            ><span class="screen-label">{{ links().githubLabel }}</span
+            ><span class="print-only">{{ links().githubHref }}</span></a
+          >
         </li>
         <!-- 網站網址只印在紙上，讓拿到 PDF 的人回到網站看案例研究；畫面上已經在網站裡了。 -->
         @if (profile().siteUrl; as siteUrl) {

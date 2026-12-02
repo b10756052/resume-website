@@ -81,7 +81,7 @@ h2 {
 }
 
 /* 沒有 JavaScript 時六個面板依序排開，每道以小節的虛線與關卡標題分隔；
-   切成 tabs 後標題由選取的 tab 表達，螢幕上不再顯示（列印仍印出）。 */
+   切成 tabs 後標題由選取的 tab 表達，不再顯示。 */
 .gate-panel {
   padding-top: var(--space-xs);
 }
@@ -93,21 +93,8 @@ h3 {
   gap: 10px;
 }
 
-@media screen {
-  .interactive h3 {
-    display: none;
-  }
-}
-
-/* 列印時不印關卡列，六道全印。 */
-@media print {
-  .gate-tabs {
-    display: none;
-  }
-
-  .gate-panel[hidden] {
-    display: block;
-  }
+.interactive h3 {
+  display: none;
 }
 
 /* 規則、它防止的失敗、示意片段：和證據列同一種定義列。 */

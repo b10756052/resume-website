@@ -54,7 +54,10 @@ describe('主頁路由：抬頭', () => {
 
     const github = page.querySelector<HTMLAnchorElement>('a[href*="github.com"]');
     expect(github?.getAttribute('href')).toBe('https://github.com/ming-wang');
-    expect(github?.textContent?.trim()).toBe('github.com/ming-wang');
+    // 畫面上顯示短的寫法；完整網址只印在紙上（見「只供列印的完整網址」）。
+    expect(github?.querySelector('.screen-label')?.textContent?.trim()).toBe(
+      'github.com/ming-wang',
+    );
   });
 
   it('有個人照時顯示圖片與替代文字', async () => {
@@ -83,11 +86,21 @@ describe('主頁路由：抬頭', () => {
       profile: { ...content.profile, siteUrl: 'https://ming.example.com/' },
     });
 
-    const printOnly = sectionByLabel(page, '抬頭').querySelectorAll('.print-only');
-    expect(printOnly.length).toBe(1);
-    const link = printOnly[0].querySelector('a');
+    const link = sectionByLabel(page, '抬頭').querySelector('li.print-only a');
     expect(link?.getAttribute('href')).toBe('https://ming.example.com/');
     expect(link?.textContent?.trim()).toBe('https://ming.example.com/');
+  });
+
+  // 紙上點不了連結，GitHub 印完整網址才打得出來；畫面上維持短的 github.com/帳號（2026-12-02 ticket 14）。
+  it('抬頭的 GitHub 連結有一段只供列印的完整網址', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const github = sectionByLabel(page, '抬頭').querySelector(
+      'a[href="https://github.com/ming-wang"]',
+    );
+    expect(github?.querySelector('.print-only')?.textContent?.trim()).toBe(
+      'https://github.com/ming-wang',
+    );
   });
 
   // 口號下面沒有內容接得上，標籤只是裝飾（2026-12-01 ticket 19 使用者決定拿掉）。
@@ -102,7 +115,7 @@ describe('主頁路由：抬頭', () => {
   it('未設定網站網址時，抬頭沒有只供列印的網址', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
-    expect(sectionByLabel(page, '抬頭').querySelector('.print-only')).toBeNull();
+    expect(sectionByLabel(page, '抬頭').querySelector('li.print-only')).toBeNull();
   });
 });
 

@@ -18,7 +18,7 @@
     <app-price-tag [metric]="caseStudy.result" />
   </header>
 
-  <!-- 一次讀一條 pipeline，比較不會失焦；沒有 JavaScript 時每條都顯示，列印時也全印。 -->
+  <!-- 一次讀一條 pipeline，比較不會失焦；沒有 JavaScript 時每條都顯示。 -->
   <div class="pipelines" [class.interactive]="interactive()">
     <div class="tabs" role="tablist" aria-label="pipeline">
       @for (pipeline of pipelineViews(); track pipeline.tabId) {
@@ -32,8 +32,10 @@
           [attr.aria-controls]="pipeline.panelId"
           [tabIndex]="pipeline.tabIndex"
           (click)="selectedIndex.set(pipeline.index)"
-          (keydown.arrowright)="selectNext()"
-          (keydown.arrowleft)="selectPrevious()"
+          (keydown.arrowright)="selectNext($event)"
+          (keydown.arrowleft)="selectPrevious($event)"
+          (keydown.home)="selectFirst($event)"
+          (keydown.end)="selectLast($event)"
         >
           {{ pipeline.tabLabel }}
         </button>
@@ -48,7 +50,7 @@
         [attr.aria-labelledby]="pipeline.tabId"
         [hidden]="pipeline.panelHidden"
       >
-        <!-- 流程名稱在 tab 上；沒有 tab 時（無 JavaScript、列印）由這行補上。 -->
+        <!-- 流程名稱在 tab 上；沒有 tab 時（無 JavaScript）由這行補上。 -->
         <p class="kicker pipeline-name">{{ pipeline.tabLabel }}</p>
         <h2>{{ pipeline.heading }}</h2>
         <p class="condition">{{ pipeline.condition }}</p>

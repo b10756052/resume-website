@@ -48,16 +48,20 @@ describe('案例研究路由：共用套件發版與 hotfix 自動化', () => {
     expect(panelOf(page, routine).hidden).toBe(true);
   });
 
-  it('方向鍵在 tab 間切換（頭尾循環），焦點跟著移動；只有選取的 tab 在 Tab 鍵順序裡', async () => {
+  // 和 Agent 頁的關卡列同一套鍵盤行為（2026-12-02 架構檢查：第三組 tabs 出現時補齊 Home／End）。
+  it('方向鍵在 tab 間切換（頭尾循環），Home／End 跳到頭尾，按鍵不捲動頁面；焦點跟著移動，只有選取的 tab 在 Tab 鍵順序裡', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
     const [routine, urgent] = tabs(page);
+    /** 送出按鍵，回傳預設動作（捲動頁面）有沒有被擋掉。 */
     const press = async (key: string) => {
-      document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      document.activeElement?.dispatchEvent(event);
       await settle();
+      return event.defaultPrevented;
     };
     routine.focus();
 
-    await press('ArrowRight');
+    expect(await press('ArrowRight')).toBe(true);
     expect(urgent.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(urgent);
     expect([routine.tabIndex, urgent.tabIndex]).toEqual([-1, 0]);
@@ -66,6 +70,14 @@ describe('案例研究路由：共用套件發版與 hotfix 自動化', () => {
     expect(routine.getAttribute('aria-selected')).toBe('true');
 
     await press('ArrowLeft');
+    expect(urgent.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(urgent);
+
+    expect(await press('Home')).toBe(true);
+    expect(routine.getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement).toBe(routine);
+
+    expect(await press('End')).toBe(true);
     expect(urgent.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(urgent);
   });
