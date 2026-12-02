@@ -51,7 +51,7 @@ Single-context：根目錄 `GLOSSARY.md` + `docs/adr/`。See `docs/agents/domain
   不自行決定，也不同時讓兩個 skill 決定方向。
 - `huashu-design`、`impeccable`、`frontend-design` 都會自己決定設計方向；同一階段只能有一個主導。
 - **先看草圖再選方向**：不論由哪個 skill 主導，每個候選方向都先做成首屏草圖（真實內容）並截圖，使用者看過後才選要做成完整版的方向，不只憑文字方向卡決定（2026-11-28 決定）。每一版草圖交付前，照 `docs/agents/sketch-critique.md` 做讀者自評，附上結構提案。草圖變體用 `npm run shots -- --css <檔>` 注入樣式，不改原始碼；還沒有頁面可注入的新畫面，草圖寫成 HTML 放 `.scratch/<ticket>/sketches/`，用 `file://` 網址截圖（`dist/` 會被 `ng build` 清掉，ticket 21 retro）；改到紙上也印的區塊（抬頭、工作經歷、作品、技能、證照與學歷）時，草圖附一張 `--print` 列印版，紙上要不要跟由使用者決定（2026-12-02 ticket 20 retro）。
-- **截圖與列印**：先 `npx ng build`，再在背景跑 `npm run serve:dist -- [port]` 提供 build 產物，不開 dev server（Remote Control 遠端操作時 `preview_start` 會卡住）。截圖用 `npm run shots`，列印 PDF 用 `npm run print-pdf`，用法見各腳本開頭註解。交付畫面前，用 `npm run ink` 在截圖上量關鍵的頂端對齊與相鄰間距，數字寫進回報；對齊以截圖像素為準（ticket 20 retro：canvas 估中文字高誤差約 10px）。用完把這次開的伺服器關掉。
+- **截圖與列印**：先 `npx ng build`，再在背景跑 `npm run serve:dist -- [port]` 提供 build 產物，不開 dev server（Remote Control 遠端操作時 `preview_start` 會卡住）。截圖用 `npm run shots`，列印 PDF 用 `npm run print-pdf`，用法見各腳本開頭註解。用完把這次開的伺服器關掉。
 - **設計文件的唯一依據是 `DESIGN.md`。** 原型階段照 `huashu-design` 寫 `direction-approved.md`、`polish-log.md`；使用者選定方向後，整理成根目錄的 `DESIGN.md`（可用 `/impeccable document`），之後實作只看 `DESIGN.md`。spec 的「視覺方向」段只寫「以 DESIGN.md 為準」，huashu 的檔案隨原型保存當紀錄。改設計時同步更新 `DESIGN.md`。
 - **Angular 實作階段**：用 `frontend-design` 加 `angular-developer`，依 `DESIGN.md` 落地。`frontend-design` 只負責落地品質，不重新選方向；Impeccable hook 在旁即時掃描；上線前跑 `/impeccable audit`，再跑 `/impeccable polish`；`web-design-guidelines` 選用。
 - Impeccable hook 回報的問題：真的有問題就修；確定是誤判才用最窄範圍的 ignore，並在回覆中說明；不確定就保留並說明原因。

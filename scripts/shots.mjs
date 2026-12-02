@@ -6,7 +6,7 @@
 // --click 截圖前先點每個符合的元素，例如展開「怎麼做到的」：--click "#calendar-performance button"。
 // --css 截圖前把這個檔案的 CSS 插進頁面：做草圖變體不改原始碼（樣式被元件封裝時規則加 !important）。
 // --height 改截圖高度（桌機與手機都改），首屏之外想多看一段時用。
-// --scale 改解像倍數（桌機預設 1、手機 2），放大檢查對齊用，例如 --scale 3；量對齊見 scripts/ink-bounds.mjs。
+// --scale 改解像倍數（桌機預設 1、手機 2），放大檢查對齊用，例如 --scale 3。
 // --print 模擬列印媒體，只截一張寬 695px（A4 扣掉 12mm／13mm 邊界）的列印版面；截圖會畫出背景色，紙上預設不印，頁數仍用 npm run print-pdf 確認。
 // 用獨立的無頭 Chrome：截圖不受編輯器裡瀏覽器面板的狀態影響（面板隱藏時截圖是舊畫面、requestAnimationFrame 會暫停）。
 // 用獨立的暫存設定檔，不碰使用者的瀏覽器；Chrome 路徑可用 CHROME_PATH 指定。

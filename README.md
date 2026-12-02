@@ -23,6 +23,25 @@
 | `npm start` | 開發伺服器（`http://localhost:4200/`） |
 | `npm test` | 執行測試（Vitest）；加 `-- --watch=false` 只跑一次 |
 | `npm run build` | 建置並預先產生所有路由的靜態 HTML，輸出在 `dist/resume-website/browser/` |
+| `npm run lint` | 依序跑 ESLint、Stylelint、Prettier，全部通過才算過 |
+
+### Lint
+
+| 工具 | 檢查範圍 | 重點 |
+| --- | --- | --- |
+| ESLint（`angular-eslint`、`typescript-eslint`） | `.ts`、`.html` | JS／TS 與 Angular 的建議規則；template 加上無障礙規則；selector 用 `app` 前綴。設定在 `eslint.config.js` |
+| Stylelint（`stylelint-scss`） | `.scss` | 顏色只在 `src/styles.scss` 定義成 token，其他檔案不寫 hex、顏色名稱或 `rgb()` 等函式；巢狀最多 2 層；不用 `@import`；不用 `&-xxx` 拼 class 名稱。設定在 `.stylelintrc.json` |
+| Prettier | `.ts`、`.html`、`.scss` | 只管格式：每行 100 字、單引號。設定在 `.prettierrc` |
+
+### 畫面驗證腳本
+
+截圖與列印都用 build 產物，不用開發伺服器。先 `npx ng build`，再在背景跑 `npm run serve:dist`。用法寫在各腳本開頭的註解。
+
+| 指令 | 用途 |
+| --- | --- |
+| `npm run serve:dist -- [port]` | 在本機提供 build 產物（預設 4400），網址對上 base href `/resume-website/` |
+| `npm run shots -- <網址> [資料夾]` | 用無頭 Chrome 截桌機 1280 與手機 375 的首屏；可只截某個元素、先點擊、注入 CSS 做草圖變體、截列印版 |
+| `npm run print-pdf -- <網址> <輸出.pdf>` | 印成 A4 PDF 並回報頁數（列印版最多 2 頁） |
 
 ## 部署
 
