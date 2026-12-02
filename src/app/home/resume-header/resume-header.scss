@@ -19,18 +19,28 @@
   align-items: start;
 
   /* 手機版照片放在名牌左邊（和桌機同側），定位語與聯絡方式接在下方佔滿整列；沒照片時文字佔滿，不留空框。
-     欄距 28px：照片後的色塊與螢光筆塊都往外凸，22px 時兩者只隔約 6px。 */
+     照片、欄距、姓名都跟著螢幕寬等比例放大：固定 28px 欄距、56px 姓名時，照片後的色塊和螢光筆塊只隔 18px，
+     螢幕越寬名字右邊越空（2026-12-03 使用者看過草圖後選等比例、照片 26vw，名牌底部約和照片底部對齊）。
+     姓名取 17vw 與「文字欄放得下三個字」的較小值：cqi 是這個容器的寬，扣掉照片欄、欄距與螢光筆右側 6px（多留 2px），
+     任何寬度都排成一行。 */
   @media (max-width: breakpoints.$mobile-max) {
+    container-type: inline-size;
+    --photo-width: clamp(72px, 26vw, 150px);
+    --column-gap: clamp(28px, 10vw, 44px);
+    --name-size: min(17vw, 72px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3);
+
     grid-template-columns: minmax(0, 1fr);
-    gap: 0 28px;
+    gap: 0 var(--column-gap);
 
     &:has(> .frame) {
-      grid-template-columns: clamp(72px, 24vw, 150px) minmax(0, 1fr);
+      grid-template-columns: var(--photo-width) minmax(0, 1fr);
     }
   }
 
-  /* A4 寬度落在手機斷點內：列印寫在手機規則後面，蓋回 subgrid；gap: normal 讓欄距沿用 .two 紙上的 5mm。 */
+  /* A4 寬度落在手機斷點內：列印寫在手機規則後面，蓋回 subgrid；gap: normal 讓欄距沿用 .two 紙上的 5mm。
+     container-type 也要關掉：容器的 layout containment 會讓 subgrid 失效，照片撐出時間欄。 */
   @media print {
+    container-type: normal;
     gap: normal;
 
     &,
@@ -79,6 +89,7 @@ h1 {
 
   @media (max-width: breakpoints.$mobile-max) {
     display: block;
+    font-size: var(--name-size);
   }
 
   @media print {
@@ -240,10 +251,10 @@ h1 {
     background: var(--olive-moss);
   }
 
-  /* 手機版放在名牌左邊，寬度跟著照片欄；下移 5px 讓照片頂和 56px 中文名的字頂對齊（截圖像素量測）。 */
+  /* 手機版放在名牌左邊，寬度跟著照片欄；下移姓名字級的 0.09 倍讓照片頂和中文名的字頂對齊（56px 時 5px，截圖像素量測）。 */
   @media (max-width: breakpoints.$mobile-max) {
     max-width: none;
-    margin-top: 5px;
+    margin-top: calc(var(--name-size) * 0.09);
   }
 
   @media print {
