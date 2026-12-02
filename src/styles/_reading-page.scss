@@ -153,9 +153,23 @@
     border-left-width: 0;
   }
 
+  // 選取的不畫底框線（米色底框和墨色側框會在角落斜接出缺口），用 padding 補回高度，文字位置不變；
+  // 米色條從側框內緣往下多蓋 2px，放大或非整數像素比時紙片的墨線才不會從縫隙透出成灰線。
   &[aria-selected='true'] {
-    border-bottom-color: var(--paper-cream);
+    position: relative;
+    padding-bottom: 2px;
+    border-bottom-width: 0;
     background: var(--paper-cream);
     color: var(--press-ink);
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: -2px;
+      left: 0;
+      height: 4px;
+      background: var(--paper-cream);
+    }
   }
 }
