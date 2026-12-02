@@ -93,7 +93,7 @@ img {
   color: var(--press-ink);
 }
 
-/* 只印在紙上的內容（抬頭的網站網址、證據與做法的精簡段）：畫面上不顯示，讀屏也略過。 */
+/* 只印在紙上的內容（抬頭的完整網址）：畫面上不顯示，讀屏也略過。 */
 .print-only {
   @media not print {
     display: none;

@@ -11,7 +11,7 @@ import {
   SkillTier,
 } from './content.model';
 
-// 內容只取自 notes/content/ 已確認的草稿，並遵守其去識別化規則（這個檔案會進公開 repo）。
+// 網站上的所有文案。內容都經過去識別化：不寫公司內部的系統、套件與專案名稱。
 export const siteContent: SiteContent = {
   profile: {
     name: '蘇志傑',
@@ -21,7 +21,6 @@ export const siteContent: SiteContent = {
       `${careerYears} 年企業應用的 Angular 開發經驗，專注效能與可維護性，也把團隊的重複工作變成自動化流程。`,
     email: 'b10756052@gmail.com',
     githubUsername: 'b10756052',
-    // 個人照是暫時照，先用它上線（2026-12-02 ticket 14 決定）。
     portrait: { src: 'portrait.jpg', alt: '大頭照' },
     // 只印在列印版抬頭；GitHub Pages 的預設網址，和 angular.json 的 baseHref 對應。
     siteUrl: 'https://b10756052.github.io/resume-website/',
@@ -170,13 +169,14 @@ export const siteContent: SiteContent = {
       ],
     },
   ],
-  // 「履歷網站」等 repo 公開後才填 sourceUrl，填了作品卡才出現「看原始碼」連結（ticket 12）。
+  // 填了 sourceUrl，作品卡才出現「看原始碼」連結（ticket 12）；repo 在 2026-12-02 上線時公開。
   // 標題不寫「這個網站」：列印版的讀者拿著紙、不在網站上，會讀不懂（2026-12-01 ticket 13 本人決定）。
   projects: [
     {
       title: '履歷網站',
       description:
-        '用 Angular 與 Signals 建置的履歷網站，和 AI Agent 協作完成。我替 Agent 搭了一套 harness：專案規則與程式規範、skills、lint 與測試關卡；從規格、tickets、TDD 到 code review 的過程都留在 repo 裡。',
+        '用 Angular 與 Signals 開發、和 AI Agent 協作完成的履歷網站。實踐 harness engineering：定義開發規則與程式規範、用 skills 驅動從規格到 code review 的開發流程、寫腳本讓 Agent 自己驗證畫面，再把每次碰到的問題回寫成規則。',
+      sourceUrl: 'https://github.com/b10756052/resume-website',
     },
   ],
   // 不列 NgRx、Tailwind（還沒實際用過）；後端只輕描淡寫，不作為主要定位。
@@ -333,7 +333,7 @@ export const siteContent: SiteContent = {
       detail: '把機制說明、本機環境指南與規則寫成文件，讓團隊少走冤枉路。',
     },
   ],
-  // 來源：notes/content/case-studies/calendar-performance.md。示意程式碼是自己重寫的通用範例，不是公司的程式碼。
+  // 示意程式碼是自己重寫的通用範例，不是公司的程式碼。
   calendarCaseStudy: {
     title: '行事曆效能優化',
     lede: '找出「誰在逼瀏覽器重算版面」，再把問題分成可控與不可控，分別處理。',
@@ -488,8 +488,7 @@ eventContent: (arg) => {
       eventsPerDay: { [DemoViewport.Desktop]: 68, [DemoViewport.Mobile]: 32 },
     },
   },
-  // 素材是 notes/content/projects.md 的 Agent skill 段落，並對照 skill repo 的實際內容（2026-12-01，commit 33a418d）；
-  // skill repo 維持私有，頁面不附連結。示意片段摘錄自 skill 的規則，拿掉公司名稱、系統與工具細節。
+  // 示意片段摘錄自實際使用的 Agent skill 規則，拿掉公司名稱、系統與工具細節；skill 本身不公開，頁面不附連結。
   // 規則只寫一句重點，細節留給示意片段，兩邊不重複。
   agentWorkflowCaseStudy: {
     title: 'AI Agent 前端開發流程',
@@ -647,7 +646,6 @@ eventContent: (arg) => {
     siteNote:
       '這個網站也是和 AI Agent 協作開發的：同樣先寫規格、拆 tickets，再用 TDD、lint 與 code review 把關。',
   },
-  // 素材是 notes/content/case-studies/release-pipeline.md，對照兩條 pipeline 的 YAML、腳本與使用指南（2026-12-02 ticket 21）；
   // 套件依發佈規則命名、不寫內部名稱，示意 YAML 自己重寫成通用範例。發佈 CI 是專案既有的，不算在本人的成果裡。
   releasePipelineCaseStudy: {
     title: '共用套件發版與 hotfix 自動化',
@@ -700,7 +698,7 @@ eventContent: (arg) => {
               kind: FlowRowKind.Step,
               step: { label: '等發佈 CI 跑完', kind: FlowStepKind.Automated },
             },
-            // 寫版本紀錄畫成和另外兩步同時跑（2026-12-02 本人決定，pipeline 的相依之後會跟著調整）。
+            // 寫版本紀錄和另外兩步同時跑。
             {
               kind: FlowRowKind.Group,
               label: '同時跑',

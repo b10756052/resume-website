@@ -4,7 +4,7 @@
 
 ## 背景
 
-展開列（`src/app/shared/disclosure-row/`）的按鈕要用 `aria-controls` 指向內容區塊，所以每個展開列都需要整頁不重複的 id。目前由呼叫端傳入 `panelId`，各自用不同前綴避免撞號：證據 `evidence-<成果 id>`、怎麼做到的 `how-it-was-done-<成果 id>`、示意程式碼 `fix-code-<階段>-<修正>`。
+展開列（`src/app/shared/disclosure-row/`）的按鈕要用 `aria-controls` 指向內容區塊，所以每個展開列都需要整頁不重複的 id。目前由呼叫端傳入 `panelId`，各自用不同前綴避免撞號：怎麼做到的 `how-it-was-done-<成果 id>`、示意程式碼 `fix-code-<階段>-<修正>`。
 
 架構檢查提議讓展開列自己產生 id，讓 interface 只剩標題。
 

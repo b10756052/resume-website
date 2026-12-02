@@ -1,8 +1,10 @@
 # 測試、建置並部署到 GitHub Pages。base href 設定在 angular.json 的 production 設定。
-# repo 公開前只能手動觸發：公開 repo 與正式部署是 spec 之外的另一步，先掃描敏感資料再開放自動部署。
+# push 到 master 就部署；也可以在 Actions 頁面手動觸發。
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
 
 permissions:

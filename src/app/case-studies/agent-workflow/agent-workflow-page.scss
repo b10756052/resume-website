@@ -97,7 +97,7 @@ h3 {
   display: none;
 }
 
-/* 規則、它防止的失敗、示意片段：和證據列同一種定義列。 */
+/* 規則、它防止的失敗、示意片段：用全站共用的定義列。 */
 dl {
   margin-top: var(--space-md);
   @include definition-list.layout;

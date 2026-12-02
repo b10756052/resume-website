@@ -1,7 +1,7 @@
 // 在本機提供 `ng build` 的產物，給截圖（npm run shots）、列印（npm run print-pdf）與手機預覽的 tunnel 用。
 // 用法：npm run serve:dist -- [port]（預設 4400；先跑 npx ng build，改了程式要重新 build）
 // 網址路徑對上 index.html 的 <base href>（例如 /resume-website/），JS、CSS 才不會 404。
-// 為什麼不用 dev server：Remote Control 遠端操作時 preview_start 會卡住；ng serve 接 tunnel 時手機白畫面（2026-12-01 ticket 19 retro）。
+// 為什麼不用 dev server：截圖與列印要看和正式環境一樣的預先產生 HTML；ng serve 接 tunnel 時手機會白畫面。
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';

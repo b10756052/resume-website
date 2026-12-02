@@ -64,17 +64,7 @@ components:
     typography: "{typography.number}"
     rounded: "{rounded.sharp}"
     padding: "14px 20px 16px"
-  button-mode:
-    backgroundColor: "{colors.press-ink}"
-    textColor: "{colors.paper-cream}"
-    rounded: "{rounded.sharp}"
-    padding: "0"
-    width: "44px"
-    height: "44px"
-  button-mode-active:
-    backgroundColor: "{colors.cobalt-pin}"
-    textColor: "{colors.paper-cream}"
-  evidence-row:
+  disclosure-row:
     textColor: "{colors.press-ink}"
     height: "46px"
   skill-chip:
@@ -100,7 +90,7 @@ components:
 
 ## Overview
 
-**Creative North Star: "成果布告欄"（The Results Board）**
+**設計概念：「成果布告欄」（The Results Board）**
 
 這個網站是一面布告欄：每項成果是一張擺正釘好的紙片，帶著墨色的硬陰影，紙片上斜貼著印刷出來的紅色標價籤，寫著優化前後的數字；翻開紙片下緣的「怎麼做到的」，就看得到做法，最後一行交代數字是在什麼條件下、怎麼量的。左側一條時間軌把所有紙片串成一列：工作經歷的紙片依亮點排序、旁邊標著 commit 風格的標籤，成長歷程的階段照時間排，讓布告欄有秩序。（2026-12-02 ticket 20：原名「證據布告欄」，ticket 19 拿掉「證據」展開列與口號標籤後對不上畫面，改名；紙片擺正見 The Straight Paper Rule。）
 
@@ -289,7 +279,7 @@ Space Mono 12.5px 粗體，墨底米白字，左側 5px 階段色邊（橄欖、
 - **月曆框**：2px 墨框、固定高度內部捲動（桌機 420px、手機 360px）；FullCalendar 的配色用它的 `--fc-*` 變數換成全站色彩，選取的日期用 45% 芥末（優化後點一下就呼叫套件的 `select()`，手機不必長按）。手機上月曆最小寬 600px，在框內左右捲動。行程一列是 Space Mono 時間加標題，標題太長以省略號截斷。
 
 ### Navigation
-頂欄左側是宋體粗的姓名，右側 14px 區塊連結（hover 時出現 2px 底線）。手機（≤860px）把連結收進「目錄」按鈕：點按鈕展開目錄紙片，點連結後收合並順滑捲動到區塊，按 Esc 收合並把焦點還給按鈕，點目錄以外的地方也會收合。30 秒模式已在 2026-11-29 取消。
+頂欄左側是宋體粗的姓名，右側 14px 區塊連結（hover 時出現 2px 底線）。手機（≤860px）把連結收進「目錄」按鈕：點按鈕展開目錄紙片，點連結後收合並順滑捲動到區塊，按 Esc 收合並把焦點還給按鈕，點目錄以外的地方也會收合。
 
 ## Do's and Don'ts
 

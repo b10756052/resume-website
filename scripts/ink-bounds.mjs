@@ -1,8 +1,8 @@
-// 量截圖裡一塊範圍的墨色上下緣，檢查頂端對齊與間距用（2026-12-02 ticket 20 retro）。
+// 量截圖裡一塊範圍的墨色上下緣，檢查頂端對齊與間距用。
 // 用法：npm run ink -- <截圖.png> <x0> <x1> [y0] [y1]
 // 在 x0～x1 欄、y0～y1 列內找墨色像素（RGB 都低於 90：印刷墨、照片的暗部；芥末螢光筆與米色不算），
 // 印出第一列與最後一列的 y。座標是截圖像素：手機截圖是 2 倍，換回 CSS px 要除以 2。
-// 為什麼不用 canvas measureText 估：中文粗宋體的墨跡高度估出來差約 10px，做出了「說對齊其實沒對齊」的草圖。
+// 為什麼不用 canvas measureText 估：中文粗宋體的墨跡高度估出來差約 10px，對齊要以實際像素為準。
 // 只讀 shots 產生的 PNG（8 位元 RGB／RGBA、不交錯），不需要額外套件。
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';

@@ -31,7 +31,7 @@ export function achievementCard(page: HTMLElement, title: string): HTMLElement {
   return card;
 }
 
-// 成果卡下緣的展開列（證據、怎麼做到的）都是按鈕，用按鈕文字找。
+// 展開列（怎麼做到的、示意程式碼）都是按鈕，用按鈕文字找。
 export function rowButton(card: HTMLElement, label: string): HTMLButtonElement | null {
   return (
     Array.from(card.querySelectorAll('button')).find(

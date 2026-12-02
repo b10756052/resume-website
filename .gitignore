@@ -7,7 +7,7 @@ notes/
 # 本機工具設定（預覽伺服器等），不進 git
 .claude/
 
-# ---- Angular（ng new 產生，2026-11-29 合併）----
+# ---- Angular（ng new 產生）----
 
 # Compiled output
 /dist
