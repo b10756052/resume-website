@@ -102,7 +102,7 @@ export class CalendarDemo {
     const viewport = this.viewport();
     return viewport ? buildDemoEvents(this.demo.eventsPerDay[viewport]) : [];
   });
-  /** 結果表標題後面的約略筆數，取到百位（例如桌機「約 2,100 筆行程」、手機「約 1,000 筆行程」），不寫確切數字。 */
+  /** 結果表標題後面的約略筆數，取到百位（例如「約 2,100 筆行程」），不寫確切數字。 */
   protected readonly approximateCount = computed(() => {
     const events = this.monthEvents().length;
     if (events === 0) {

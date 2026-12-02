@@ -220,7 +220,7 @@ export interface CalendarDemoContent {
   readonly instructions: string;
   /** 結果表標題，接在「示意」貼紙後面，例如「量測結果（毫秒）」；後面由頁面接上約略筆數。 */
   readonly resultCaption: string;
-  /** 每天的行程筆數。桌機和案例研究一致；行動裝置的處理器較慢，筆數減半。 */
+  /** 每天的行程筆數，依視窗寬度分開設定；目前桌機與手機都和案例研究一致（約 2,100 筆）。 */
   readonly eventsPerDay: Readonly<Record<DemoViewport, number>>;
 }
 

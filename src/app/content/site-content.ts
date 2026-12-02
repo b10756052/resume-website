@@ -482,10 +482,11 @@ eventContent: (arg) => {
     // Demo 的程式碼完全自己重寫，假資料、不用公司的程式碼、畫面或錄影。
     demo: {
       instructions:
-        '用乾淨的環境還原當時的效果：切換優化前／優化後會重新量測，點任一天量點選的回應。',
+        '這是排除產品環境影響的最小重現：只跑月曆本身，單獨比較優化前後的差距。切換優化前後會重新量測，點任一天量點選的回應。',
       resultCaption: '量測結果（毫秒）',
       // 桌機約 2,100 筆（68 筆 × 31 天），和案例研究第一階段的測試條件一致。
-      eventsPerDay: { [DemoViewport.Desktop]: 68, [DemoViewport.Mobile]: 32 },
+      // 手機也用 2,100 筆：只有 1,000 筆時，手機上優化前不到 1 秒，看不出差距（2026-12-02 使用者決定）。
+      eventsPerDay: { [DemoViewport.Desktop]: 68, [DemoViewport.Mobile]: 68 },
     },
   },
   // 示意片段摘錄自實際使用的 Agent skill 規則，拿掉公司名稱、系統與工具細節；skill 本身不公開，頁面不附連結。
