@@ -22,6 +22,9 @@ export class HowItWasDonePanel {
 
   protected readonly panelId = computed(() => `how-it-was-done-${this.achievementId()}`);
 
+  /** 一張卡講兩種情境時，做法和摘要一樣用換行分段。 */
+  protected readonly paragraphs = computed(() => this.text().split('\n'));
+
   protected readonly measurement = computed(() => {
     const evidence = this.evidence();
     return evidence ? this.measurementText(evidence) : undefined;

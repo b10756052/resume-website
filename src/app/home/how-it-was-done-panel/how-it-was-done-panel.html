@@ -1,5 +1,7 @@
 <app-disclosure-row label="怎麼做到的" [panelId]="panelId()">
-  <p>{{ text() }}</p>
+  @for (paragraph of paragraphs(); track $index) {
+    <p>{{ paragraph }}</p>
+  }
   @if (measurement(); as measurement) {
     <p class="measurement">{{ measurement }}</p>
   }

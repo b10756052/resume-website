@@ -196,6 +196,20 @@ describe('主頁路由：怎麼做到的', () => {
     ]);
   });
 
+  // 一張卡講兩種情境時，做法和摘要一樣分段（2026-12-03 使用者決定）。
+  it('做法裡的換行分成獨立的段落，量測說明接在最後', async () => {
+    const page = await openRoute(
+      '/',
+      withHowItWasDone(fakeSiteContent(), '情境一：乙一。\n情境二：乙二。'),
+    );
+
+    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p')).toEqual([
+      '情境一：乙一。',
+      '情境二：乙二。',
+      '量測：測試用條件：1,000 筆資料；測試用量測方式。',
+    ]);
+  });
+
   it('有團隊分工時，量測說明再加上團隊分工', async () => {
     const page = await openRoute('/', withTeamSplit(fakeSiteContent(), '測試用團隊分工'));
 
@@ -227,6 +241,21 @@ describe('主頁路由：怎麼做到的', () => {
       throw new Error(`找不到「${title}」的做法面板`);
     }
     return panel;
+  }
+
+  function withHowItWasDone(content: SiteContent, howItWasDone: string): SiteContent {
+    const [experience] = content.experiences;
+    return {
+      ...content,
+      experiences: [
+        {
+          ...experience,
+          achievements: experience.achievements.map((achievement) =>
+            achievement.title === '測試成果乙' ? { ...achievement, howItWasDone } : achievement,
+          ),
+        },
+      ],
+    };
   }
 
   function withTeamSplit(content: SiteContent, teamSplit: string): SiteContent {
