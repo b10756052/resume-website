@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { AgentWorkflowPage } from './case-studies/agent-workflow/agent-workflow-page';
 import { CalendarPerformancePage } from './case-studies/calendar-performance/calendar-performance-page';
+import { ReleasePipelinePage } from './case-studies/release-pipeline/release-pipeline-page';
 import { CaseStudyPath, SiteContent } from './content/content.model';
 import { SITE_CONTENT } from './content/site-content.token';
 import { HomePage } from './home/home-page';
@@ -26,5 +27,10 @@ export const routes: Routes = [
     path: CaseStudyPath.AgentWorkflow,
     component: AgentWorkflowPage,
     title: caseStudyTitle((content) => content.agentWorkflowCaseStudy.title),
+  },
+  {
+    path: CaseStudyPath.ReleasePipeline,
+    component: ReleasePipelinePage,
+    title: caseStudyTitle((content) => content.releasePipelineCaseStudy.title),
   },
 ];

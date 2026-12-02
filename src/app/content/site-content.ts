@@ -3,6 +3,9 @@ import {
   CaseStudyPath,
   DemoViewport,
   FixScope,
+  FlowArrangement,
+  FlowRowKind,
+  FlowStepKind,
   MilestoneKind,
   SiteContent,
   SkillTier,
@@ -63,24 +66,25 @@ export const siteContent: SiteContent = {
           kind: AchievementKind.Metric,
           id: 'release-branch-pipeline',
           highlightRank: 2,
-          title: '共用套件切版與 hotfix 自動化',
+          title: '共用套件發版與 hotfix 自動化',
           summary:
-            '用 Azure Pipelines 把兩條手動流程改成平行的 stage。\n例行切版：每個衝刺要有人盯約 60 分鐘，現在按一下就在背景跑完。\nhotfix：升版、發佈、裝進使用端專案、寫版本紀錄一鍵完成，每次省下約 1 小時。',
+            '用 Azure Pipelines 自動化 5 個共用套件的發版：發佈範圍與版號規則寫進 pipeline，發佈正式版前先建置驗證。\n例行發版：每個衝刺要有人盯約 60 分鐘，現在按一下就在背景跑完。\nhotfix：升版、發佈、裝進使用端專案、寫版本紀錄一鍵完成，每次省下約 1 小時。',
           label: 'ci(pipeline)',
+          caseStudy: { path: CaseStudyPath.ReleasePipeline, label: '案例研究：看兩條流程' },
           howItWasDone:
-            '先自動化每個衝刺必做、人工耗時最長的「開發 → 測試」切版，再接著完成 hotfix 切版。整理每個步驟的相依關係，把線性的手動流程改成平行的 stage；失敗時只重跑失敗的 stage，刻意禁止整條重跑，確保切版結果正確；用不佔用建置 agent 的方式呼叫檢查 API，並自動解析版號、寫入團隊 wiki 的版本紀錄。Hotfix 先平行預檢建置，全部通過才發佈，自動決定 patch 版號並裝進使用端專案。',
+            '先自動化每個衝刺必做、人工耗時最長的例行發版，再接著做 hotfix。步驟依相依關係排成 stage，等發佈時只追蹤自己觸發的 build、不佔用建置 agent；hotfix 先讓要發的分支全部預檢，通過才依序發佈。兩條流程整理在案例研究。',
           metrics: [
             {
-              label: '每次切版的人工投入',
+              label: '每次發版的人工投入',
               before: '約 60 分鐘',
               after: { value: '0', unit: '分鐘' },
-              change: '每次切版省下約 1 小時人力',
+              change: '每次發版省下約 1 小時人力',
             },
           ],
           evidence: {
-            condition: '例行切版每個衝刺一次，hotfix 以一次發佈一個套件計',
+            condition: '例行發版每個衝刺一次，hotfix 以一次發佈一個套件計',
             method:
-              '人工投入是需要有人操作或盯著的時間，一鍵觸發後就能處理其他工作；例行切版的 pipeline 約跑 30 分鐘',
+              '人工投入是需要有人操作或盯著的時間，一鍵觸發後就能處理其他工作；例行發版的 pipeline 約跑 30 分鐘',
           },
         },
         {
@@ -288,7 +292,7 @@ export const siteContent: SiteContent = {
         {
           kind: MilestoneKind.Metric,
           label: 'ci(pipeline)',
-          summary: '例行切版的人工投入：約 60 分鐘 → 0 分鐘',
+          summary: '例行發版的人工投入：約 60 分鐘 → 0 分鐘',
           date: '2026-09～11',
           achievementId: 'release-branch-pipeline',
         },
@@ -310,7 +314,7 @@ export const siteContent: SiteContent = {
     {
       title: '重複的事交給自動化',
       detail:
-        '例行切版與 hotfix、App 打包都改成按一下就跑完；不把時間耗在重複的手動步驟上，專心處理需要判斷的工作，產出效率也跟著提升。',
+        '例行發版與 hotfix、App 打包都改成按一下就跑完；不把時間耗在重複的手動步驟上，專心處理需要判斷的工作，產出效率也跟著提升。',
     },
     {
       title: '對程式碼龜毛',
@@ -640,5 +644,244 @@ eventContent: (arg) => {
     ],
     siteNote:
       '這個網站也是和 AI Agent 協作開發的：同樣先寫規格、拆 tickets，再用 TDD、lint 與 code review 把關。',
+  },
+  // 素材是 notes/content/case-studies/release-pipeline.md，對照兩條 pipeline 的 YAML、腳本與使用指南（2026-12-02 ticket 21）；
+  // 套件依發佈規則命名、不寫內部名稱，示意 YAML 自己重寫成通用範例。發佈 CI 是專案既有的，不算在本人的成果裡。
+  releasePipelineCaseStudy: {
+    title: '共用套件發版與 hotfix 自動化',
+    ledes: [
+      '例行發版：原本每個衝刺要有人盯約 60 分鐘，現在按一下就在背景跑完。',
+      'hotfix：修正放進分支後按一下，每次省下約 1 小時。',
+    ],
+    scale: [
+      { value: '5', label: '個共用套件' },
+      { value: '3', label: '個使用端專案' },
+    ],
+    result: {
+      label: '每次發版的人工投入',
+      before: '約 60 分鐘',
+      after: { value: '0', unit: '分鐘' },
+      change: '每次發版省下約 1 小時人力',
+    },
+    pipelines: [
+      {
+        tabLabel: '例行發版',
+        heading: 'dev → testing',
+        condition: '每個衝刺一次・最多 5 個套件',
+        flowText:
+          '手動是一個人照順序升版、發佈、裝進 3 個使用端專案、更新版本紀錄，約 60 分鐘、全程要盯著。改成 pipeline 後同時跑，約 30 分鐘跑完，全程不需要人在旁邊。',
+        flow: {
+          label: '例行發版的流程',
+          rows: [
+            {
+              kind: FlowRowKind.Group,
+              label: '同時跑',
+              arrangement: FlowArrangement.Parallel,
+              lanes: [
+                {
+                  name: '有改動才發佈的套件 ×3',
+                  steps: [
+                    { label: '這次有改動嗎？', kind: FlowStepKind.Automated },
+                    { label: '建置通過才發佈', kind: FlowStepKind.Release },
+                  ],
+                },
+                {
+                  name: '每次都發佈的套件 ×2',
+                  steps: [
+                    { label: '升次版號', kind: FlowStepKind.Automated },
+                    { label: '建置通過才發佈', kind: FlowStepKind.Release },
+                  ],
+                },
+              ],
+            },
+            {
+              kind: FlowRowKind.Step,
+              step: { label: '等發佈 CI 跑完', kind: FlowStepKind.Automated },
+            },
+            // 寫版本紀錄畫成和另外兩步同時跑（2026-12-02 本人決定，pipeline 的相依之後會跟著調整）。
+            {
+              kind: FlowRowKind.Group,
+              label: '同時跑',
+              arrangement: FlowArrangement.Parallel,
+              lanes: [
+                { steps: [{ label: '升開發版號', kind: FlowStepKind.Automated }] },
+                { steps: [{ label: '裝進使用端 ×3', kind: FlowStepKind.Automated }] },
+                { steps: [{ label: '寫版本紀錄', kind: FlowStepKind.Automated }] },
+              ],
+            },
+          ],
+        },
+        practices: [
+          {
+            title: '發佈正式版前先建置驗證',
+            text: '正式版發出去就收不回、版號也用掉了，所以先對齊遠端最新的 commit 建置，過了才推 tag；哪個套件不過，只有它不發。',
+          },
+          {
+            title: '發佈範圍寫成規則',
+            text: '有改動才發佈的套件，先查套件庫：有開發中的 build 版、還沒發過正式版才發；後面每一步只處理這次真的有發佈的套件。',
+          },
+          {
+            title: '依相依關係排 stage',
+            text: '沒有相依的同時跑，5 個套件各約 10 分鐘的建置不用依序等近 50 分鐘；有先後的用 stage 依賴排，版號、build ID 用輸出變數往後傳。',
+            codeSamples: [
+              {
+                caption: '沒有相依的 stage 同時跑，匯流處列出全部前置 stage',
+                code: `stages:
+  - stage: ReleaseChangedPackages   # 有改動才發佈的套件
+    dependsOn: []                   # 不等任何 stage，一開始就跑
+  - stage: BumpPackageD             # 每次都發佈的套件
+    dependsOn: []
+  - stage: ReleasePackageD
+    dependsOn: BumpPackageD
+  - stage: WaitForRelease
+    dependsOn: [ReleaseChangedPackages, ReleasePackageD]
+    variables:
+      # 前面 stage 輸出的版號要到執行時才知道，用 runtime expression 讀
+      Version: $[ stageDependencies.BumpPackageD.Bump.outputs['SetVersion.Version'] ]`,
+              },
+            ],
+          },
+          {
+            title: '準確等到自己觸發的發佈 CI',
+            text: '推 tag 後反查它觸發的 build，交給環境檢查等待，這約 10 分鐘不佔用 agent；放行後再逐一確認每個都成功。hotfix 也共用這段。',
+            codeSamples: [
+              {
+                caption: '等待的 job 掛在環境上，環境的檢查等發佈 build 結束才放行',
+                code: `- stage: WaitForRelease
+  jobs:
+    - deployment: VerifyRelease
+      # 環境上設定「呼叫 REST API」的檢查：在伺服器端輪詢發佈 build，
+      # 放行前不配發 agent
+      environment: wait-for-package-release
+      variables:
+        BuildIds: $[ stageDependencies.CollectBuildIds.Collect.outputs['SetIds.BuildIds'] ]
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+              # 放行後再確認每個發佈 build 都成功
+              - pwsh: ./scripts/assert-builds-succeeded.ps1 -BuildIds "$(BuildIds)"`,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        tabLabel: 'hotfix',
+        heading: 'master、release、testing',
+        condition: '一次一個套件・從受影響的分支起跑',
+        flowText:
+          '從 master 起跑要處理三個分支：手動要逐一對版號、推 tag 最多三次、裝進最多 9 個專案分支、寫三筆版本紀錄。現在選好套件和起點按一下，不管從哪個分支起跑都一樣。',
+        flow: {
+          label: 'hotfix 的流程',
+          rows: [
+            {
+              kind: FlowRowKind.Step,
+              step: { label: '開發者把修正放進各分支，按一下', kind: FlowStepKind.Manual },
+            },
+            {
+              kind: FlowRowKind.Group,
+              label: '預檢・同時跑',
+              arrangement: FlowArrangement.Parallel,
+              lanes: [
+                { steps: [{ label: 'master', kind: FlowStepKind.Automated, note: '只建置' }] },
+                { steps: [{ label: 'release', kind: FlowStepKind.Automated, note: '只建置' }] },
+                { steps: [{ label: 'testing', kind: FlowStepKind.Automated, note: '只建置' }] },
+              ],
+            },
+            {
+              kind: FlowRowKind.Group,
+              label: '發佈・依序',
+              arrangement: FlowArrangement.Sequential,
+              entryNote: '全部通過才往下',
+              lanes: [
+                { steps: [{ label: 'master', kind: FlowStepKind.Release }] },
+                { steps: [{ label: 'release', kind: FlowStepKind.Release }] },
+                { steps: [{ label: 'testing', kind: FlowStepKind.Release }] },
+              ],
+            },
+            {
+              kind: FlowRowKind.Step,
+              step: { label: '等發佈 CI 跑完', kind: FlowStepKind.Automated },
+            },
+            {
+              kind: FlowRowKind.Group,
+              label: '同時跑',
+              arrangement: FlowArrangement.Parallel,
+              lanes: [
+                { steps: [{ label: '裝進使用端', kind: FlowStepKind.Automated }] },
+                { steps: [{ label: '寫版本紀錄', kind: FlowStepKind.Automated }] },
+              ],
+            },
+          ],
+        },
+        practices: [
+          {
+            title: '全部預檢通過才發佈',
+            text: '要發的分支同時建置、不推送任何東西；一個不過，全都不發。',
+          },
+          {
+            title: '自動決定 patch 版號',
+            text: '分支版號和同一條版本線（例如 2.17.x）最新的 tag 比：一樣就升 patch，比 tag 新就沿用，落後就擋下，避免發出少了前一個修正的版本。',
+          },
+          {
+            title: '依序發佈，同一條版本線只發一次',
+            text: '後面的分支要讀前面發佈的版號，所以依序，前面失敗後面不跑；停在同一條版本線的分支只同步版號。',
+          },
+          {
+            title: '只裝進同一條版本線的使用端',
+            text: '版本線對不上就不裝並警告，避免把使用端意外升到另一個次版號；已是新版就略過，失敗可以直接重試。',
+          },
+          {
+            title: '一條 pipeline 涵蓋 5 個套件、3 種起點',
+            text: 'template 依起點展開預檢與發佈的 job，不用為每種組合各寫一條。',
+            codeSamples: [
+              {
+                caption: '依起點用 compile-time expression 決定要展開哪些分支的 job',
+                code: `parameters:
+  - name: StartFrom
+    values: [master, release, testing]
+
+stages:
+  - stage: Precheck
+    jobs:
+      - template: templates/precheck.yml
+        parameters:
+          Targets:
+            - \${{ if eq(parameters.StartFrom, 'master') }}:
+                - master
+            - \${{ if in(parameters.StartFrom, 'master', 'release') }}:
+                - release
+            - testing
+
+# templates/precheck.yml：每個分支展開成一個 job，同時跑
+jobs:
+  - \${{ each target in parameters.Targets }}:
+      - job: Precheck_\${{ target }}`,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    judgement: {
+      label: '判斷',
+      heading: '為什麼把驗證放在發佈正式版之前',
+      intro: '正式版發出去就收不回、版號也用掉了，所以兩條 pipeline 的設計都圍繞這一點：',
+      points: [
+        {
+          title: '發佈前擋下',
+          text: 'hotfix 全有或全無，所有分支預檢通過才推送；例行發版以套件為單位，哪個建置不過只有它不發。',
+        },
+        {
+          title: '從失敗的地方接著跑',
+          text: '只重跑失敗的 stage，前面做完的不重做；安裝會先比對使用端版本，已經裝好的直接略過。',
+        },
+        {
+          title: '卡住可以人工接手',
+          text: '文件把每個 stage 對應到手動步驟，從中斷處接著做。',
+        },
+      ],
+    },
   },
 };

@@ -47,7 +47,7 @@ describe('主頁路由：工作經歷', () => {
     expect(textsOf(experiences[0], 'h3')).toEqual(['測試成果甲', '測試成果乙', '測試成果丙']);
   });
 
-  // 一張卡講兩種情境時（例如例行切版與 hotfix），換行讓讀者分開讀（2026-12-01 ticket 19 使用者決定）。
+  // 一張卡講兩種情境時（例如例行發版與 hotfix），換行讓讀者分開讀（2026-12-01 ticket 19 使用者決定）。
   it('摘要裡的換行分成獨立的段落', async () => {
     const content = fakeSiteContent();
     const [experience] = content.experiences;

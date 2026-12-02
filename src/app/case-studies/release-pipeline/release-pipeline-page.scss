@@ -1,0 +1,190 @@
+@use 'breakpoints';
+@use 'reading-page';
+@use 'typography';
+
+/* 閱讀頁：每段一張不歪的紙片（DESIGN.md「案例研究頁（閱讀頁）」）；標價籤在抬頭，一打開就看到結果。 */
+.card {
+  @include reading-page.paper;
+}
+
+/* 抬頭：桌機左文右標價籤，手機上下排。 */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md) var(--space-lg);
+  align-items: center;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kicker {
+  @include reading-page.kicker;
+}
+
+h1 {
+  @include typography.headline;
+}
+
+.lede {
+  @include reading-page.lede;
+
+  & + & {
+    margin-top: var(--space-xs);
+  }
+}
+
+/* 規模：一行排開，數字用 Bungee（DESIGN.md The Bungee Digits Only Rule）。 */
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-md);
+  margin-top: var(--space-sm);
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.scale-value {
+  margin-right: 6px;
+  font-family: var(--font-number);
+  font-weight: 400;
+  font-size: 20px;
+}
+
+/* tab：資料夾式，貼在紙片上緣（DESIGN.md 案例研究頁 tab）。 */
+.tabs {
+  @include reading-page.page-tabs;
+  margin-bottom: -2px;
+}
+
+.tab {
+  @include reading-page.page-tab;
+}
+
+/* 沒有 JavaScript（還沒切成 tab）時，每條 pipeline 的紙片依序排開。 */
+.pipelines:not(.interactive) .panel + .panel {
+  margin-top: var(--space-lg);
+}
+
+/* 流程名稱由選取的 tab 表達，切成 tab 後螢幕上不再顯示；沒有 tab 時（無 JavaScript、列印）才看得到。 */
+@media screen {
+  .interactive .pipeline-name {
+    display: none;
+  }
+}
+
+h2 {
+  @include reading-page.section-heading;
+  text-wrap: balance;
+}
+
+.kicker + h2 {
+  margin-top: 4px;
+}
+
+.condition {
+  @include typography.label;
+  margin-top: var(--space-xs);
+  color: var(--faded-ink);
+}
+
+h3 {
+  @include reading-page.subsection-heading;
+}
+
+.prose {
+  @include reading-page.prose;
+}
+
+/* 流程：桌機左文右圖，手機上下排。 */
+.flow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: var(--space-lg);
+  align-items: start;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+
+  /* 和左欄段落一樣的上外距，兩欄從同一個基準開始。 */
+  app-pipeline-flow {
+    margin-top: var(--space-xs);
+  }
+}
+
+/* 做法清單：每項一列，粗體標題接一兩句說明，列與列之間牛皮紙細線（和行事曆頁的做法清單同一種語彙）。 */
+.practices {
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: 14px 0;
+  }
+
+  > li + li {
+    border-top: 1px solid var(--kraft-rule);
+  }
+}
+
+.practice-text {
+  margin-top: 4px;
+  max-width: 44em;
+  font-size: 15px;
+}
+
+.code-row {
+  margin-top: var(--space-xs);
+  border-block: 1px solid var(--kraft-rule);
+}
+
+.sample {
+  margin-bottom: var(--space-md);
+}
+
+figcaption {
+  @include reading-page.sample-caption;
+}
+
+.sketch-tag {
+  @include reading-page.sketch-tag;
+}
+
+pre {
+  @include reading-page.code-block;
+}
+
+/* 判斷的要點：粗體開頭的短句，列與列之間牛皮紙細線。 */
+.points {
+  max-width: 44em;
+  margin-top: var(--space-xs);
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+
+  > li {
+    padding: 10px 0;
+  }
+
+  > li + li {
+    border-top: 1px solid var(--kraft-rule);
+  }
+}
+
+/* 列印時不印 tab，兩條 pipeline 都印。 */
+@media print {
+  .tabs {
+    display: none;
+  }
+
+  .panel[hidden] {
+    display: block;
+  }
+
+  .panel + .panel {
+    margin-top: var(--space-lg);
+  }
+}

@@ -1,0 +1,48 @@
+<!-- 箭頭只是視覺；順序由清單表達，箭頭旁的說明（例如「全部通過才往下」）讀屏照樣念。 -->
+<figure class="flow" [attr.aria-label]="flow().label">
+  <ol class="rows">
+    @for (row of rows(); track $index) {
+      <li class="row">
+        @if (row.showArrow) {
+          <p class="arrow" [class.entry-note]="row.entryNote">
+            <span aria-hidden="true">↓</span>{{ row.entryNote }}
+          </p>
+        }
+        @if (row.step; as step) {
+          <ng-container *ngTemplateOutlet="stepBox; context: { $implicit: step }" />
+        }
+        @if (row.group; as group) {
+          <div class="group" [class]="group.arrangement" [style.--lane-count]="group.laneCount">
+            <p class="group-label">{{ group.label }}</p>
+            <ol class="lanes">
+              @for (lane of group.lanes; track $index) {
+                <li class="lane">
+                  @if (lane.name) {
+                    <p class="lane-name">{{ lane.name }}</p>
+                  }
+                  <ol class="steps">
+                    @for (step of lane.steps; track $index) {
+                      <li>
+                        <ng-container *ngTemplateOutlet="stepBox; context: { $implicit: step }" />
+                      </li>
+                    }
+                  </ol>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+      </li>
+    }
+  </ol>
+</figure>
+
+<!-- 墨底是發佈正式版（收不回），虛框是人工步驟。 -->
+<ng-template #stepBox let-step>
+  <p class="step" [class]="step.kind">
+    <span class="step-label">{{ step.label }}</span>
+    @if (step.note) {
+      <span class="step-note">{{ step.note }}</span>
+    }
+  </p>
+</ng-template>

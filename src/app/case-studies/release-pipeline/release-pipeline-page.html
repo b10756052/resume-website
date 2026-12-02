@@ -1,0 +1,109 @@
+<app-case-study-layout>
+  <!-- 抬頭：左邊標題、每條 pipeline 一句結論與規模，右邊例行發版的標價籤。 -->
+  <header class="card intro">
+    <div>
+      <p class="kicker">案例研究</p>
+      <h1>{{ caseStudy.title }}</h1>
+      @for (lede of caseStudy.ledes; track $index) {
+        <p class="lede">{{ lede }}</p>
+      }
+      <ul class="scale">
+        @for (figure of caseStudy.scale; track figure.label) {
+          <li>
+            <span class="scale-value">{{ figure.value }}</span>{{ figure.label }}
+          </li>
+        }
+      </ul>
+    </div>
+    <app-price-tag [metric]="caseStudy.result" />
+  </header>
+
+  <!-- 一次讀一條 pipeline，比較不會失焦；沒有 JavaScript 時每條都顯示，列印時也全印。 -->
+  <div class="pipelines" [class.interactive]="interactive()">
+    <div class="tabs" role="tablist" aria-label="pipeline">
+      @for (pipeline of pipelineViews(); track pipeline.tabId) {
+        <button
+          #tabButton
+          type="button"
+          role="tab"
+          class="tab"
+          [id]="pipeline.tabId"
+          [attr.aria-selected]="pipeline.selected"
+          [attr.aria-controls]="pipeline.panelId"
+          [tabIndex]="pipeline.tabIndex"
+          (click)="selectedIndex.set(pipeline.index)"
+          (keydown.arrowright)="selectNext()"
+          (keydown.arrowleft)="selectPrevious()"
+        >
+          {{ pipeline.tabLabel }}
+        </button>
+      }
+    </div>
+
+    @for (pipeline of pipelineViews(); track pipeline.panelId) {
+      <section
+        class="card panel"
+        role="tabpanel"
+        [id]="pipeline.panelId"
+        [attr.aria-labelledby]="pipeline.tabId"
+        [hidden]="pipeline.panelHidden"
+      >
+        <!-- 流程名稱在 tab 上；沒有 tab 時（無 JavaScript、列印）由這行補上。 -->
+        <p class="kicker pipeline-name">{{ pipeline.tabLabel }}</p>
+        <h2>{{ pipeline.heading }}</h2>
+        <p class="condition">{{ pipeline.condition }}</p>
+
+        <h3>流程</h3>
+        <!-- 桌機左文右圖，手機上下排。 -->
+        <div class="flow-layout">
+          <p class="prose">{{ pipeline.flowText }}</p>
+          <app-pipeline-flow [flow]="pipeline.flow" />
+        </div>
+
+        <h3>做法</h3>
+        <!-- 做法常駐（標題就是加分點，掃讀時要看得到），只有示意 YAML 收合。 -->
+        <ul class="practices">
+          @for (practice of pipeline.practices; track practice.title) {
+            <li>
+              <strong>{{ practice.title }}</strong>
+              <p class="practice-text">{{ practice.text }}</p>
+              @if (practice.codeSamples; as samples) {
+                <app-disclosure-row
+                  class="code-row"
+                  label="示意 YAML"
+                  [panelId]="practice.codePanelId"
+                >
+                  @for (sample of samples; track sample.caption) {
+                    <figure class="sample">
+                      <!-- 示意 YAML 是自己重寫的通用範例，每段都要標示「示意」（去識別化規則）。 -->
+                      <figcaption>
+                        <span class="sketch-tag">示意</span>{{ sample.caption }}
+                      </figcaption>
+                      <!-- 程式碼可能比紙片寬，橫向捲動區要能用鍵盤聚焦。 -->
+                      <pre tabindex="0"><code>{{ sample.code }}</code></pre>
+                    </figure>
+                  }
+                </app-disclosure-row>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+
+  <!-- 兩條 pipeline 的判斷相同，放在 tab 外面，切換時一直看得到。 -->
+  @let judgement = caseStudy.judgement;
+  <section class="card" [attr.aria-label]="judgement.label">
+    <p class="kicker">{{ judgement.label }}</p>
+    <h2>{{ judgement.heading }}</h2>
+    <p class="prose">{{ judgement.intro }}</p>
+    <ul class="points">
+      @for (point of judgement.points; track point.title) {
+        <li>
+          <strong>{{ point.title }}</strong>：{{ point.text }}
+        </li>
+      }
+    </ul>
+  </section>
+</app-case-study-layout>

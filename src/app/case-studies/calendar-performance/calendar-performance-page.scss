@@ -28,30 +28,14 @@ h1 {
   @include reading-page.step-list;
 }
 
-/* tab：兩顆相連的 2px 墨框方塊鈕，選取的墨底米白字（和 Demo 的模式切換同一種語彙）；緊貼在下面的紙片上方。 */
+/* tab：資料夾式，貼在下面紙片的上緣（DESIGN.md 案例研究頁 tab）。main 的間距是 40px，往下拉 40px 再壓住 2px 框線。 */
 .tabs {
-  display: flex;
-  margin-bottom: calc(var(--space-md) - var(--space-lg));
+  @include reading-page.page-tabs;
+  margin-bottom: calc(-1 * var(--space-lg) - 2px);
 }
 
 .tab {
-  @include typography.label;
-  min-height: 44px;
-  padding: 0 22px;
-  border: 2px solid var(--press-ink);
-  background: var(--paper-cream);
-  color: var(--press-ink);
-  font-size: 15px;
-  cursor: pointer;
-
-  & + & {
-    border-left-width: 0;
-  }
-
-  &[aria-selected='true'] {
-    background: var(--press-ink);
-    color: var(--paper-cream);
-  }
+  @include reading-page.page-tab;
 }
 
 /* tab 的內容：紙片一張接一張；[hidden] 時不能被 display: grid 蓋掉。 */

@@ -19,6 +19,129 @@ export interface SiteContent {
   readonly calendarCaseStudy: CalendarCaseStudy;
   /** Agent 工作流的案例研究頁。 */
   readonly agentWorkflowCaseStudy: AgentWorkflowCaseStudy;
+  /** 共用套件發版與 hotfix 自動化的案例研究頁。 */
+  readonly releasePipelineCaseStudy: ReleasePipelineCaseStudy;
+}
+
+/**
+ * 共用套件發版與 hotfix 自動化的案例研究，頁面依序是：抬頭（結論、規模、標價籤）→ 每條 pipeline 一個 tab → 判斷。
+ * 兩條 pipeline 的判斷相同，放在 tab 外面共用。內容取自 pipeline 原始檔與使用指南，去識別化。
+ */
+export interface ReleasePipelineCaseStudy {
+  readonly title: string;
+  /** 抬頭的結論，每條 pipeline 一段；陣列順序就是顯示順序。 */
+  readonly ledes: readonly string[];
+  /** 抬頭的規模數字，陣列順序就是顯示順序。 */
+  readonly scale: readonly ScaleFigure[];
+  /** 抬頭的標價籤（例行發版的人工投入）；量測條件在主頁這項成果的量測說明。 */
+  readonly result: Metric;
+  /** 陣列順序就是 tab 順序。 */
+  readonly pipelines: readonly PipelineWalkthrough[];
+  readonly judgement: PipelineJudgement;
+}
+
+/** 規模數字，例如「5 個共用套件」：數字用 Bungee，所以和說明分開存。 */
+export interface ScaleFigure {
+  readonly value: string;
+  readonly label: string;
+}
+
+/** 一條 pipeline：一個 tab，內容是流程（說明＋流程圖）與做法。 */
+export interface PipelineWalkthrough {
+  /** tab 上的名稱，例如「例行發版」。 */
+  readonly tabLabel: string;
+  /** 卡片標題，寫分支，例如「dev → testing」；流程名稱已經在 tab 上。 */
+  readonly heading: string;
+  /** 執行條件，例如「每個衝刺一次・最多 5 個套件」。 */
+  readonly condition: string;
+  /** 流程說明，一段。 */
+  readonly flowText: string;
+  readonly flow: PipelineFlow;
+  /** 陣列順序就是顯示順序。 */
+  readonly practices: readonly PipelinePractice[];
+}
+
+/**
+ * 流程圖：由上而下一列一列排，列與列之間畫向下箭頭。
+ * 一列是單一步驟，或是一組框起來的步驟（同時跑或依序）。
+ */
+export interface PipelineFlow {
+  /** 流程圖的無障礙名稱，例如「例行發版的流程」。 */
+  readonly label: string;
+  readonly rows: readonly FlowRow[];
+}
+
+export type FlowRow = FlowStepRow | FlowGroupRow;
+
+export enum FlowRowKind {
+  Step = 'step',
+  Group = 'group',
+}
+
+interface FlowRowBase {
+  /** 進入這一列的箭頭旁的說明，例如「全部通過才往下」；沒填就只畫箭頭。 */
+  readonly entryNote?: string;
+}
+
+export interface FlowStepRow extends FlowRowBase {
+  readonly kind: FlowRowKind.Step;
+  readonly step: FlowStep;
+}
+
+/** 一組框起來的步驟：每條泳道由上而下排，泳道之間同時跑或依序（依序時泳道之間畫向右箭頭）。 */
+export interface FlowGroupRow extends FlowRowBase {
+  readonly kind: FlowRowKind.Group;
+  /** 框左上角的標籤，例如「同時跑」「預檢・同時跑」。 */
+  readonly label: string;
+  readonly arrangement: FlowArrangement;
+  readonly lanes: readonly FlowLane[];
+}
+
+export enum FlowArrangement {
+  Parallel = 'parallel',
+  Sequential = 'sequential',
+}
+
+export interface FlowLane {
+  /** 泳道名稱，例如「有改動才發佈的套件 ×3」；沒填就不顯示。 */
+  readonly name?: string;
+  readonly steps: readonly FlowStep[];
+}
+
+/** 步驟的種類：發佈正式版（收不回）用墨底強調，人工步驟用虛框。 */
+export enum FlowStepKind {
+  Automated = 'automated',
+  Release = 'release',
+  Manual = 'manual',
+}
+
+export interface FlowStep {
+  readonly label: string;
+  readonly kind: FlowStepKind;
+  /** 方塊裡的小字補充，例如「只建置」。 */
+  readonly note?: string;
+}
+
+/** 一項做法：粗體標題、一兩句說明，有示意 YAML 時收在預設收合的展開列。 */
+export interface PipelinePractice {
+  readonly title: string;
+  readonly text: string;
+  /** 自己重寫的通用示意 YAML；頁面一律標示「示意」。 */
+  readonly codeSamples?: readonly CodeSample[];
+}
+
+/** 判斷：一句前提，接著幾列粗體開頭的短句。 */
+export interface PipelineJudgement {
+  readonly label: string;
+  readonly heading: string;
+  readonly intro: string;
+  /** 陣列順序就是顯示順序。 */
+  readonly points: readonly JudgementPoint[];
+}
+
+export interface JudgementPoint {
+  readonly title: string;
+  readonly text: string;
 }
 
 /**
@@ -390,6 +513,7 @@ interface AchievementBase {
 export enum CaseStudyPath {
   CalendarPerformance = 'case-studies/calendar-performance',
   AgentWorkflow = 'case-studies/agent-workflow',
+  ReleasePipeline = 'case-studies/release-pipeline',
 }
 
 /** 成果連到案例研究的那一列。 */

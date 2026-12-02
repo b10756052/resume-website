@@ -6,7 +6,11 @@ import {
   DemoViewport,
   Experience,
   FixScope,
+  FlowArrangement,
+  FlowRowKind,
+  FlowStepKind,
   MilestoneKind,
+  ReleasePipelineCaseStudy,
   SiteContent,
   SkillTier,
 } from '../app/content/content.model';
@@ -156,6 +160,97 @@ export function fakeSiteContent(): SiteContent {
     ],
     calendarCaseStudy: fakeCalendarCaseStudy(),
     agentWorkflowCaseStudy: fakeAgentWorkflowCaseStudy(),
+    releasePipelineCaseStudy: fakeReleasePipelineCaseStudy(),
+  };
+}
+
+// 兩條 pipeline：第一條的流程圖有同時跑的泳道與發佈步驟、一項做法附示意 YAML；第二條有人工步驟、依序的組與箭頭說明。
+function fakeReleasePipelineCaseStudy(): ReleasePipelineCaseStudy {
+  return {
+    title: '測試發版案例',
+    ledes: ['測試例行結論。', '測試緊急結論。'],
+    scale: [
+      { value: '7', label: '個測試套件' },
+      { value: '2', label: '個測試專案' },
+    ],
+    result: {
+      label: '測試人工投入',
+      before: '約 50 分鐘',
+      after: { value: '0', unit: '分鐘' },
+      change: '每次省下約 50 分鐘',
+    },
+    pipelines: [
+      {
+        tabLabel: '測試例行',
+        heading: 'main → qa',
+        condition: '測試例行條件',
+        flowText: '測試例行流程說明。',
+        flow: {
+          label: '測試例行流程',
+          rows: [
+            {
+              kind: FlowRowKind.Group,
+              label: '測試同時跑',
+              arrangement: FlowArrangement.Parallel,
+              lanes: [
+                {
+                  name: '測試泳道甲',
+                  steps: [
+                    { label: '測試檢查', kind: FlowStepKind.Automated },
+                    { label: '測試發佈甲', kind: FlowStepKind.Release, note: '測試小字' },
+                  ],
+                },
+                {
+                  name: '測試泳道乙',
+                  steps: [{ label: '測試發佈乙', kind: FlowStepKind.Release }],
+                },
+              ],
+            },
+            { kind: FlowRowKind.Step, step: { label: '測試等待', kind: FlowStepKind.Automated } },
+          ],
+        },
+        practices: [
+          {
+            title: '測試做法一',
+            text: '測試做法一的說明。',
+            codeSamples: [{ caption: '測試 YAML 說明', code: 'stages: []' }],
+          },
+          { title: '測試做法二', text: '測試做法二的說明。' },
+        ],
+      },
+      {
+        tabLabel: '測試緊急',
+        heading: 'prod、qa',
+        condition: '測試緊急條件',
+        flowText: '測試緊急流程說明。',
+        flow: {
+          label: '測試緊急流程',
+          rows: [
+            { kind: FlowRowKind.Step, step: { label: '測試人工', kind: FlowStepKind.Manual } },
+            {
+              kind: FlowRowKind.Group,
+              label: '測試依序',
+              arrangement: FlowArrangement.Sequential,
+              entryNote: '測試通過才往下',
+              lanes: [
+                { steps: [{ label: 'prod', kind: FlowStepKind.Release }] },
+                { steps: [{ label: 'qa', kind: FlowStepKind.Release }] },
+              ],
+            },
+          ],
+        },
+        practices: [{ title: '測試緊急做法', text: '測試緊急做法的說明。' }],
+      },
+    ],
+    judgement: {
+      label: '測試判斷',
+      heading: '測試判斷標題',
+      intro: '測試判斷前提：',
+      points: [
+        { title: '測試要點一', text: '要點一的說明。' },
+        { title: '測試要點二', text: '要點二的說明。' },
+      ],
+    },
   };
 }
 

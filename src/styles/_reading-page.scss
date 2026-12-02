@@ -128,3 +128,34 @@
   line-height: 1.6;
   tab-size: 2;
 }
+
+// 切換整張紙片的 tab（資料夾式）：方塊鈕貼在紙片上緣，選取的和紙片同色、底線拿掉連成一體，
+// 沒選的是米色底、褪墨字（2026-12-02 ticket 21 定案，行事曆頁一起統一）。
+// 紙片內的切換（Agent 關卡列、Demo 模式切換）維持墨底，那是另一種語彙。
+// 使用端負責讓 tab 列的下緣壓住紙片的上框線（例如 margin-bottom: -2px）。
+@mixin page-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+
+@mixin page-tab {
+  @include typography.label;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 2px solid var(--press-ink);
+  background: var(--corkboard-sand);
+  color: var(--faded-ink);
+  font-size: 15px;
+  cursor: pointer;
+
+  & + & {
+    border-left-width: 0;
+  }
+
+  &[aria-selected='true'] {
+    border-bottom-color: var(--paper-cream);
+    background: var(--paper-cream);
+    color: var(--press-ink);
+  }
+}
