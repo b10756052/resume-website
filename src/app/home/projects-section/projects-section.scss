@@ -65,7 +65,7 @@ h3 {
   margin-top: var(--space-xs);
   font-weight: 700;
 
-  /* 紙上不印互動用的連結（spec 列印）。 */
+  /* 紙上不印互動用的連結。 */
   @media print {
     display: none;
   }

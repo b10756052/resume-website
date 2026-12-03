@@ -78,7 +78,7 @@ describe('真實內容完整性：成長歷程', () => {
     },
   );
 
-  // 工作經歷的時間欄和里程碑用同一個標籤當對照，改了一邊忘了另一邊，讀者點過去會對不上（ticket 18）。
+  // 工作經歷的時間欄和里程碑用同一個標籤當對照，改了一邊忘了另一邊，讀者點過去會對不上。
   it.each(metricMilestones.map((milestone) => [milestone.label, milestone] as const))(
     '里程碑「%s」和它連到的成果用同一個標籤',
     (_label, milestone) => {
@@ -88,7 +88,7 @@ describe('真實內容完整性：成長歷程', () => {
     },
   );
 
-  // spec 指定 2026 的里程碑以月份呈現（衝刺約 3 週，推算得到月份）。
+  // 2026 的里程碑寫到月份（衝刺約 3 週，推算得到月份）。
   it.each(
     milestones
       .filter((milestone) => milestone.date.startsWith('2026'))
@@ -118,7 +118,7 @@ describe('真實內容完整性：案例研究', () => {
     },
   );
 
-  // spec 指定的關卡順序；ticket 11 的互動導覽也照這個順序。
+  // 六道關卡的順序，也是頁面上關卡列的順序。
   it('Agent 工作流依序是調查、規格、核准、實作、審查、交付六道關卡', () => {
     const names = siteContent.agentWorkflowCaseStudy.gates.map((gate) => gate.name);
 

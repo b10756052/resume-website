@@ -50,7 +50,7 @@ interface StageView extends CaseStudyStage {
   styleUrl: './calendar-performance-page.scss',
 })
 export class CalendarPerformancePage {
-  /** spec 要求區分「可控的修正」與「不可控的第三方」緩解；各自怎麼處理寫在文字裡，標籤保持簡短。 */
+  /** 區分「可控的修正」與「不可控的第三方」緩解；各自怎麼處理寫在文字裡，標籤保持簡短。 */
   private static readonly SCOPE_LABELS: Readonly<Record<FixScope, string>> = {
     [FixScope.Controllable]: '可控',
     [FixScope.ThirdParty]: '不可控・第三方',

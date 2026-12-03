@@ -16,7 +16,7 @@ import { AfterEventChip } from './after-event-chip';
 /**
  * 優化後的行事曆，套用案例研究的修正：OnPush 搭配 Signals、選項只設定一次（行程另外由 [events] 傳入）、
  * 用 eventContent callback 自己建立內容元件。
- * 案例研究的閒置元件池沒有放進來：Demo 每次量測都重建月曆，池子用不到（2026-11-30 使用者決定）。
+ * 案例研究的閒置元件池沒有放進來：Demo 每次量測都重建月曆，池子用不到。
  */
 @Component({
   selector: 'app-after-calendar',

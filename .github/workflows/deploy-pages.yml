@@ -1,4 +1,4 @@
-# 測試、建置並部署到 GitHub Pages。base href 設定在 angular.json 的 production 設定。
+# lint、測試、建置並部署到 GitHub Pages；任一步失敗就不部署。base href 設定在 angular.json 的 production 設定。
 # push 到 master 就部署；也可以在 Actions 頁面手動觸發。
 name: Deploy to GitHub Pages
 
@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -30,6 +28,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run lint
+
       - run: npm test -- --watch=false
 
       - run: npm run build
@@ -43,6 +43,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # 只有部署這一步需要寫入 Pages 與取得 OIDC token
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

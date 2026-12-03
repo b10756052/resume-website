@@ -9,7 +9,7 @@
 // --scale 改解像倍數（桌機預設 1、手機 2），放大檢查對齊用，例如 --scale 3。
 // --print 模擬列印媒體，只截一張寬 695px（A4 扣掉 12mm／13mm 邊界）的列印版面；截圖會畫出背景色，紙上預設不印，頁數仍用 npm run print-pdf 確認。
 // 用獨立的無頭 Chrome：截圖不受編輯器裡瀏覽器面板的狀態影響（面板隱藏時截圖是舊畫面、requestAnimationFrame 會暫停）。
-// 用獨立的暫存設定檔，不碰使用者的瀏覽器；Chrome 路徑可用 CHROME_PATH 指定。
+// 用獨立的暫存設定檔，不碰平常用的 Chrome 設定檔；Chrome 路徑可用 CHROME_PATH 指定。
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -126,7 +126,9 @@ async function waitForDevToolsPort(dir) {
 }
 
 async function capture(port, { name, ...metrics }, file) {
-  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+  const target = await (
+    await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })
+  ).json();
   const socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((open) => socket.addEventListener('open', open, { once: true }));
   let id = 0;

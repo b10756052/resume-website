@@ -18,7 +18,7 @@ describe('主頁路由：工作經歷', () => {
     expect(experience.textContent).toContain('2024-03 — 至今');
   });
 
-  // 讓讀者知道公司做什麼產品（2026-12-01 ticket 19 審查回饋）；沒填的工作經歷不顯示這行。
+  // 讓讀者知道公司做什麼產品；沒填的工作經歷不顯示這行。
   it('有填產品時，公司與職稱底下顯示產品；沒填的工作經歷不顯示', async () => {
     const page = await openRoute('/', fakeTwoExperienceContent());
 
@@ -47,7 +47,7 @@ describe('主頁路由：工作經歷', () => {
     expect(textsOf(experiences[0], 'h3')).toEqual(['測試成果甲', '測試成果乙', '測試成果丙']);
   });
 
-  // 一張卡講兩種情境時（例如例行發版與 hotfix），換行讓讀者分開讀（2026-12-01 ticket 19 使用者決定）。
+  // 一張卡講兩種情境時（例如例行發版與 hotfix），換行讓讀者分開讀。
   it('摘要裡的換行分成獨立的段落', async () => {
     const content = fakeSiteContent();
     const [experience] = content.experiences;
@@ -73,7 +73,7 @@ describe('主頁路由：工作經歷', () => {
     expect(textsOf(achievementCard(page, '測試成果乙'), '.summary')).toEqual(['乙的摘要。']);
   });
 
-  // 成果依亮點排序而不是時間，時間欄寫日期看起來像排錯了；改放和成長歷程里程碑同一套的 commit 風格標籤（2026-12-02 ticket 18 使用者決定）。
+  // 成果依亮點排序而不是時間，時間欄寫日期看起來像排錯了；改放和成長歷程里程碑同一套的 commit 風格標籤。
   it('每項成果的時間欄顯示 commit 風格標籤，不顯示日期', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
@@ -158,8 +158,8 @@ describe('主頁路由：怎麼做到的', () => {
     expect(rowButton(achievementCard(page, '測試成果甲'), '怎麼做到的')).toBeNull();
   });
 
-  // 「證據」展開列拿掉，量測條件併進做法（2026-12-01 ticket 19 使用者決定）。
-  it('成果卡上只有「怎麼做到的」一個展開列，沒有證據列', async () => {
+  // 量測條件併在「怎麼做到的」裡，不另開展開列。
+  it('成果卡上只有「怎麼做到的」一個展開列', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
     expect(textsOf(achievementCard(page, '測試成果乙'), 'button')).toEqual(['怎麼做到的']);
@@ -196,7 +196,7 @@ describe('主頁路由：怎麼做到的', () => {
     ]);
   });
 
-  // 一張卡講兩種情境時，做法和摘要一樣分段（2026-12-03 使用者決定）。
+  // 一張卡講兩種情境時，做法和摘要一樣分段。
   it('做法裡的換行分成獨立的段落，量測說明接在最後', async () => {
     const page = await openRoute(
       '/',
@@ -218,7 +218,7 @@ describe('主頁路由：怎麼做到的', () => {
     );
   });
 
-  // 紙上只印摘要與標價籤：做法與量測說明留給網站與面試（2026-12-01 ticket 19 使用者決定）。
+  // 紙上只印摘要與標價籤：做法與量測說明留給網站與面試。
   it('成果卡沒有列印用的精簡段', async () => {
     const page = await openRoute('/', fakeSiteContent());
 

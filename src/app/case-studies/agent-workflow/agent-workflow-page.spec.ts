@@ -8,7 +8,7 @@ const CASE_STUDY_URL = '/case-studies/agent-workflow';
 const GATE_NAMES = ['測試調查', '測試規格', '測試核准', '測試實作', '測試審查', '測試交付'];
 
 describe('案例研究路由：Agent 工作流', () => {
-  // 流程由正下方的關卡列呈現，抬頭不再重複列一次關卡名稱（2026-12-01 使用者決定）。
+  // 流程由正下方的關卡列呈現，抬頭不再重複列一次關卡名稱。
   it('抬頭只給標題與結論，不重複列出關卡', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
 

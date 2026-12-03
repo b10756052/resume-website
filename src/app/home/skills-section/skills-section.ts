@@ -17,7 +17,7 @@ interface SkillTierView {
 export class SkillsSection {
   readonly skills = input.required<SiteContent['skills']>();
 
-  // spec 指定的顯示順序（由深到廣）與每層的名稱；不依資料裡的鍵順序。
+  // 固定的顯示順序（由深到廣）與每層的名稱；不依資料裡的鍵順序。
   private readonly TIER_ORDER: readonly { readonly tier: SkillTier; readonly label: string }[] = [
     { tier: SkillTier.Core, label: '主力' },
     { tier: SkillTier.Familiar, label: '熟悉' },

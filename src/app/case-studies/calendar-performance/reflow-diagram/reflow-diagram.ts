@@ -10,7 +10,7 @@ interface StepView extends ReflowStep {
 /**
  * 強制 reflow 的圖解：三個步驟由上而下排成直欄，第三步用虛線箭頭繞回第一步表示重複。
  * 文字說明由使用端放在圖旁的段落裡（`descriptionId` 指向它）。
- * 直欄讓手機寬度下的字也看得清楚；顏色只用全站色彩變數（ticket 09 決定）。
+ * 直欄讓手機寬度下的字也看得清楚；顏色只用全站色彩變數。
  */
 @Component({
   selector: 'app-reflow-diagram',

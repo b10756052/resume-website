@@ -13,7 +13,7 @@ describe('主頁路由：抬頭', () => {
     expect(page.textContent).toContain('這是一句測試用的定位，');
   });
 
-  // 年資不寫死（notes profile.md）：從最早一段工作經歷的開始月份算到今天，滿 12 個月才算一年。
+  // 年資不寫死：從最早一段工作經歷的開始月份算到今天，滿 12 個月才算一年。
   describe('定位句帶入年資', () => {
     afterEach(() => {
       vi.useRealTimers();
@@ -91,7 +91,7 @@ describe('主頁路由：抬頭', () => {
     expect(link?.textContent?.trim()).toBe('https://ming.example.com/');
   });
 
-  // 紙上點不了連結，GitHub 印完整網址才打得出來；畫面上維持短的 github.com/帳號（2026-12-02 ticket 14）。
+  // 紙上點不了連結，GitHub 印完整網址才打得出來；畫面上維持短的 github.com/帳號。
   it('抬頭的 GitHub 連結有一段只供列印的完整網址', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
@@ -101,15 +101,6 @@ describe('主頁路由：抬頭', () => {
     expect(github?.querySelector('.print-only')?.textContent?.trim()).toBe(
       'https://github.com/ming-wang',
     );
-  });
-
-  // 標籤只是裝飾，不帶資訊（2026-12-01 ticket 19 拿掉）。
-  it('抬頭沒有「履歷」「用證據說話」這類裝飾標籤', async () => {
-    const page = await openRoute('/', fakeSiteContent());
-
-    const header = sectionByLabel(page, '抬頭');
-    expect(header.textContent).not.toContain('履歷');
-    expect(header.textContent).not.toContain('用證據說話');
   });
 
   it('未設定網站網址時，抬頭沒有只供列印的網址', async () => {

@@ -1,7 +1,7 @@
-// 用無頭 Chrome 把網址印成 A4 PDF（Chrome 的預設邊界、不加頁首頁尾、不印背景），印出頁數；列印版最多 2 頁。
+// 用無頭 Chrome 把網址印成 A4 PDF（邊界以頁面的 @page 為準、不加頁首頁尾、不印背景），印出頁數；列印版最多 2 頁。
 // 用法：npm run print-pdf -- <網址> <輸出.pdf> ["額外 CSS"]
 // 額外 CSS 選填：做草稿時插進頁面，不改原始碼（例如比較印與不印某個區塊）。
-// 用獨立的暫存設定檔，不碰使用者的瀏覽器；Chrome 路徑可用 CHROME_PATH 指定（例如換成 Edge）。
+// 用獨立的暫存設定檔，不碰平常用的 Chrome 設定檔；Chrome 路徑可用 CHROME_PATH 指定（例如換成 Edge）。
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

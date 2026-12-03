@@ -17,8 +17,6 @@ Single-context repo:
 /
 ├── GLOSSARY.md
 ├── docs/adr/
-│   ├── 0001-disclosure-row-ids-from-callers.md
-│   └── 0002-case-study-tabs-stay-in-pages.md
 └── src/
 ```
 

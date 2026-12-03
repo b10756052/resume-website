@@ -48,7 +48,7 @@ describe('案例研究路由：共用套件發版與 hotfix 自動化', () => {
     expect(panelOf(page, routine).hidden).toBe(true);
   });
 
-  // 和 Agent 頁的關卡列同一套鍵盤行為（2026-12-02 架構檢查：第三組 tabs 出現時補齊 Home／End）。
+  // 和 Agent 頁的關卡列同一套鍵盤行為。
   it('方向鍵在 tab 間切換（頭尾循環），Home／End 跳到頭尾，按鍵不捲動頁面；焦點跟著移動，只有選取的 tab 在 Tab 鍵順序裡', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
     const [routine, urgent] = tabs(page);

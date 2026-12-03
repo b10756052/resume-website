@@ -11,7 +11,7 @@ Issues and specs for this repo live as markdown files in `.scratch/`.
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
 - Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
-- 使用者改了驗收條件時，直接改寫 `## Acceptance criteria` 裡的那一條（附日期），原因寫進備註：驗收條件要一直是最新的，審查 agent 拿它對照 diff（2026-11-30 ticket 17 retro）。
+- 使用者改了驗收條件時，直接改寫 `## Acceptance criteria` 裡的那一條（附日期），原因寫進備註：驗收條件要一直是最新的，審查 agent 拿它對照 diff。
 
 ## When a skill says "publish to the issue tracker"
 

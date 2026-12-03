@@ -1,4 +1,4 @@
-# 履歷草稿與原始資料：獨立的私有 repo（resume-notes），不進這個 repo
+# 私有的履歷草稿與素材，不進這個 repo
 notes/
 
 # Agent skills 的本機 issue tracker（spec / tickets），不進 git
@@ -13,7 +13,6 @@ notes/
 /dist
 /tmp
 /out-tsc
-/bazel-out
 
 # Node
 /node_modules
@@ -30,12 +29,7 @@ yarn-error.log
 *.sublime-workspace
 
 # Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
+.vscode/
 .history/*
 
 # Miscellaneous
@@ -43,9 +37,6 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
-/libpeerconnection.log
-testem.log
-/typings
 __screenshots__/
 
 # System files

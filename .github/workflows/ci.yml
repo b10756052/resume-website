@@ -1,9 +1,7 @@
-# push 與 PR 時跑 lint、測試和建置，只檢查、不部署（部署見 deploy-pages.yml）。
+# PR 時跑 lint、測試和建置，只檢查、不部署。push 到 master 的檢查在 deploy-pages.yml，通過才部署。
 name: CI
 
 on:
-  push:
-    branches: [master]
   pull_request:
 
 permissions:
