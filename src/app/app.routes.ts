@@ -1,8 +1,5 @@
 import { EnvironmentProviders, inject, Provider } from '@angular/core';
 import { provideRouter, Routes, TitleStrategy } from '@angular/router';
-import { AgentWorkflowPage } from './case-studies/agent-workflow/agent-workflow-page';
-import { CalendarPerformancePage } from './case-studies/calendar-performance/calendar-performance-page';
-import { ReleasePipelinePage } from './case-studies/release-pipeline/release-pipeline-page';
 import { CaseStudyPath, SiteContent } from './content/content.model';
 import { SITE_CONTENT } from './content/site-content.token';
 import { HomePage } from './home/home-page';
@@ -43,21 +40,28 @@ export const routes: Routes = [
   },
   {
     path: CaseStudyPath.CalendarPerformance,
-    component: CalendarPerformancePage,
+    loadComponent: () =>
+      import('./case-studies/calendar-performance/calendar-performance-page').then(
+        (m) => m.CalendarPerformancePage,
+      ),
     title: caseStudyTitle((content) => content.calendarCaseStudy.title),
     resolve: { description: fromContent((content) => content.calendarCaseStudy.description) },
     data: { shareType: ShareType.Article },
   },
   {
     path: CaseStudyPath.AgentWorkflow,
-    component: AgentWorkflowPage,
+    loadComponent: () =>
+      import('./case-studies/agent-workflow/agent-workflow-page').then((m) => m.AgentWorkflowPage),
     title: caseStudyTitle((content) => content.agentWorkflowCaseStudy.title),
     resolve: { description: fromContent((content) => content.agentWorkflowCaseStudy.description) },
     data: { shareType: ShareType.Article },
   },
   {
     path: CaseStudyPath.ReleasePipeline,
-    component: ReleasePipelinePage,
+    loadComponent: () =>
+      import('./case-studies/release-pipeline/release-pipeline-page').then(
+        (m) => m.ReleasePipelinePage,
+      ),
     title: caseStudyTitle((content) => content.releasePipelineCaseStudy.title),
     resolve: {
       description: fromContent((content) => content.releasePipelineCaseStudy.description),

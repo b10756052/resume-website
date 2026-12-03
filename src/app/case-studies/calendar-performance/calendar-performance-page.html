@@ -30,8 +30,8 @@
         [attr.aria-controls]="tab.panelId"
         [tabIndex]="tab.tabIndex"
         (click)="activeTab.set(tab.id)"
-        (keydown.arrowleft)="selectOtherTab()"
-        (keydown.arrowright)="selectOtherTab()"
+        (keydown.arrowleft)="selectOtherTab($event)"
+        (keydown.arrowright)="selectOtherTab($event)"
       >
         {{ tab.label }}
       </button>

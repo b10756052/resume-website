@@ -204,7 +204,6 @@ export const siteContent: SiteContent = {
     ],
     [SkillTier.Growing]: ['C# 後端（修正商業邏輯）'],
   },
-  // 到期前要在 Microsoft Learn 免費線上續證。
   certifications: [
     {
       name: 'Microsoft Certified: Azure AI Engineer Associate',

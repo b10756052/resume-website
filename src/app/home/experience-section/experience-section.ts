@@ -1,10 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Achievement, AchievementKind, Experience } from '../../content/content.model';
+import { Achievement, AchievementKind, Experience, Talk } from '../../content/content.model';
 import { PriceTag } from '../../shared/price-tag/price-tag';
 import { HowItWasDonePanel } from '../how-it-was-done-panel/how-it-was-done-panel';
 
-/** 畫面用的成果：摘要已依換行拆成段落。 */
-type AchievementView = Achievement & { readonly summaryLines: readonly string[] };
+/** 畫面用的演講：標題已帶上備註。 */
+type TalkView = Talk & { readonly heading: string };
+
+/** 畫面用的成果：摘要已依換行拆成段落，演講標題已組好。 */
+type AchievementView = Achievement & {
+  readonly summaryLines: readonly string[];
+  readonly talkViews: readonly TalkView[];
+};
 
 /** 畫面用的工作經歷：成果已依亮點排序，期間已組成顯示文字。 */
 interface ExperienceView extends Omit<Experience, 'achievements'> {
@@ -41,7 +47,16 @@ export class ExperienceSection {
 
   // 一張卡講兩種情境時，摘要用換行分開，畫面上各自成段。
   private toAchievementView(achievement: Achievement): AchievementView {
-    return { ...achievement, summaryLines: achievement.summary.split('\n') };
+    return {
+      ...achievement,
+      summaryLines: achievement.summary.split('\n'),
+      talkViews: (achievement.talks ?? []).map((talk) => this.toTalkView(talk)),
+    };
+  }
+
+  // 備註用全形括號緊接在標題後面，中間不留空白。
+  private toTalkView(talk: Talk): TalkView {
+    return { ...talk, heading: talk.note ? `${talk.title}（${talk.note}）` : talk.title };
   }
 
   // 依期間由新到舊：工作經歷不重疊，比開始月份即可（`YYYY-MM` 字串可直接比較）。

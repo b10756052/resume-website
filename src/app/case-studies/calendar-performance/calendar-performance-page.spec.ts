@@ -47,23 +47,28 @@ describe('案例研究路由：行事曆效能優化', () => {
     expect(panelOf(page, read).hidden).toBe(true);
   });
 
-  it('方向鍵在兩個 tab 間切換，焦點跟著移動；只有選取的 tab 在 Tab 鍵順序裡', async () => {
+  it('方向鍵在兩個 tab 間切換，按鍵不捲動頁面；焦點跟著移動，只有選取的 tab 在 Tab 鍵順序裡', async () => {
     const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
     const [read, demo] = tabs(page);
+    /** 送出按鍵，回傳預設動作（捲動頁面）有沒有被擋掉。 */
+    const press = async (key: string) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+      document.activeElement?.dispatchEvent(event);
+      await settle();
+      return event.defaultPrevented;
+    };
     expect(read.tabIndex).toBe(0);
     expect(demo.tabIndex).toBe(-1);
 
     read.focus();
-    read.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    await settle();
+    expect(await press('ArrowRight')).toBe(true);
 
     expect(demo.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(demo);
     expect(demo.tabIndex).toBe(0);
     expect(read.tabIndex).toBe(-1);
 
-    demo.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
-    await settle();
+    expect(await press('ArrowLeft')).toBe(true);
     expect(read.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(read);
   });

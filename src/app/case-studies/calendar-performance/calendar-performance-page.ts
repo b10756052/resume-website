@@ -86,8 +86,9 @@ export class CalendarPerformancePage {
     }),
   );
 
-  /** 方向鍵：只有兩個 tab，左右都是切到另一個，焦點跟著移過去。 */
-  protected selectOtherTab(): void {
+  /** 方向鍵原本會捲動頁面；只有兩個 tab，左右都是切到另一個，焦點跟著移過去。 */
+  protected selectOtherTab(event: Event): void {
+    event.preventDefault();
     const next = this.isDemoActive() ? CaseStudyTab.Read : CaseStudyTab.Demo;
     this.activeTab.set(next);
     const index = CalendarPerformancePage.TABS.findIndex((tab) => tab.id === next);

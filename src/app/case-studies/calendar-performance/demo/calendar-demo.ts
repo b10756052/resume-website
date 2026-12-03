@@ -146,7 +146,7 @@ export class CalendarDemo {
 
   /**
    * 打開 Demo 時先不計時渲染一次（暖身）再量：開頁後第一次渲染時程式還沒被瀏覽器最佳化，
-   * 第一個數字會偏高一到三成（2026-11-30 實測）。
+   * 第一個數字會偏高一到三成。
    */
   private async warmUpThenMeasure(): Promise<void> {
     await this.showRendering();
