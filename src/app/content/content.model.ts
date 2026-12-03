@@ -1,4 +1,4 @@
-/** 網站唯一的資料來源；之後的區塊（工作經歷、作品…）依序加在這裡。 */
+/** 網站唯一的資料來源：主頁各區塊與三篇案例研究的全部內容。 */
 export interface SiteContent {
   readonly profile: Profile;
   /** 資料順序不影響顯示：頁面依期間由新到舊排列。 */
@@ -444,7 +444,7 @@ export type Achievement = MetricAchievement | QualitativeAchievement;
 
 /**
  * 有數字、附證據的成果；畫面上顯示標價籤，證據以量測說明接在「怎麼做到的」下面，
- * 所以做法必填（2026-12-01 ticket 19 拿掉證據展開列）。
+ * 所以做法必填。
  */
 export interface MetricAchievement extends AchievementBase {
   readonly kind: AchievementKind.Metric;

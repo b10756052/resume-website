@@ -114,7 +114,7 @@ export const siteContent: SiteContent = {
             method: '本機開發環境用碼錶計時',
           },
         },
-        // 案例研究連結在 ticket 10 加上；skill 的 repo 維持私有，不附連結。
+        // skill 的 repo 維持私有，不附連結。
         {
           kind: AchievementKind.Qualitative,
           id: 'agent-workflow-skill',
@@ -172,8 +172,8 @@ export const siteContent: SiteContent = {
       ],
     },
   ],
-  // 填了 sourceUrl，作品卡才出現「看原始碼」連結（ticket 12）；repo 在 2026-12-02 上線時公開。
-  // 標題不寫「這個網站」：列印版的讀者拿著紙、不在網站上，會讀不懂（2026-12-01 ticket 13 本人決定）。
+  // 填了 sourceUrl，作品卡才出現「看原始碼」連結。
+  // 標題不寫「這個網站」：列印版的讀者拿著紙、不在網站上，會讀不懂。
   projects: [
     {
       title: '履歷網站',
@@ -182,7 +182,7 @@ export const siteContent: SiteContent = {
       sourceUrl: 'https://github.com/b10756052/resume-website',
     },
   ],
-  // 不列 NgRx、Tailwind（還沒實際用過）；後端只輕描淡寫，不作為主要定位。
+  // 只列實際用過的技術。
   skills: {
     [SkillTier.Core]: [
       'Angular（Standalone、Signals、變更偵測調校）',
@@ -490,7 +490,7 @@ eventContent: (arg) => {
         '這是排除產品環境影響的最小重現：只跑月曆本身，單獨比較優化前後的差距。切換優化前後會重新量測，點任一天量點選的回應。',
       resultCaption: '量測結果（毫秒）',
       // 桌機約 2,100 筆（68 筆 × 31 天），和案例研究第一階段的測試條件一致。
-      // 手機也用 2,100 筆：只有 1,000 筆時，手機上優化前不到 1 秒，看不出差距（2026-12-02 使用者決定）。
+      // 手機也用 2,100 筆：只有 1,000 筆時，手機上優化前不到 1 秒，看不出差距。
       eventsPerDay: { [DemoViewport.Desktop]: 68, [DemoViewport.Mobile]: 68 },
     },
   },
@@ -624,7 +624,7 @@ eventContent: (arg) => {
       ],
     },
     ruleOriginsIntro: '規則不是一開始就寫好的：Agent 每犯一種錯，就補一條規則擋住它。',
-    // Agent 犯的錯 → 補上的規則；每列都對照過 skill repo。瑣碎的環境問題（port、瀏覽器工具）不列。
+    // Agent 犯的錯 → 補上的規則；瑣碎的環境問題（port、瀏覽器工具）不列。
     ruleOrigins: [
       {
         failure: 'Agent 自己決定要不要開瀏覽器驗證',
@@ -654,7 +654,7 @@ eventContent: (arg) => {
     siteNote:
       '這個網站也是和 AI Agent 協作開發的：同樣先寫規格、拆 tickets，再用 TDD、lint 與 code review 把關。',
   },
-  // 套件依發佈規則命名、不寫內部名稱，示意 YAML 自己重寫成通用範例。發佈 CI 是專案既有的，不算在本人的成果裡。
+  // 套件依發佈規則命名、不寫內部名稱，示意 YAML 自己重寫成通用範例。
   releasePipelineCaseStudy: {
     title: '共用套件發版與 hotfix 自動化',
     description:
