@@ -1,6 +1,18 @@
 # resume-website
 
-個人履歷網站。
+蘇志傑 Jay Su 的履歷網站：每項成果都標出優化前後的數字，並交代怎麼量的。
+
+**網站：<https://b10756052.github.io/resume-website/>**
+
+![網站首頁](docs/images/home.png)
+
+## 技術重點
+
+- **Angular 22 SSG**：`outputMode: "static"`，主頁、三篇案例研究與 404 頁在建置時預先產生 HTML；連結預覽的 meta 標籤也寫在 HTML 裡。
+- **Signals 與 zoneless**：standalone component 搭配 OnPush，畫面狀態用 `signal`／`computed`。
+- **路由層級測試**：Vitest 透過 `src/testing/open-route.ts` 用真實路由設定開啟頁面、注入假內容，只檢查使用者看得到的畫面。
+- **CI 與自動部署**：push 與 PR 跑 lint、測試和建置；push 到 master 由 GitHub Actions 部署到 GitHub Pages。
+- **AI Agent 工作流**：spec → ticket → TDD → code review，流程設定在 `CLAUDE.md` 與 `docs/agents/`。
 
 ## 資料夾結構
 
@@ -49,3 +61,5 @@
 
 - **base href**：設定在 `angular.json` 的 `configurations.production.baseHref`，目前是 `/resume-website/`。之後若改成使用者站（`<帳號>.github.io`）或自訂網域，把它改成 `/`；repo 改名時改成 `/<新 repo 名稱>/`。
 - **部署流程**：`.github/workflows/deploy-pages.yml` 會依序安裝依賴、測試、建置，再部署到 GitHub Pages。push 到 master 就會部署，也可以在 Actions 頁手動觸發；repo 的 Settings → Pages 的 Source 設成 GitHub Actions。
+- **404 頁**：`npm run build` 結束後，`postbuild`（`scripts/copy-404.mjs`）把預先產生的 `404/index.html` 複製成根目錄的 `404.html`，GitHub Pages 遇到不存在的網址會回傳它。
+- **連結預覽**：每個路由的 description 與 OG／Twitter 標籤由 `src/app/share-preview-title-strategy.ts` 依路由設定寫入。分享圖 `public/og-image.png` 由 `scripts/og-image.html` 截圖產生，成果數字、姓名或職稱改了要重產（做法寫在該檔開頭）。改自訂網域時，`site-content.ts` 的 `siteUrl` 要跟著改，OG 的絕對網址才會對。

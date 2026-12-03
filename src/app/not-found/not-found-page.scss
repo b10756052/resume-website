@@ -1,0 +1,19 @@
+@use 'reading-page';
+@use 'typography';
+
+/* 和案例研究頁的抬頭同一張紙片：kicker、標題、一句說明。 */
+.card {
+  @include reading-page.paper;
+}
+
+.kicker {
+  @include reading-page.kicker;
+}
+
+h1 {
+  @include typography.headline;
+}
+
+.lede {
+  @include reading-page.lede;
+}

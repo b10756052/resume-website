@@ -26,6 +26,7 @@ export function fakeSiteContent(): SiteContent {
       englishName: 'Ming Wang',
       title: '測試用前端工程師',
       positioning: (careerYears) => `這是一句測試用的定位，${careerYears} 年經驗。`,
+      description: '測試履歷的摘要。',
       email: 'ming@example.com',
       githubUsername: 'ming-wang',
     },
@@ -168,6 +169,7 @@ export function fakeSiteContent(): SiteContent {
 function fakeReleasePipelineCaseStudy(): ReleasePipelineCaseStudy {
   return {
     title: '測試發版案例',
+    description: '測試發版案例的摘要。',
     ledes: ['測試例行結論。', '測試緊急結論。'],
     scale: [
       { value: '7', label: '個測試套件' },
@@ -259,6 +261,7 @@ function fakeAgentWorkflowCaseStudy(): AgentWorkflowCaseStudy {
   const gateNames = ['測試調查', '測試規格', '測試核准', '測試實作', '測試審查', '測試交付'];
   return {
     title: '測試工作流',
+    description: '測試工作流案例的摘要。',
     lede: '測試工作流的一句話。',
     gates: gateNames.map((name) => ({
       name,
@@ -286,6 +289,7 @@ function fakeAgentWorkflowCaseStudy(): AgentWorkflowCaseStudy {
 function fakeCalendarCaseStudy(): CalendarCaseStudy {
   return {
     title: '測試案例研究',
+    description: '測試行事曆案例的摘要。',
     lede: '測試案例研究的一句話。',
     methodology: ['測試步驟甲', '測試步驟乙'],
     stages: [

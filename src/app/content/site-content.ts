@@ -19,10 +19,12 @@ export const siteContent: SiteContent = {
     title: 'Angular 前端工程師',
     positioning: (careerYears) =>
       `${careerYears} 年企業應用的 Angular 開發經驗，專注效能與可維護性，也把團隊的重複工作變成自動化流程。`,
+    description:
+      'Angular 前端工程師的履歷：每項成果都標出優化前後的數字，並交代怎麼量的；附三篇案例研究與可操作的 Demo。',
     email: 'b10756052@gmail.com',
     githubUsername: 'b10756052',
     portrait: { src: 'portrait.jpg', alt: '大頭照' },
-    // 只印在列印版抬頭；GitHub Pages 的預設網址，和 angular.json 的 baseHref 對應。
+    // 列印版抬頭與連結預覽的絕對網址都用它；GitHub Pages 的預設網址，和 angular.json 的 baseHref 對應。
     siteUrl: 'https://b10756052.github.io/resume-website/',
   },
   experiences: [
@@ -337,6 +339,8 @@ export const siteContent: SiteContent = {
   // 示意程式碼是自己重寫的通用範例，不是公司的程式碼。
   calendarCaseStudy: {
     title: '行事曆效能優化',
+    description:
+      '行事曆初始載入從 15 秒降到 0.5 秒：先量測、找出逼瀏覽器重算版面的元件，再把問題分成可控與不可控分別處理。附可操作的前後對照 Demo。',
     lede: '找出「誰在逼瀏覽器重算版面」，再把問題分成可控與不可控，分別處理。',
     methodology: ['先量測', '找真正的瓶頸', '分可控與不可控', '權衡修法的風險'],
     stages: [
@@ -494,6 +498,8 @@ eventContent: (arg) => {
   // 規則只寫一句重點，細節留給示意片段，兩邊不重複。
   agentWorkflowCaseStudy: {
     title: 'AI Agent 前端開發流程',
+    description:
+      '把 AI Agent 開發 Story、功能與 Bug 的過程，變成有核准關卡、可驗證、可追溯的六道關卡流程，規則在實際使用中持續補強。',
     lede: '把 Agent 開發 Story、功能與 Bug 的過程，變成有核准關卡、可驗證、可追溯的流程；許多規則是實際使用時碰到問題後才補上的。',
     gates: [
       {
@@ -651,6 +657,8 @@ eventContent: (arg) => {
   // 套件依發佈規則命名、不寫內部名稱，示意 YAML 自己重寫成通用範例。發佈 CI 是專案既有的，不算在本人的成果裡。
   releasePipelineCaseStudy: {
     title: '共用套件發版與 hotfix 自動化',
+    description:
+      '共用套件的例行發版與 hotfix 改成按一下就在背景跑完，每次省下約 60 分鐘人工；發佈範圍寫成規則，依相依關係排 stage。',
     ledes: [
       '例行發版：原本每個衝刺要全程手動處理約 60 分鐘，現在按一下就在背景跑完。',
       'hotfix：修正放進分支後按一下，每次也能省下約 60 分鐘。',

@@ -29,6 +29,8 @@ export interface SiteContent {
  */
 export interface ReleasePipelineCaseStudy {
   readonly title: string;
+  /** 連結預覽的摘要（meta description、og:description）。 */
+  readonly description: string;
   /** 抬頭的結論，每條 pipeline 一段；陣列順序就是顯示順序。 */
   readonly ledes: readonly string[];
   /** 抬頭的規模數字，陣列順序就是顯示順序。 */
@@ -150,6 +152,8 @@ export interface JudgementPoint {
  */
 export interface AgentWorkflowCaseStudy {
   readonly title: string;
+  /** 連結預覽的摘要（meta description、og:description）。 */
+  readonly description: string;
   /** 一句話結論，放在標題下方。 */
   readonly lede: string;
   /** 陣列順序就是流程順序（調查 → 規格 → 核准 → 實作 → 審查 → 交付）；抬頭列名稱當概覽，下方逐一展開。 */
@@ -200,6 +204,8 @@ export interface RuleOrigin {
  */
 export interface CalendarCaseStudy {
   readonly title: string;
+  /** 連結預覽的摘要（meta description、og:description）。 */
+  readonly description: string;
   /** 一句話結論，放在標題下方。 */
   readonly lede: string;
   /** 方法論的步驟名稱，抬頭旁依序列出；細節由各階段展開。 */
@@ -395,11 +401,13 @@ export interface Profile {
    * 滿 12 個月算一年後帶進來。
    */
   readonly positioning: (careerYears: number) => string;
+  /** 主頁連結預覽的摘要（meta description、og:description）；不寫年資，免得預覽裡的數字過期。 */
+  readonly description: string;
   readonly email: string;
   readonly githubUsername: string;
   /** 未提供時頁面不顯示照片，也不留空框。 */
   readonly portrait?: Portrait;
-  /** 只給列印版抬頭使用（見 ticket 13）；未設定時列印版不顯示網址。 */
+  /** 列印版抬頭印出的網址，也是連結預覽 og:url、og:image 的絕對網址基準；未設定時兩者都不出現。 */
   readonly siteUrl?: string;
 }
 
