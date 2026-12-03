@@ -15,20 +15,25 @@
 - **CI/CD 自動化部署**：透過 GitHub Actions 自動執行 Lint、Test 與 Build，全部通過後才部署至 GitHub Pages。
 - **AI Agent 開發工作流**：以 Spec、Ticket、TDD 與 Code Review 串接開發流程，規則寫在 `CLAUDE.md`。
 
-## 從哪裡看起
+## 案例研究
+
+| 案例 | 展示內容 |
+| --- | --- |
+| 行事曆效能優化 | 大量事件渲染、效能瓶頸分析與優化前後的實際量測 |
+| Azure Pipelines 自動化 | 共用套件發版流程、版本檢查與 Hotfix 自動化 |
+| AI Agent 開發工作流 | 調查、規格、核准、實作、審查、交付六道關卡，含人工核准與雙 Agent 審查 |
+
+## 工程文件
 
 | 想了解的內容 | 對應檔案 |
 | --- | --- |
-| 行事曆效能優化與前後對照 Demo | `src/app/case-studies/calendar-performance/` |
-| Azure Pipelines 共用套件發版與 Hotfix 自動化 | `src/app/case-studies/release-pipeline/` |
-| AI Agent 前端開發流程 | `src/app/case-studies/agent-workflow/` |
 | 設計系統與架構決策 | `DESIGN.md`、`docs/adr/` |
-| AI Agent 實作規範 | `CLAUDE.md`、`CODING_STANDARDS.md`、`docs/agents/` |
-| CI/CD 自動化部署 | `.github/workflows/` |
+| 程式碼規範與 Agent 工作流程 | `CLAUDE.md`、`CODING_STANDARDS.md`、`docs/agents/` |
+| CI/CD 自動化設定 | `.github/workflows/` |
 
 ## 專案內容說明
 
-網站文案由私有素材草稿整理並經過去識別化處理，不包含公司內部系統、套件或專案名稱。
+工作案例以可公開的職責與成果重新整理；涉及內部細節的流程與程式碼，均使用通用名稱及重新撰寫的示意範例呈現。
 
 ## 本機開發
 
