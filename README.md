@@ -10,10 +10,10 @@
 
 ## 技術重點
 
-- **Angular 22 SSG**：建置時預先產生各頁面的 HTML，包含 SEO 與社群分享所需的 Meta 標籤。
-- **Signals 與 Zoneless**：使用 OnPush 與 Signals 管理畫面狀態，降低不必要的變更偵測。
-- **CI/CD 自動化部署**：透過 GitHub Actions 自動執行 Lint、Test 與 Build，全部通過後才部署至 GitHub Pages。
-- **AI Agent 開發工作流**：以 Spec、Ticket、TDD 與 Code Review 串接開發流程，規則寫在 `CLAUDE.md`。
+- **Angular 22 SSG**：使用 Static Site Generation，在建置時預先產生首頁、案例研究頁與 404 頁的 HTML，讓頁面內容與 SEO、社群分享的 Meta 標籤能直接出現在初始 HTML 中。
+- **Signals 與 Zoneless**：使用 Signals 管理畫面狀態，搭配 OnPush 與 Zoneless 變更偵測機制，明確控制畫面更新時機。
+- **CI/CD 自動化部署**：使用 GitHub Actions 執行 Lint、Test 與 Build，檢查全部通過後才部署至 GitHub Pages。
+- **AI Agent 開發工作流**：以 Spec、Ticket、TDD 與 Code Review 建立開發流程，並將規範整理成可重複使用的 Agent 工作指引。
 
 ## 案例研究
 
