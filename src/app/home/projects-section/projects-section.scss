@@ -70,3 +70,8 @@ h3 {
     display: none;
   }
 }
+
+/* 同一張卡有兩個連結時（實際效果＋原始碼），中間留間距。 */
+.source + .source {
+  margin-left: var(--space-md);
+}

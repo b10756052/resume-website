@@ -12,6 +12,13 @@ function viewSourceLink(root: HTMLElement): HTMLAnchorElement | null {
   );
 }
 
+function viewDemoLink(root: HTMLElement): HTMLAnchorElement | null {
+  return (
+    Array.from(root.querySelectorAll('a')).find((link) => link.textContent?.includes('Demo')) ??
+    null
+  );
+}
+
 describe('主頁路由：作品', () => {
   it('依資料順序列出每個作品的標題與說明，數量和資料一致', async () => {
     const page = await openRoute('/', fakeSiteContent());
@@ -55,6 +62,29 @@ describe('主頁路由：作品', () => {
     const page = await openRoute('/', fakeSiteContent());
 
     expect(page.textContent).not.toContain('看原始碼');
+  });
+
+  it('作品填了實際效果網址時，卡片上有在新分頁開啟的「Demo」連結', async () => {
+    const content = fakeSiteContent();
+    const [first, second] = content.projects;
+    const page = await openRoute('/', {
+      ...content,
+      projects: [{ ...first, demoUrl: 'https://example.com/demo' }, second],
+    });
+
+    const [withDemo, withoutDemo] = projectCards(page);
+    const link = viewDemoLink(withDemo);
+    expect(link?.getAttribute('href')).toBe('https://example.com/demo');
+    expect(link?.target).toBe('_blank');
+    expect(link?.rel).toBe('noopener noreferrer');
+    expect(link?.getAttribute('aria-label')).toBe('Demo（在新分頁開啟）');
+    expect(viewDemoLink(withoutDemo)).toBeNull();
+  });
+
+  it('作品都沒填實際效果網址時，作品卡上沒有「Demo」連結', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(projectCards(page).every((card) => viewDemoLink(card) === null)).toBe(true);
   });
 
   it('沒有作品時不出現空卡片，也不留空的作品區塊', async () => {

@@ -389,6 +389,8 @@ export interface Project {
   readonly description: string;
   /** 原始碼網址（例如 GitHub repo）；未填時卡片不顯示「看原始碼」連結。repo 公開後才填，避免出現壞連結。 */
   readonly sourceUrl?: string;
+  /** 線上實際可用的網址（例如部署好的 Demo）；未填時卡片不顯示「Demo」連結。 */
+  readonly demoUrl?: string;
 }
 
 /** 抬頭與列印版抬頭使用的基本資料。刻意不含地點與求職條件。 */

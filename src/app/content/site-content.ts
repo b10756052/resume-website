@@ -181,6 +181,13 @@ export const siteContent: SiteContent = {
         '用 Angular 與 Signals 開發、和 AI Agent 協作完成的履歷網站。實踐 harness engineering：定義開發規則與程式規範、用 skills 驅動從規格到 code review 的開發流程、寫腳本讓 Agent 自己驗證畫面，再把每次碰到的問題回寫成規則。',
       sourceUrl: 'https://github.com/b10756052/resume-website',
     },
+    {
+      // repo 仍為私有，公開後再補 sourceUrl。
+      title: '要吃什麼啦',
+      description:
+        '2–20 人一起投票決定吃什麼的即時 Web App：用 Angular 與 Signals 做滑卡投票、NestJS + Socket.IO 即時同步成員與票數，用 Google Places 找附近營業中的餐廳，依淨分選出結果並一鍵開 Google Maps。',
+      demoUrl: 'https://what-to-eat-stwl.onrender.com',
+    },
   ],
   // 只列實際用過的技術。
   skills: {
