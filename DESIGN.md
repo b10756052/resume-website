@@ -39,9 +39,9 @@ glass:
   hero-shadow: '0 18px 40px rgba(120, 60, 20, 0.12)'
 typography:
   display:
-    fontFamily: 'Inter, Noto Sans TC, system-ui, sans-serif'
-    fontSize: 'clamp(48px, 5.5vw, 72px)'
-    fontWeight: 700
+    fontFamily: 'Noto Serif TC, serif'
+    fontSize: 'clamp(44px, 5.06vw, 66px)'
+    fontWeight: 900
     lineHeight: 1.05
   headline:
     fontFamily: 'Inter, Noto Sans TC, system-ui, sans-serif'
@@ -179,7 +179,7 @@ components:
 
 ### Hierarchy
 
-- **Display**（700，clamp(48px, 5.5vw, 72px)，1.05）：只有抬頭的姓名。姓名是深褐字加蜂蜜色螢光筆塊（螢光筆佔字身 58%–92% 的高度），英文名字級 0.42em，桌機在中文名右邊、下移 0.1em，手機與紙上在下方（見 Layout 抬頭）。手機（<768px）姓名改為 15vw（最大 64px），並以文字欄寬保證三個字排成一行；平板直放（768～860px）沿用桌機排法，姓名 clamp(48px, 7vw, 64px)。
+- **Display**（Noto Serif TC 900，clamp(44px, 5.06vw, 66px)，1.05）：只有抬頭的姓名。姓名是深褐的粗襯線字，底下壓一條蜂蜜色細底線（佔字身 72%–94% 的高度，只蓋住字的下緣，左右各多 4px），英文名維持無襯線、字級 0.34em、600、內文深棕，桌機在中文名右邊、下移 0.1em，手機與紙上在下方（見 Layout 抬頭）；職稱字重 500。手機（<768px）姓名取 15vw（最大 64px）與「文字欄放得下三個字」的較小值，再乘 0.92；平板直放（768～860px）沿用桌機排法，姓名 clamp(44px, 6.44vw, 59px)。紙上 22pt、不印底線。
 - **Headline**（700，clamp(30px, 4vw, 42px)，1.2）：公司名稱與區塊大標。
 - **Title**（700，21px，1.4）：成果卡、作品卡的標題；成長歷程階段標題 22px。
 - **Number**（Noto Serif TC 700，40px，1；手機 34px）：案例研究頁數字牌上優化後的數字，單位 16px 無襯線。成果式標題句尾的結果也用 Noto Serif TC、深赭。
