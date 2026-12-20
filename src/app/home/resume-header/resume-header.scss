@@ -35,7 +35,9 @@
     container-type: inline-size;
     --photo-width: clamp(72px, 26vw, 190px);
     --column-gap: clamp(28px, 10vw, 56px);
-    --name-size: calc(min(15vw, 64px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3) * 0.92);
+    --name-size: calc(
+      min(15vw, 64px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3) * 0.92
+    );
 
     grid-template-columns: minmax(0, 1fr);
     gap: 0 var(--column-gap);
