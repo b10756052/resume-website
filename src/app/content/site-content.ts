@@ -20,7 +20,7 @@ export const siteContent: SiteContent = {
     positioning: (careerYears) =>
       `${careerYears} 年企業應用的 Angular 開發經驗，專注效能與可維護性，也把團隊的重複工作變成自動化流程。`,
     description:
-      'Angular 前端工程師的履歷：每項成果都標出優化前後的數字，並交代怎麼量的；附三篇案例研究與可操作的 Demo。',
+      'Angular 前端工程師的履歷。每項成果都有優化前後的數字和量測方式，另外附三篇案例研究和可以操作的 Demo。',
     email: 'b10756052@gmail.com',
     githubUsername: 'b10756052',
     portrait: { src: 'portrait.jpg', alt: '大頭照' },
@@ -42,10 +42,10 @@ export const siteContent: SiteContent = {
           title: '行事曆效能優化與重構',
           headline: { text: '兩千多筆行程的行事曆，打開從 15 秒變成', emphasis: '0.5 秒' },
           summary:
-            '找出共用元件在每次變更偵測都逼瀏覽器重算版面的瓶頸並優化；再用 OnPush 搭配 Signals，讓點月曆日期格子後的反應時間從 1.75 秒縮到 240 毫秒。',
+            '找出共用元件在每次變更偵測都逼瀏覽器重算版面的瓶頸並優化。接著用 OnPush 搭配 Signals，讓點月曆日期格子後的反應時間從 1.75 秒縮到 240 毫秒。',
           label: 'perf(calendar)',
           howItWasDone:
-            '把共用文字截斷元件讀取尺寸的判斷，移出變更偵測路徑；FullCalendar 內部的版面重算擋不掉，改用官方的 eventContent callback 降低每次的成本。之後再重構頁面與小月曆的 effect，釐清觸發時機與職責。',
+            '把共用文字截斷元件讀取尺寸的判斷，移出變更偵測路徑。FullCalendar 內部的版面重算擋不掉，就改用官方的 eventContent callback，降低每次的成本。之後再重構頁面與小月曆的 effect，釐清觸發時機與職責。',
           caseStudy: { path: CaseStudyPath.CalendarPerformance, label: '案例研究：15 秒花在哪裡' },
           metrics: [
             {
@@ -78,7 +78,7 @@ export const siteContent: SiteContent = {
           label: 'ci(pipeline)',
           caseStudy: { path: CaseStudyPath.ReleasePipeline, label: '案例研究：看兩條流程' },
           howItWasDone:
-            '例行發版：沒有相依的套件同時建置。5 個套件各要約 10 分鐘，依序跑要將近 50 分鐘，現在 pipeline 在背景約 30 分鐘跑完，不需要人盯著。\nhotfix：各分支先同時檢查能不能建置，全部通過才依序發佈；如果分支的版號比已發佈的還舊就擋下，避免發出少了前一個修正的版本。',
+            '例行發版：沒有相依的套件同時建置。5 個套件各要約 10 分鐘，依序跑要將近 50 分鐘，現在 pipeline 在背景約 30 分鐘跑完，不需要人盯著。\nhotfix：各分支先同時檢查能不能建置，全部通過才依序發佈。如果分支的版號比已發佈的還舊就擋下，避免發出少了前一個修正的版本。',
           metrics: [
             {
               label: '發版人工時間',
@@ -103,7 +103,7 @@ export const siteContent: SiteContent = {
             '重寫打包邏輯，改用 watch 增量建置加自動壓縮，不用每次整包重建。修一個 bug 常要來回改好幾輪，省下的時間跟著輪數累加。列入團隊 OKR 成果。',
           label: 'perf(build)',
           howItWasDone:
-            '原本的腳本每次都刪掉建置結果、從頭完整建置再壓縮。改成兩個終端分工：一個用 Angular 的 watch 模式增量建置，只重建有變的部分；另一個監看建置結果，有更新就自動壓縮並印出提示。',
+            '原本的腳本每次都刪掉建置結果、從頭完整建置再壓縮。改成兩個終端分工：一個用 Angular 的 watch 模式增量建置，只重建有變的部分，另一個監看建置結果，有更新就自動壓縮並印出提示。',
           metrics: [
             {
               label: '改碼後建置',
@@ -125,11 +125,11 @@ export const siteContent: SiteContent = {
           title: 'AI Agent 前端開發流程',
           headline: { text: '把 Story 到交付拆成六道關卡，讓 Agent 一關一關走' },
           summary:
-            '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 的 skill。過去需求靠人工描述給 Agent，現在用 Azure DevOps MCP 直接讀取 Story 與 API 文件；Agent 先產出規格與實作計畫，經人核准才改程式碼。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
+            '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 的 skill。過去需求靠人工描述給 Agent，現在用 Azure DevOps MCP 直接讀取 Story 與 API 文件。Agent 先產出規格與實作計畫，經人核准才改程式碼。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
           label: 'feat(agent)',
           caseStudy: { path: CaseStudyPath.AgentWorkflow, label: '案例研究：看設計導覽' },
           howItWasDone:
-            '把流程拆成調查、規格、核准、實作、審查、交付六道關卡，每道都有明確的完成條件；規格經人確認才動程式，交付前再由兩個審查 Agent 分別對照程式規範與需求。規則在實際使用中持續補強，六道關卡與實際案例整理在案例研究。',
+            '把流程拆成調查、規格、核准、實作、審查、交付六道關卡，每道都有明確的完成條件。規格經人確認才動程式，交付前再由兩個審查 Agent 分別對照程式規範與需求。規則在實際使用中持續補強，六道關卡與實際案例整理在案例研究。',
         },
         {
           kind: AchievementKind.Qualitative,
@@ -141,7 +141,7 @@ export const siteContent: SiteContent = {
             '表單欄位之間傳資料，原本分散在兩種 Subject、要繞過好幾層。我把它整合成一個共用的溝通層，欄位、layout 和之後新增的元件都只要接這一層。',
           label: 'refactor(form)',
           howItWasDone:
-            '在表單 dialog 的進入點用裝飾器注入這一層，封裝 Subject 的發送與接收；原本要跨好幾層傳遞的屬性和事件，也能直接放進這一層管理。',
+            '在表單 dialog 的進入點用裝飾器注入這一層，封裝 Subject 的發送與接收，原本要跨好幾層傳遞的屬性和事件，也能直接放進這一層管理。',
         },
         {
           kind: AchievementKind.Qualitative,
@@ -149,7 +149,7 @@ export const siteContent: SiteContent = {
           highlightRank: 6,
           title: '知識分享與團隊影響力',
           summary:
-            '負責新人教育訓練，為初階工程師做 Code Review 與開發協助。參加 WebConf Taiwan 2026 後，把 12 場議程整理成結構化筆記分享給團隊；也把本機開發環境的設定寫成團隊文件。',
+            '負責新人教育訓練，為初階工程師做 Code Review 與開發協助。參加 WebConf Taiwan 2026 後，把 12 場議程整理成結構化筆記分享給團隊，也把本機開發環境的設定寫成團隊文件。',
           label: 'docs(team)',
           talks: [
             { title: 'AI 開發 skill 分享', venue: '團隊分享', date: '2026 Q4' },
@@ -172,7 +172,7 @@ export const siteContent: SiteContent = {
           highlightRank: 7,
           title: '往後端延伸',
           summary:
-            '開始參與 C# 後端議題，修改既有商業邏輯並排查問題；並從後端的角度整理出更方便的本機串接方式，寫成文件分享給前端夥伴。',
+            '開始參與 C# 後端議題，修改既有商業邏輯並排查問題，也從後端的角度整理出更方便的本機串接方式，寫成文件分享給前端夥伴。',
           label: 'feat(backend)',
         },
       ],
@@ -263,7 +263,7 @@ export const siteContent: SiteContent = {
       years: '2025',
       title: '從完成任務到承擔責任',
       story:
-        '開始負責相對複雜的流程與表單起單功能；也開始從被指導的角色轉為協助夥伴，負責新人教育訓練，並把關鍵機制寫成文件，降低團隊的交接成本。',
+        '開始負責相對複雜的流程與表單起單功能。也開始從被指導的角色轉為協助夥伴，負責新人教育訓練，並把關鍵機制寫成文件，降低團隊的交接成本。',
       milestones: [
         {
           kind: MilestoneKind.Qualitative,
@@ -289,7 +289,7 @@ export const siteContent: SiteContent = {
       years: '2026',
       title: '從穩定交付到創造長期價值',
       story:
-        '日常功能已能穩定交付後，我開始主動找出專案的核心痛點，不再只做被指派的需求；協助新人與初階工程師也成了固定承擔的責任，透過 Code Review 與開發協助把經驗傳下去。',
+        '日常功能已能穩定交付後，我開始主動找出專案的核心痛點，不再只做被指派的需求。協助新人與初階工程師也成了固定承擔的責任，透過 Code Review 與開發協助把經驗傳下去。',
       // 2026 以月份呈現（衝刺約 3 週推算）。
       milestones: [
         {
@@ -326,17 +326,17 @@ export const siteContent: SiteContent = {
     {
       title: 'AI 協作有護欄',
       detail:
-        '交給 AI Agent 的開發，用規格、測試與核准關卡降低隨機性、確保正確；commit、push、deploy 由人決定。',
+        '交給 AI Agent 的開發，用規格、測試與核准關卡降低隨機性、確保正確。commit、push、deploy 由人決定。',
     },
     {
       title: '重複的事交給自動化',
       detail:
-        '例行發版與 hotfix、App 打包都改成按一下就跑完；不把時間耗在重複的手動步驟上，專心處理需要判斷的工作，產出效率也跟著提升。',
+        '例行發版與 hotfix、App 打包都改成按一下就跑完。不把時間耗在重複的手動步驟上，專心處理需要判斷的工作，產出效率也跟著提升。',
     },
     {
       title: '對程式碼龜毛',
       detail:
-        '在意可讀性、職責清楚與低耦合：一個方法只做一件事，不為了抽象而抽象，改共用程式維持向下相容；Code Review 時具體指出，也把這套標準寫進 Agent 的關卡，讓 AI 的產出一樣守規矩。',
+        '在意可讀性、職責清楚與低耦合：一個方法只做一件事，不為了抽象而抽象，改共用程式維持向下相容。Code Review 時具體指出，也把這套標準寫進 Agent 的關卡，讓 AI 的產出一樣守規矩。',
     },
     {
       title: '持續吸收新知',
@@ -367,7 +367,7 @@ export const siteContent: SiteContent = {
         },
         rootCause: {
           paragraphs: [
-            '共用的文字截斷元件，把「要不要顯示 tooltip」寫成 template 上的方法，每次執行都讀取元素尺寸。初始載入時每筆行程都要算一次，之後每一輪變更偵測再全部重算，2,100 筆加起來就卡住了。這個元件以前只用在一頁 15～45 筆的列表，所以問題一直沒浮現。',
+            '共用的文字截斷元件，把「要不要顯示 tooltip」寫成 template 上的方法，每次執行都讀取元素尺寸。初始載入時每筆行程都要算一次，之後每一輪變更偵測再全部重算，兩千多筆加起來就卡住了。這個元件以前只用在一頁 15～45 筆的列表，所以問題一直沒浮現。',
           ],
           diagram: {
             title: '強制 reflow 是怎麼發生的',
@@ -434,6 +434,8 @@ checkTruncation(element: HTMLElement): void {
                 code: `eventContent: (arg) => {
   const chip = this.viewContainer.createComponent(EventChip);
   chip.setInput('event', arg.event);
+  // 節點直接交給套件，要先把內容畫好
+  chip.changeDetectorRef.detectChanges();
   return { domNodes: [chip.location.nativeElement] };
 },`,
               },
@@ -442,7 +444,7 @@ checkTruncation(element: HTMLElement): void {
           {
             title: '閒置元件池',
             scope: FixScope.Controllable,
-            text: '建立行程元件很花時間 → 先重用閒置的元件，不用每次透過 ViewContainerRef 新建；再次載入時再省下 400 多毫秒。',
+            text: '建立行程元件很花時間，所以先重用閒置的元件，不用每次透過 ViewContainerRef 新建。再次載入時再省下 400 多毫秒。',
             codeSamples: [
               {
                 caption: 'Before：每次進入 callback 都新建元件',
@@ -483,12 +485,12 @@ eventContent: (arg) => {
           {
             title: 'OnPush 搭配 Signals',
             scope: FixScope.Controllable,
-            text: '變更偵測太多 → 有主動通知（例如 signal 改變）時才檢查元件。',
+            text: '變更偵測跑太多次，所以改成有主動通知（例如 signal 改變）時才檢查元件。',
           },
           {
             title: '不重複設定行事曆選項',
             scope: FixScope.Controllable,
-            text: '重設選項會讓套件重新渲染 → 只在需要時才設定。',
+            text: '重設選項會讓套件重新渲染，所以只在需要時才設定。',
           },
         ],
       },
@@ -516,7 +518,7 @@ eventContent: (arg) => {
     title: 'AI Agent 前端開發流程',
     description:
       '把 AI Agent 開發 Story、功能與 Bug 的過程，變成有核准關卡、可驗證、可追溯的六道關卡流程，規則在實際使用中持續補強。',
-    lede: '把 Agent 開發 Story、功能與 Bug 的過程，變成有核准關卡、可驗證、可追溯的流程；許多規則是實際使用時碰到問題後才補上的。',
+    lede: '把 Agent 開發 Story、功能與 Bug 的過程，變成有核准關卡、可驗證、可追溯的流程。很多規則是實際使用時碰到問題才補上的。',
     gates: [
       {
         name: '調查',
@@ -535,7 +537,7 @@ eventContent: (arg) => {
       },
       {
         name: '規格',
-        rule: '使用者確認的是需求加做法，不只是效果；涉及 UI 時寫出版面結構樹與設計稿細節清單，圖看不清就直說，向使用者索取。',
+        rule: '使用者確認的是需求加做法，不只是效果。涉及 UI 時寫出版面結構樹與設計稿細節清單，圖看不清楚就直接向使用者要。',
         failurePrevented: '實作結果和期望有出入，交付後還要回頭改。',
         snippet: {
           caption: '規格共識摘要（固定標題，沒有內容也寫「無」）',
@@ -554,8 +556,8 @@ eventContent: (arg) => {
       },
       {
         name: '核准',
-        rule: '明定每個階段能不能改程式碼，「方向正確」不算核准；小任務可以選擇計畫產出後直接實作，只省掉等待，計畫照寫。',
-        failurePrevented: 'Agent 還沒取得共識就先改程式碼；小任務也得多等一輪計畫核准。',
+        rule: '明定每個階段能不能改程式碼，「方向正確」不算核准。小任務可以選擇計畫產出後直接實作，只是省掉等待，計畫還是照寫。',
+        failurePrevented: 'Agent 還沒取得共識就先改程式碼。小任務也得多等一輪計畫核准。',
         snippet: {
           caption: '各階段能不能改程式碼',
           code: `## 核准關卡
@@ -573,7 +575,7 @@ eventContent: (arg) => {
       },
       {
         name: '實作',
-        rule: '動手前讀完規範全文，並把「必讀」段寫進 session 記錄，context 壓縮後第一件事是重讀；安裝套件、commit、push 都要另外授權。',
+        rule: '動手前讀完規範全文，並把「必讀」段寫進 session 記錄，context 壓縮後第一件事是重讀。安裝套件、commit、push 都要另外授權。',
         failurePrevented: '長對話的 context 壓縮後，Agent 忘了規範。',
         snippet: {
           caption: 'session 記錄的「必讀」段',
@@ -586,7 +588,7 @@ eventContent: (arg) => {
       },
       {
         name: '審查',
-        rule: '自查 13 項後，同時啟動 Standards／Spec 兩個唯讀審查 subagent；審查發現要由主 agent 對照程式碼核實才採納。',
+        rule: '自查 13 項後，同時啟動 Standards／Spec 兩個唯讀審查 subagent。審查找到的問題，要由主 agent 對照程式碼確認後才採納。',
         failurePrevented: '自己改、自己驗，盲點抓不到。',
         snippet: {
           caption: '交付前審查的順序',
@@ -601,9 +603,9 @@ eventContent: (arg) => {
       },
       {
         name: '交付',
-        rule: '畫面驗證要不要做、用 mock 還是實際環境，在規格確認時就問；只用內建瀏覽器、不猜頁面；交付報告只寫實際驗證過的項目。',
+        rule: '畫面驗證要不要做、用 mock 還是實際環境，在規格確認時就先問。只用內建瀏覽器，不猜頁面。交付報告只寫實際驗證過的項目。',
         failurePrevented:
-          'Agent 自己決定要不要開瀏覽器驗證；不確定該到哪個頁面、哪個設定時自己猜，例如把設定檔裡的某個開關誤認為環境設定。',
+          'Agent 自己決定要不要開瀏覽器驗證。不確定該到哪個頁面、哪個設定時就自己猜，例如把設定檔裡的某個開關誤認為環境設定。',
         snippet: {
           caption: '畫面驗證題：先查操作路徑會不會寫入資料',
           code: `## 畫面驗證（規格確認輪一起問）
@@ -652,7 +654,7 @@ eventContent: (arg) => {
       },
       {
         failure: '實作結果和期望有出入，交付後還要回頭改',
-        rule: '規格寫出版面結構樹與設計稿細節清單；圖看不清就直說，向使用者索取',
+        rule: '規格寫出版面結構樹與設計稿細節清單，圖看不清楚就直接向使用者要',
       },
       {
         failure: '只需要一小段規範，卻得讀整份 reference',
@@ -674,7 +676,7 @@ eventContent: (arg) => {
   releasePipelineCaseStudy: {
     title: '共用套件發版與 hotfix 自動化',
     description:
-      '共用套件的例行發版與 hotfix 改成按一下就在背景跑完，每次省下約 60 分鐘人工；發佈範圍寫成規則，依相依關係排 stage。',
+      '共用套件的例行發版與 hotfix 改成按一下就在背景跑完，每次省下約 60 分鐘人工。發佈範圍寫成規則，依相依關係排 stage。',
     ledes: [
       '例行發版：原本每個衝刺要全程手動處理約 60 分鐘，現在按一下就在背景跑完。',
       'hotfix：修正放進分支後按一下，每次也能省下約 60 分鐘。',
@@ -741,15 +743,15 @@ eventContent: (arg) => {
         practices: [
           {
             title: '發佈正式版前先建置驗證',
-            text: '正式版發出去就收不回、版號也用掉了，所以先對齊遠端最新的 commit 建置，過了才推 tag；哪個套件不過，只有它不發。',
+            text: '正式版發出去就收不回、版號也用掉了，所以先對齊遠端最新的 commit 建置，過了才推 tag。哪個套件沒過，就只有它不發。',
           },
           {
             title: '發佈範圍寫成規則',
-            text: '有改動才發佈的套件，先查套件庫：有開發中的 build 版、還沒發過正式版才發；後面每一步只處理這次真的有發佈的套件。',
+            text: '有改動才發佈的套件，先查套件庫：有開發中的 build 版、還沒發過正式版才發。後面每一步只處理這次真的有發佈的套件。',
           },
           {
             title: '依相依關係排 stage',
-            text: '沒有相依的同時跑，5 個套件各約 10 分鐘的建置不用依序等近 50 分鐘；有先後的用 stage 依賴排，版號、build ID 用輸出變數往後傳。',
+            text: '沒有相依的同時跑，5 個套件各約 10 分鐘的建置不用依序等近 50 分鐘。有先後順序的用 stage 依賴排，版號、build ID 用輸出變數往後傳。',
             codeSamples: [
               {
                 caption: '沒有相依的 stage 同時跑，匯流處列出全部前置 stage',
@@ -771,7 +773,7 @@ eventContent: (arg) => {
           },
           {
             title: '準確等到自己觸發的發佈 CI',
-            text: '推 tag 後反查它觸發的 build，交給環境檢查等待，這約 10 分鐘不佔用 agent；放行後再逐一確認每個都成功。hotfix 也共用這段。',
+            text: '推 tag 後反查它觸發的 build，交給環境檢查等待，這約 10 分鐘不佔用 agent，放行後再逐一確認每個都成功。hotfix 也共用這段。',
             codeSamples: [
               {
                 caption: '等待的 job 掛在環境上，環境的檢查等發佈 build 結束才放行',
@@ -846,7 +848,7 @@ eventContent: (arg) => {
         practices: [
           {
             title: '全部預檢通過才發佈',
-            text: '要發的分支同時建置、不推送任何東西；一個不過，全都不發。',
+            text: '要發的分支同時建置，先不推送任何東西。只要一個沒過，就全都不發。',
           },
           {
             title: '自動決定 patch 版號',
@@ -854,11 +856,11 @@ eventContent: (arg) => {
           },
           {
             title: '依序發佈，同一條版本線只發一次',
-            text: '後面的分支要讀前面發佈的版號，所以依序，前面失敗後面不跑；停在同一條版本線的分支只同步版號。',
+            text: '後面的分支要讀前面發佈的版號，所以依序跑，前面失敗後面就不跑。停在同一條版本線的分支只同步版號。',
           },
           {
             title: '只裝進同一條版本線的使用端',
-            text: '版本線對不上就不裝並警告，避免把使用端意外升到另一個次版號；已是新版就略過，失敗可以直接重試。',
+            text: '版本線對不上就不裝並警告，避免把使用端意外升到另一個次版號。已經是新版就略過，失敗可以直接重試。',
           },
           {
             title: '一條 pipeline 涵蓋 5 個套件、3 種起點',
@@ -899,11 +901,11 @@ jobs:
       points: [
         {
           title: '發佈前擋下',
-          text: 'hotfix 全有或全無，所有分支預檢通過才推送；例行發版以套件為單位，哪個建置不過只有它不發。',
+          text: 'hotfix 全有或全無，所有分支預檢通過才推送。例行發版以套件為單位，哪個建置沒過就只有它不發。',
         },
         {
           title: '從失敗的地方接著跑',
-          text: '只重跑失敗的 stage，前面做完的不重做；安裝會先比對使用端版本，已經裝好的直接略過。',
+          text: '只重跑失敗的 stage，前面做完的不重做。安裝前會先比對使用端版本，已經裝好的就直接略過。',
         },
         {
           title: '卡住可以人工接手',
