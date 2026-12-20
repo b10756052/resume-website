@@ -4,19 +4,22 @@
 // DESIGN.md Layout 的時間軌：工作經歷與成長歷程是同一種 rail。
 // 結構是「容器 > 列（.two）> 時間欄 + 內容」；節點與卡片底板的顏色由使用端在列上設定 --node。
 
-// 容器：左欄一條 2px 墨色直線。
+// 容器：左欄一條 3px 的 commit 線，由深褐漸淡到深赭；疊在玻璃卡片之上，任何寬度都看得到。
 @mixin track {
   position: relative;
+  isolation: isolate;
   padding-bottom: 12px;
 
   &::before {
     content: '';
     position: absolute;
+    z-index: 1;
     left: 7px;
     top: 0;
     bottom: 0;
-    width: 2px;
-    background: var(--press-ink);
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(var(--ink), var(--accent));
   }
 }
 
@@ -29,7 +32,7 @@
   }
 }
 
-// 時間欄：Label 字級的日期，左邊是 16px 方形節點（2px 墨框，填 --node）；圓形與三角形見下方。
+// 時間欄：Label 字級的日期，左邊是 16px 圓角方形節點（填 --node，外圍一圈暖白與柔和陰影，像線上的 commit）；圓形與三角形見下方。
 @mixin when {
   @include typography.label;
   position: relative;
@@ -39,6 +42,7 @@
   &::after {
     content: '';
     position: absolute;
+    z-index: 2;
     left: 0;
     top: 3px;
     width: 16px;
@@ -47,7 +51,10 @@
 
   &::before {
     background: var(--node);
-    border: 2px solid var(--press-ink);
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 3px var(--cream),
+      var(--soft-shadow);
   }
 }
 
@@ -67,11 +74,12 @@
   }
 }
 
-// 三角形節點，套在時間欄上。三角形沒辦法用 border 畫框：底層墨色三角當框，上層節點色三角內縮。
+// 三角形節點，套在時間欄上。三角形沒辦法用 border 畫框：底層暖白三角當外框，上層節點色三角內縮。
 @mixin triangle-node {
   &::before {
-    border: 0;
-    background: var(--press-ink);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--cream);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
 

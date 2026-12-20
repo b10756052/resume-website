@@ -10,45 +10,47 @@ svg {
   height: auto;
 }
 
-/* 紙片方塊：米白紙面、2px 墨線、0 模糊的硬陰影（DESIGN.md The Hard Shadow Only Rule）。 */
+/* 圖解方塊：暖白圓角方塊、細線，底下淡淡一層當陰影（DESIGN.md Glass）。 */
 .shadow {
-  fill: var(--press-ink);
+  fill: var(--line);
+  rx: 12px;
 }
 
 .box {
-  fill: var(--paper-cream);
-  stroke: var(--press-ink);
-  stroke-width: 2;
+  fill: var(--cream);
+  stroke: var(--line);
+  stroke-width: 1;
+  rx: 12px;
 }
 
 .node {
-  fill: var(--press-ink);
+  fill: var(--accent);
 }
 
-/* Bungee 只寫數字（DESIGN.md The Bungee Digits Only Rule）。 */
+/* 序號用粗體數字。 */
 .number {
   font-family: var(--font-number);
   font-size: 26px;
-  fill: var(--paper-cream);
+  fill: var(--cream);
   text-anchor: middle;
 }
 
 .title {
-  font-family: var(--font-serif);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 21px;
-  fill: var(--press-ink);
+  fill: var(--ink);
 }
 
 .detail {
   font-size: 15.5px;
-  fill: var(--faded-ink);
+  fill: var(--ink-soft);
 }
 
 .arrow,
 .loop {
   fill: none;
-  stroke: var(--press-ink);
+  stroke: var(--ink);
   stroke-width: 2.5;
 }
 
@@ -57,14 +59,14 @@ svg {
 }
 
 .head {
-  fill: var(--press-ink);
+  fill: var(--ink);
 }
 
 /* 中文直排沿著循環線，不用旋轉成側躺的字。 */
 .loop-label {
   font-weight: 700;
   font-size: 15px;
-  fill: var(--press-ink);
+  fill: var(--ink);
   writing-mode: vertical-rl;
   text-anchor: middle;
 }

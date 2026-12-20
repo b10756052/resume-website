@@ -7,12 +7,17 @@
 .rail {
   @include rail.track;
 
-  /* 時間軌的直線與節點都是底色，紙上預設不印底色，乾脆不畫，只留時間欄的文字。 */
+  /* 紙上也畫 commit 線：整段內容右移 4.5mm，線（0.6mm）在左邊的留白裡。
+     線與節點是底色，瀏覽器預設不印，所以只對它們開 print-color-adjust。 */
   @media print {
-    padding-bottom: 0;
+    padding: 0 0 0 4.5mm;
 
     &::before {
-      display: none;
+      left: 1.2mm;
+      width: 0.6mm;
+      border-radius: 0.3mm;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
   }
 }
@@ -22,9 +27,9 @@
   padding: 0;
 }
 
-/* --node 是節點與卡片底板的顏色；工作經歷起點維持墨色，成果列的顏色見下方 .achievement。 */
+/* --node 是時間軌節點的顏色；工作經歷起點維持墨色，成果列的顏色見下方 .achievement。 */
 .row {
-  --node: var(--press-ink);
+  --node: var(--ink);
   @include rail.row;
 
   @media print {
@@ -36,11 +41,22 @@
 .when {
   @include rail.when;
 
+  /* 紙上的節點畫在左邊留白的線上（2.6mm），日期文字維持靠時間欄左緣。 */
   @media print {
     padding-left: 0;
     font-size: 8pt;
 
-    &::before,
+    &::before {
+      left: -4.3mm;
+      top: 0.4mm;
+      width: 2.6mm;
+      height: 2.6mm;
+      border-radius: 0.6mm;
+      box-shadow: 0 0 0 0.5mm var(--cream);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
     &::after {
       display: none;
     }
@@ -50,7 +66,7 @@
     display: block;
     font-size: 12px;
     font-weight: 400;
-    color: var(--faded-ink);
+    color: var(--ink-soft);
 
     @media print {
       font-size: 7pt;
@@ -66,8 +82,10 @@
   }
 }
 
+/* 公司名：比一般區塊大標略大，往下滑時每段工作經歷的開頭一眼找得到。 */
 h2 {
   @include typography.headline;
+  font-size: clamp(34px, 4.4vw, 46px);
 
   @media print {
     font-size: 14pt;
@@ -87,7 +105,7 @@ h2 {
 .product {
   margin-top: 4px;
   font-size: 15px;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 
   @media print {
     margin-top: 0;
@@ -95,35 +113,63 @@ h2 {
   }
 }
 
-/* 成果卡：擺正的紙片卡加上 Pinned backdrop，左上墊一塊和節點同色的底板（DESIGN.md The Straight Paper Rule）。 */
+/* 成果卡：玻璃卡片（DESIGN.md 成果卡）。 */
 .card {
-  @include card.paper(
-    $shadow: (
-      4px 4px 0 var(--press-ink),
-      -7px -6px 0 var(--node),
-    )
-  );
+  @include card.paper;
 
   /* 紙上不加陰影與底板（DESIGN.md Layout 列印）；一張成果卡不切在兩頁。 */
   @media print {
-    border-width: 1px;
     padding: 2.5mm 3.5mm;
-    box-shadow: none;
     break-inside: avoid;
   }
 }
 
+/* 成果標題放大一級（23px，手機 21px），和下面的摘要拉開層次。 */
 h3 {
   @include typography.title;
+  font-size: 23px;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    font-size: 21px;
+  }
 
   @media print {
     font-size: 11pt;
   }
 }
 
+/* 成果式標題上方的專案名稱：小一號、淡一階；紙上換回成果卡的大標。 */
+.project {
+  margin-bottom: 6px;
+  color: var(--ink-meta);
+  font-size: 13px;
+  font-weight: 600;
+
+  @media print {
+    margin: 0;
+    color: var(--ink);
+    font-size: 11pt;
+    font-weight: 700;
+  }
+}
+
+/* 成果式標題句尾的結果用強調色襯線字；紙上只印專案名稱。 */
+.headline {
+  .emphasis {
+    color: var(--accent);
+    font-family: var(--font-serif-number);
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
 .summary {
   margin-top: var(--space-xs);
   max-width: 40em;
+  /* 摘要用內文色（比標題淡一階），標題才跳得出來。 */
+  color: var(--ink-body);
 
   @media print {
     margin-top: 0.5mm;
@@ -131,24 +177,11 @@ h3 {
   }
 }
 
-/* 標題與摘要在上；只有一個數字時，標價籤放在摘要右邊，兩個以上時在摘要下方橫排（DESIGN.md 成果卡）。 */
+/* 標題與摘要在上，數字牌一律排在摘要下方。 */
 .deal {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-
-  &:has(.price-tag:only-child) {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 28px;
-  }
-
-  @media (max-width: breakpoints.$mobile-max) {
-    &:has(.price-tag:only-child) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-    }
-  }
 
   /* 紙上的標價籤是單行紅框，一律排在摘要下方。 */
   @media print {
@@ -156,24 +189,26 @@ h3 {
   }
 }
 
+/* 數字牌列只在紙上出現（畫面上的數字在成果式標題與「怎麼做到的」量測表裡）：一行的深赭細框，排在摘要下方。 */
 .price-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 22px;
-  margin-top: 4px;
+  @media screen {
+    display: none;
+  }
 
   @media print {
+    display: flex;
+    flex-wrap: wrap;
     gap: 1.5mm 3mm;
     margin-top: 1.5mm;
   }
 }
 
-/* 展開列（怎麼做到的、案例研究）：第一列以 2px 墨色虛線和卡片內容隔開，列與列之間是牛皮紙細線。 */
+/* 展開列（怎麼做到的、案例研究）：和卡片內容、列與列之間都以細線隔開。 */
 .disclosure {
   margin-top: 16px;
-  border-top: 2px dashed var(--press-ink);
+  border-top: 1px solid var(--line);
 
-  /* 紙上沒有展開列，上方留一條細虛線。 */
+  /* 紙上沒有展開列，上方留一條細線。 */
   @media print {
     margin-top: 2mm;
     padding-top: 1.5mm;
@@ -183,7 +218,7 @@ h3 {
 
 .disclosure + .disclosure {
   margin-top: 0;
-  border-top: 1px solid var(--kraft-rule);
+  border-top: 1px solid var(--line);
 }
 
 /* 通往案例研究的一列：列首是紅色三角箭頭，右端「→」（DESIGN.md 成果展開列、The Red Means Result Rule）。 */
@@ -200,7 +235,7 @@ h3 {
     content: '';
     flex: none;
     margin: 0 2px;
-    border-left: 12px solid var(--result-red);
+    border-left: 12px solid var(--accent);
     border-block: 8px solid transparent;
   }
 
@@ -225,7 +260,7 @@ h3 {
   list-style: none;
   padding: 0;
   margin-top: 12px;
-  border-top: 2px dashed var(--press-ink);
+  border-top: 1px solid var(--line);
 
   @media print {
     margin-top: 2mm;
@@ -238,7 +273,7 @@ h3 {
     justify-content: space-between;
     gap: 16px;
     padding: 9px 0;
-    border-bottom: 1px solid var(--kraft-rule);
+    border-bottom: 1px solid var(--line);
 
     &:last-child {
       border-bottom: 0;
@@ -259,7 +294,7 @@ h3 {
   small {
     @include typography.label;
     flex: none;
-    color: var(--faded-ink);
+    color: var(--ink-soft);
 
     @media (max-width: breakpoints.$mobile-max) {
       flex: initial;
@@ -272,13 +307,14 @@ h3 {
   }
 }
 
-/* 成果依位置輪替：節點顏色鈷藍→芥末→橄欖→梅紫，形狀方→圓→三角。 */
+/* 成果依位置輪替：節點顏色深赭→蜂蜜→苔綠→梅紫，形狀方→圓→三角。 */
 .achievement {
   /*
    * 紙上的成果不印時間欄，佔滿整寬排在公司底下；
    * 網站的時間欄是 commit 風格標籤，紙上沒有成長歷程可以對照，印了也讀不懂。
    */
   @media print {
+    position: relative;
     display: block;
     padding-top: 2.5mm;
   }
@@ -289,27 +325,59 @@ h3 {
     }
   }
 
-  /* 單欄時標籤在卡片正上方，卡片左上的底板會頂到標籤，多留一點距離。 */
+  /* 紙上沒有時間欄，節點改畫在成果卡左邊的線上，顏色與形狀照網站輪替。 */
+  &::before {
+    @media print {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      left: -4.3mm;
+      top: 4.6mm;
+      width: 2.6mm;
+      height: 2.6mm;
+      border-radius: 0.6mm;
+      background: var(--node);
+      box-shadow: 0 0 0 0.5mm var(--cream);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  &:nth-child(3n + 2)::before {
+    @media print {
+      border-radius: 50%;
+    }
+  }
+
+  &:nth-child(3n)::before {
+    @media print {
+      border-radius: 0;
+      box-shadow: none;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  /* 單欄時標籤在卡片正上方，留一點距離。 */
   .what {
     @media (max-width: breakpoints.$mobile-max) {
-      padding-top: 22px;
+      padding-top: 14px;
     }
   }
 
   &:nth-child(4n + 1) {
-    --node: var(--cobalt-pin);
+    --node: var(--accent-strong);
   }
 
   &:nth-child(4n + 2) {
-    --node: var(--mustard-marker);
+    --node: var(--honey);
   }
 
   &:nth-child(4n + 3) {
-    --node: var(--olive-moss);
+    --node: var(--moss);
   }
 
   &:nth-child(4n) {
-    --node: var(--plum-press);
+    --node: var(--plum);
   }
 
   &:nth-child(3n + 2) .when {

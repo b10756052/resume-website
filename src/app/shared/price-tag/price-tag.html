@@ -1,11 +1,18 @@
 @let value = metric();
 <p class="price-label">{{ value.label }}</p>
 <!-- 刪除線與巨字只是視覺，讀屏另外念出「優化前／優化後」。 -->
-<p class="price-before">
-  <span class="visually-hidden">優化前</span><s>{{ value.before }}</s>
-</p>
 <p class="price-after">
-  <span class="visually-hidden">優化後</span>{{ value.after.value
-  }}<small>{{ value.after.unit }}</small>
+  <span class="visually-hidden">優化後</span>
+  @if (value.afterText; as afterText) {
+    <span class="after-text">{{ afterText }}</span>
+  } @else {
+    {{ value.after.value }}<small>{{ value.after.unit }}</small>
+  }
 </p>
-<p class="price-change">{{ value.change }}</p>
+<!-- 原本與幅度包成一段文字，窄欄裡照一般文字換行，不會被切成兩個窄欄各自擠著斷行；紙上拆開回到單行。 -->
+<div class="price-meta">
+  <p class="price-before">
+    <span class="visually-hidden">優化前</span><s>{{ value.before }}</s>
+  </p>
+  <p class="price-change">{{ value.change }}</p>
+</div>

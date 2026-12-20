@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Evidence } from '../../content/content.model';
+import { Evidence, Metric } from '../../content/content.model';
+import { MeasureTable } from '../../shared/measure-table/measure-table';
 import { DisclosureRow } from '../../shared/disclosure-row/disclosure-row';
 
 /**
@@ -9,7 +10,7 @@ import { DisclosureRow } from '../../shared/disclosure-row/disclosure-row';
 @Component({
   selector: 'app-how-it-was-done-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DisclosureRow],
+  imports: [DisclosureRow, MeasureTable],
   templateUrl: './how-it-was-done-panel.html',
   styleUrl: './how-it-was-done-panel.scss',
 })
@@ -17,6 +18,8 @@ export class HowItWasDonePanel {
   readonly text = input.required<string>();
   /** 只有帶數字的成果有。 */
   readonly evidence = input<Evidence>();
+  /** 試做：卡片上不放數字時，把量測表收進這裡，量測說明變成表格下的說明列。 */
+  readonly metrics = input<readonly Metric[]>();
   /** 只用來組 `aria-controls` 的 id；成果 id 在全部成果中不重複，id 才不會撞。 */
   readonly achievementId = input.required<string>();
 

@@ -1,16 +1,27 @@
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { SITE_CONTENT } from '../../content/site-content.token';
+import { SiteNav } from '../../shared/site-nav/site-nav';
 
 /**
- * 案例研究頁共用的外框：sticky 頂欄（回到履歷、姓名）→ 頁面內容（紙片一張接一張）→ 頁尾回到履歷。
- * 頁面把自己的紙片放進來；紙片的樣式由各頁自己決定。
+ * 案例研究頁共用的外框：全站的浮動導覽膠囊（姓名左邊多一顆返回箭頭）→ 頁面內容（卡片一張接一張）→ 頁尾回到履歷。
+ * 頁面把自己的卡片放進來；卡片的樣式由各頁自己決定。
  */
 @Component({
   selector: 'app-case-study-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SiteNav],
   templateUrl: './case-study-layout.html',
   styleUrl: './case-study-layout.scss',
 })
 export class CaseStudyLayout {
-  protected readonly profile = inject(SITE_CONTENT).profile;
+  private readonly document = inject(DOCUMENT);
+
+  // 從本站的頁面點進來時回上一頁，瀏覽器會還原原本捲到的段落；直接打開網址時照連結回履歷。
+  protected goBack(event: MouseEvent): void {
+    if (!this.document.referrer.startsWith(this.document.location.origin)) {
+      return;
+    }
+    event.preventDefault();
+    this.document.defaultView?.history.back();
+  }
 }

@@ -53,6 +53,12 @@ describe('主頁路由：頂欄', () => {
     }
   });
 
+  it('頂欄左邊是姓名，連回履歷', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    expect(page.querySelector('header a.me')?.getAttribute('href')).toBe('/');
+  });
+
   it('沒有作品時，導覽與目錄都不列作品連結', async () => {
     const page = await openRoute('/', { ...fakeSiteContent(), projects: [] });
 

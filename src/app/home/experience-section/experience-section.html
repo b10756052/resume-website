@@ -23,12 +23,23 @@
               <div class="card">
                 <div class="deal">
                   <div>
-                    <h3>{{ achievement.title }}</h3>
+                    <!-- 有成果式標題時，大標寫成果、專案名稱變小字；紙上仍印專案名稱。 -->
+                    @if (achievement.headline; as headline) {
+                      <p class="project">{{ achievement.title }}</p>
+                      <h3 class="headline">
+                        {{ headline.text }}
+                        @if (headline.emphasis; as emphasis) {
+                          <span class="emphasis">{{ emphasis }}</span>
+                        }
+                      </h3>
+                    } @else {
+                      <h3>{{ achievement.title }}</h3>
+                    }
                     @for (line of achievement.summaryLines; track $index) {
                       <p class="summary">{{ line }}</p>
                     }
                   </div>
-                  <!-- 標價籤只給帶數字的成果；定性成果沒有數字，也就沒有標價籤。 -->
+                  <!-- 畫面上的數字在成果式標題與「怎麼做到的」量測表裡；紙上沒有展開列，改印一行的數字牌。 -->
                   @if (achievement.kind === AchievementKind.Metric) {
                     <div class="price-tags">
                       @for (metric of achievement.metrics; track metric.label) {
@@ -43,6 +54,7 @@
                     class="disclosure"
                     [text]="howItWasDone"
                     [evidence]="achievement.evidence"
+                    [metrics]="achievement.metrics"
                     [achievementId]="achievement.id"
                   />
                 }

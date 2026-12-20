@@ -40,8 +40,9 @@ export const siteContent: SiteContent = {
           id: 'calendar-performance',
           highlightRank: 1,
           title: '行事曆效能優化與重構',
+          headline: { text: '2,100 筆行程的行事曆，打開從 15 秒變成', emphasis: '0.5 秒' },
           summary:
-            '找出共用元件在每次變更偵測都逼瀏覽器重算版面，2,100 筆行程的行事曆打開不用再等 15 秒；再用 OnPush 搭配 Signals 與閒置元件池，點日期格子也不再卡頓。',
+            '找出共用元件在每次變更偵測都逼瀏覽器重算版面；再用 OnPush 搭配 Signals 與閒置元件池，點日期格子從 1.75 秒降到 240 毫秒。',
           label: 'perf(calendar)',
           howItWasDone:
             '把共用文字截斷元件讀取尺寸的判斷，移出變更偵測路徑；FullCalendar 內部的版面重算擋不掉，改用官方的 eventContent callback 降低每次的成本。之後再重構頁面與小月曆的 effect，釐清觸發時機與職責。',
@@ -71,18 +72,20 @@ export const siteContent: SiteContent = {
           id: 'release-branch-pipeline',
           highlightRank: 2,
           title: '共用套件發版與 hotfix 自動化',
+          headline: { text: '每個衝刺約 60 分鐘的手動發版，變成', emphasis: '按一下' },
           summary:
-            '用 Azure Pipelines 自動化 5 個共用套件的發版：要發哪些套件、升哪個版號，都由 pipeline 依規則判斷。\n例行發版：原本每個衝刺要全程手動處理約 60 分鐘，現在按一下就在背景跑完。\nhotfix：升版、發佈、裝進使用端專案、寫版本紀錄一鍵完成，每次也能省下約 60 分鐘。',
+            '用 Azure Pipelines 自動化 5 個共用套件的發版：要發哪些套件、升哪個版號，都由 pipeline 依規則判斷。\nhotfix：升版、發佈、裝進使用端專案、寫版本紀錄一鍵完成，每次也能省下約 60 分鐘。',
           label: 'ci(pipeline)',
           caseStudy: { path: CaseStudyPath.ReleasePipeline, label: '案例研究：看兩條流程' },
           howItWasDone:
             '例行發版：沒有相依的步驟同時跑，5 個套件各約 10 分鐘的建置不用依序累加成約 50 分鐘。\nhotfix：各分支先同時預檢建置，全部通過才依序發佈；分支版號落後已發佈的版本就擋下，避免發出少了前一個修正的版本。',
           metrics: [
             {
-              label: '每次發版的人工投入',
+              label: '發版人工時間',
               before: '約 60 分鐘',
               after: { value: '0', unit: '分鐘' },
-              change: '每次發版省下約 1 小時人力',
+              change: '省下約 1 小時',
+              afterText: '一鍵觸發',
             },
           ],
           evidence: {
@@ -95,17 +98,18 @@ export const siteContent: SiteContent = {
           id: 'app-dev-build',
           highlightRank: 3,
           title: 'App 開發的打包流程自動化',
+          headline: { text: '改碼後建置從 1 分鐘以上，縮到', emphasis: '25–30 秒' },
           summary:
-            '每次異動程式碼到 App 上看到結果的等待時間少一半，重寫打包邏輯改用 watch 增量建置加自動壓縮，不用每次整包重建。修一個 bug 常要來回改好幾輪，省下的時間跟著輪數累加。列入團隊 OKR 成果。',
+            '重寫打包邏輯，改用 watch 增量建置加自動壓縮，不用每次整包重建。修一個 bug 常要來回改好幾輪，省下的時間跟著輪數累加。列入團隊 OKR 成果。',
           label: 'perf(build)',
           howItWasDone:
             '原本的腳本每次都刪掉建置結果、從頭完整建置再壓縮。改成兩個終端分工：一個用 Angular 的 watch 模式增量建置，只重建有變的部分；另一個監看建置結果，有更新就自動壓縮並印出提示。',
           metrics: [
             {
-              label: '每次改碼後的建置＋壓縮',
-              before: '約 1 分鐘以上',
+              label: '改碼後建置',
+              before: '1 分鐘以上',
               after: { value: '25–30', unit: '秒' },
-              change: '等待約減半',
+              change: '約減半',
             },
           ],
           evidence: {
@@ -120,6 +124,7 @@ export const siteContent: SiteContent = {
           id: 'agent-workflow-skill',
           highlightRank: 4,
           title: 'AI Agent 前端開發流程',
+          headline: { text: '把 Story 到交付拆成六道關卡，讓 Agent 一關一關走' },
           summary:
             '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 的 skill。過去需求靠人工描述給 Agent，現在用 Azure DevOps MCP 直接讀取 Story 與 API 文件；Agent 先產出規格與實作計畫，經人核准才改程式碼。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
           label: 'feat(agent)',
@@ -132,11 +137,12 @@ export const siteContent: SiteContent = {
           id: 'form-communication-layer',
           highlightRank: 5,
           title: 'BPM 表單欄位溝通整合',
+          headline: { text: '日後新增的表單元件，不用再跨好幾層傳屬性和事件' },
           summary:
-            '把 BPM 表單原本分散在兩種 Subject 的欄位溝通，整合成同一個溝通邏輯層：欄位、layout 和日後新增的元件都透過這一層收發，不用再繞經其他層。',
+            '把 BPM 表單原本分散在兩種 Subject 的欄位屬性和事件溝通，整合成同一個溝通邏輯層：欄位、layout 和日後新增的元件都透過這一層收發，不用再繞經其他層。',
           label: 'refactor(form)',
           howItWasDone:
-            '在表單 dialog 的進入點用裝飾器注入這一層，封裝 Subject 的發送與接收；原本要跨好幾層傳遞的屬性，也能直接放進這一層管理狀態。',
+            '在表單 dialog 的進入點用裝飾器注入這一層，封裝 Subject 的發送與接收；原本要跨好幾層傳遞的屬性和事件，也能直接放進這一層管理。',
         },
         {
           kind: AchievementKind.Qualitative,
@@ -144,7 +150,7 @@ export const siteContent: SiteContent = {
           highlightRank: 6,
           title: '知識分享與團隊影響力',
           summary:
-            '為新人與初階工程師做 Code Review 與開發協助，負責新人教育訓練，並把本機環境與機制寫成團隊文件。',
+            '負責新人教育訓練，為初階工程師做 Code Review 與開發協助。參加 WebConf Taiwan 2026 後，把 12 場議程整理成結構化筆記分享給團隊；也把本機開發環境的設定寫成團隊文件。',
           label: 'docs(team)',
           talks: [
             { title: 'AI 開發 skill 分享', venue: '團隊分享', date: '2026 Q4' },
@@ -166,7 +172,8 @@ export const siteContent: SiteContent = {
           id: 'backend',
           highlightRank: 7,
           title: '往後端延伸',
-          summary: '開始處理後端議題，以 C# 修正商業邏輯為主，並建好本機後端整合環境。',
+          summary:
+            '開始參與 C# 後端議題，修改既有商業邏輯並排查問題；也把後端的 SmartProxy 串接方式整理成文件，讓前端夥伴在本機串接後端多一種選擇。',
           label: 'feat(backend)',
         },
       ],
@@ -674,10 +681,11 @@ eventContent: (arg) => {
       { value: '3', label: '個使用端專案' },
     ],
     result: {
-      label: '每次發版的人工投入',
+      label: '發版人工時間',
       before: '約 60 分鐘',
       after: { value: '0', unit: '分鐘' },
-      change: '每次發版省下約 1 小時人力',
+      change: '省下約 1 小時',
+      afterText: '一鍵觸發',
     },
     pipelines: [
       {

@@ -1,7 +1,7 @@
 @use 'breakpoints';
 @use 'typography';
 
-/* 案例研究「親手試試」tab 裡的 Demo，放在案例研究頁的紙片上；按鈕、表格、月曆框依 DESIGN.md 的 Demo 規則。 */
+/* 案例研究「親手試試」tab 裡的 Demo，放在案例研究頁的卡片上；按鈕、表格、月曆框依 DESIGN.md 的 Demo 規則。 */
 :host {
   display: block;
 }
@@ -11,18 +11,17 @@
   font-size: 17px;
 }
 
-/* 「示意」貼紙：芥末底、2px 墨框、Sticker lift、擺正，和案例研究的示意程式碼同一張貼紙。 */
+/* 「示意」標籤：蜂蜜色小膠囊，和案例研究的示意程式碼同一種標籤。 */
 .sketch-tag {
   @include typography.label;
   display: inline-block;
-  padding: 1px 8px;
-  border: 2px solid var(--press-ink);
-  background: var(--mustard-marker);
-  box-shadow: 3px 3px 0 var(--press-ink);
-  color: var(--press-ink);
+  padding: 1px 9px;
+  border-radius: 10px;
+  background: var(--honey);
+  color: var(--ink);
 }
 
-/* 控制列：左邊模式切換（兩顆相連的方塊鈕），右邊重新渲染；可點高度至少 44px。 */
+/* 控制列：左邊模式切換（玻璃底的膠囊分段鈕），右邊重新渲染；可點高度至少 44px。 */
 .controls {
   margin-top: var(--space-md);
   display: flex;
@@ -34,13 +33,19 @@
 
 .modes {
   display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
 }
 
 button {
   @include typography.label;
   min-height: 44px;
   padding: 0 20px;
-  border: 2px solid var(--press-ink);
+  border: 0;
+  border-radius: 22px;
   font-size: 15px;
   cursor: pointer;
 
@@ -51,34 +56,30 @@ button {
   }
 }
 
-/* 切換鈕：米白底，按下的那顆換成墨底米白字，和做法清單「可控」標籤同一種強調。 */
+/* 切換鈕：透明底，按下的那顆換成深赭底暖白字。 */
 .mode {
-  background: var(--paper-cream);
-  color: var(--press-ink);
-
-  & + & {
-    border-left-width: 0;
-  }
+  background: transparent;
+  color: var(--ink);
 
   &[aria-pressed='true'] {
-    background: var(--press-ink);
-    color: var(--paper-cream);
+    background: var(--accent);
+    color: var(--cream);
   }
 
   &:is(:disabled, [aria-disabled='true']):not([aria-pressed='true']) {
-    color: var(--faded-ink);
+    color: var(--ink-soft);
   }
 }
 
-/* 重新渲染：墨底米白字加芥末硬陰影（DESIGN.md Button offset），量測中拿掉陰影、看起來按下去了。 */
+/* 重新渲染：深赭膠囊加柔和陰影（DESIGN.md Buttons），量測中拿掉陰影、顏色變淡。 */
 .rerender {
-  background: var(--press-ink);
-  color: var(--paper-cream);
-  box-shadow: 3px 3px 0 var(--mustard-marker);
+  background: var(--accent);
+  color: var(--cream);
+  box-shadow: var(--soft-shadow);
 
   &:is(:disabled, [aria-disabled='true']) {
     box-shadow: none;
-    transform: translate(3px, 3px);
+    opacity: 0.7;
   }
 }
 
@@ -91,7 +92,7 @@ table {
   border-collapse: collapse;
 }
 
-/* 結果表標題：貼紙、標題、約略筆數排成一行；不繼承格子的 nowrap，太窄時整段換行而不是撐破表格。 */
+/* 結果表標題：標籤、標題、約略筆數排成一行；不繼承格子的 nowrap，太窄時整段換行而不是撐破表格。 */
 caption {
   padding-bottom: 10px;
   text-align: left;
@@ -111,20 +112,20 @@ caption {
 
 .caption-count {
   font-size: 13px;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 th,
 td {
   padding: 8px 14px;
-  border: 1px solid var(--kraft-rule);
+  border: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
 thead th {
   @include typography.label;
-  border-bottom: 2px solid var(--press-ink);
+  border-bottom: 1px solid var(--line);
 }
 
 tbody th {
@@ -147,7 +148,7 @@ tbody th {
   }
 }
 
-/* 量測結果是數字，用 Space Mono 等寬對齊；這是示意數字，不用標價籤的紅與 Bungee。 */
+/* 量測結果是數字，用等寬數字對齊；這是示意數字，不用數字牌的深赭底與大字。 */
 .results td {
   font-family: var(--font-mono);
   font-weight: 700;
@@ -169,7 +170,7 @@ tbody th {
   margin-top: var(--space-md);
 }
 
-/* 量初始渲染時的遮罩：半透明米白蓋住月曆、擋下點擊，中間寫「量測中…」。 */
+/* 量初始渲染時的遮罩：半透明暖白蓋住月曆、擋下點擊，中間寫「量測中…」。 */
 .mask {
   @include typography.label;
   position: absolute;
@@ -177,7 +178,7 @@ tbody th {
   z-index: 10;
   display: grid;
   place-items: center;
-  background: color-mix(in srgb, var(--paper-cream) 80%, transparent);
+  background: color-mix(in srgb, var(--cream) 80%, transparent);
   font-size: 15px;
   cursor: progress;
 }
@@ -186,15 +187,16 @@ tbody th {
 .frame {
   height: 420px;
   overflow: auto;
-  border: 2px solid var(--press-ink);
-  background: var(--paper-cream);
-  --fc-border-color: var(--kraft-rule);
-  --fc-page-bg-color: var(--paper-cream);
-  --fc-neutral-bg-color: var(--corkboard-sand);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--cream);
+  --fc-border-color: var(--line);
+  --fc-page-bg-color: var(--cream);
+  --fc-neutral-bg-color: var(--sand);
   --fc-today-bg-color: transparent;
-  /* 選取的日期用芥末螢光筆色；優化前的格子 class 也用這個變數，兩種模式看起來一樣。 */
-  --fc-highlight-color: color-mix(in srgb, var(--mustard-marker) 45%, transparent);
-  --fc-event-border-color: var(--press-ink);
+  /* 選取的日期用蜂蜜色；優化前的格子 class 也用這個變數，兩種模式看起來一樣。 */
+  --fc-highlight-color: color-mix(in srgb, var(--honey) 45%, transparent);
+  --fc-event-border-color: var(--ink);
 
   @media (max-width: breakpoints.$mobile-max) {
     height: 360px;

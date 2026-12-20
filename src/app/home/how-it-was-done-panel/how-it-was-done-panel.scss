@@ -10,7 +10,7 @@
 p {
   font-size: 15px;
   padding: 2px 0 14px;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
   max-width: 44em;
 }
 
@@ -18,4 +18,9 @@ p {
 .measurement {
   margin-top: -8px;
   font-size: 13px;
+}
+
+/* 量測表收在這裡時，和做法之間留一點距離，底下也留出展開列的內距。 */
+.table {
+  margin: 2px 0 16px;
 }

@@ -1,23 +1,68 @@
 @use 'breakpoints';
 @use 'typography';
 
-/* 全站設計基礎，數值依 DESIGN.md（成果布告欄）。 */
+/* 全站設計基礎，數值依 DESIGN.md（A 暖陽玻璃）：暖沙底、杏色光斑、半透明玻璃卡片。 */
 :root {
-  --corkboard-sand: #ebe1cb;
-  --paper-cream: #f7f0e1;
-  --press-ink: #1e1b18;
-  --faded-ink: #4f4a42;
-  --kraft-rule: #cdbf9f;
-  --result-red: #be3e2b;
-  --cobalt-pin: #2445a8;
-  --mustard-marker: #e2a824;
-  --olive-moss: #6e7a2e;
-  --plum-press: #6c3e91;
+  --sand: #f6ede2;
+  --cream: #fffaf4;
+  --ink: #2b211b;
+  --ink-body: #3a2c23;
+  --ink-soft: #5e4a3d;
+  --ink-meta: #6b5547;
+  --ink-stage: #6b4a36;
+  --ink-chip: #4a382d;
+  --on-accent: #fff8f1;
+  --line: rgba(107, 74, 54, 0.18);
+  --accent: #a9461f;
+  --accent-strong: #7e3216;
+  --chip: #f3dfd0;
+  /* 試做：襯線數字。 */
+  --font-serif-number: 'Noto Serif TC', serif;
+  --apricot: #eba57c;
+  --honey: #f2cb7e;
+  --moss: #5e8a4e;
+  --plum: #8b5a7c;
+  /* 筆記的成長階段圓點：幼苗、成長中、常青。 */
+  --stage-seedling: #c9a23a;
+  --stage-growing: #d9822b;
+  --stage-evergreen: #5e8a4e;
 
-  --font-serif: 'Noto Serif TC', serif;
-  --font-sans: 'Noto Sans TC', system-ui, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, monospace;
-  --font-number: 'Bungee', sans-serif;
+  /* 玻璃：數值照設計稿 A。卡片與頂欄 0.55、抬頭卡 0.5；長文的底實很多，光斑透過來也不影響閱讀。 */
+  --glass: rgba(255, 250, 244, 0.55);
+  --glass-hero: rgba(255, 250, 244, 0.5);
+  /* 履歷的卡片（成果、作品、成長歷程、工作方式）與頂欄：設計稿 A 調整版的調淡後數值，底較實。 */
+  --glass-card: rgba(255, 250, 244, 0.74);
+  --glass-nav: rgba(255, 250, 244, 0.62);
+  --glass-chip: rgba(255, 250, 244, 0.6);
+  --glass-reading: rgba(255, 250, 244, 0.82);
+  --glass-solid: rgba(255, 250, 244, 0.93);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-edge-strong: rgba(255, 255, 255, 0.8);
+  /* 頂欄的圓形按鈕、次要按鈕、反向連結列：更白的玻璃。 */
+  --glass-button: rgba(255, 255, 255, 0.75);
+  --glass-button-soft: rgba(255, 255, 255, 0.65);
+  --glass-row: rgba(255, 255, 255, 0.6);
+  --glass-button-edge: rgba(255, 255, 255, 0.9);
+  /* 上緣一道白色高光。 */
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-blur: blur(18px) saturate(140%);
+  --glass-blur-hero: blur(22px) saturate(150%);
+  /* 卡片、頂欄、抬頭卡三種深淺的暖色陰影。 */
+  --soft-shadow: 0 10px 26px rgba(120, 60, 20, 0.08);
+  --nav-shadow: 0 4px 14px rgba(120, 60, 20, 0.06);
+  /* 卡片陰影：一層貼近的短影加一層小而柔的擴散，看得出浮起但不厚重。 */
+  --card-shadow: 0 2px 6px rgba(120, 60, 20, 0.1), 0 10px 24px rgba(120, 60, 20, 0.12);
+  --hero-shadow: 0 18px 40px rgba(120, 60, 20, 0.12);
+  --radius: 22px;
+  --radius-lg: 26px;
+  --code-bg: #2e2420;
+  --code-ink: #f3e7da;
+  --link-underline: rgba(169, 70, 31, 0.4);
+
+  --font-display: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-number: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
 
   --space-xs: 8px;
   --space-sm: 14px;
@@ -25,8 +70,9 @@
   --space-lg: 40px;
   --space-xl: 72px;
 
-  /* 頂欄高度（含 2px 底線）；錨點跳轉的留白也依它計算。 */
-  --top-bar-height: 62px;
+  /* 浮動頂欄：56px 高的膠囊，距離畫面上緣 --top-bar-inset；錨點跳轉的留白依兩者計算。 */
+  --top-bar-height: 56px;
+  --top-bar-inset: 12px;
 }
 
 /* 列印：A4，邊界上下 12mm、左右 13mm（DESIGN.md Layout 列印）；在瀏覽器選「預設」邊界時就是這組。 */
@@ -37,7 +83,7 @@
 
 /* 錨點跳轉（導覽、里程碑連到成果）後，目標不被 sticky 頂欄遮住。 */
 html {
-  scroll-padding-top: calc(var(--top-bar-height) + var(--space-sm));
+  scroll-padding-top: calc(var(--top-bar-inset) + var(--top-bar-height) + var(--space-sm));
 
   /* 錨點跳轉順滑捲動；偏好減少動態效果時直接跳轉。 */
   @media (prefers-reduced-motion: no-preference) {
@@ -56,8 +102,8 @@ html {
 }
 
 body {
-  background: var(--corkboard-sand);
-  color: var(--press-ink);
+  background: var(--sand);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
@@ -83,14 +129,38 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobalt-pin);
+  outline: 3px solid var(--accent-strong);
   outline-offset: 3px;
 }
 
-/* 反白文字像用芥末螢光筆劃過，取代瀏覽器預設的藍底。 */
+/* 反白文字像用蜂蜜色螢光筆劃過，取代瀏覽器預設的藍底。 */
+/* 背景光斑：杏色、蜂蜜色、蜜桃色的圓固定在畫面上，玻璃卡片捲過去時透出模糊的色塊；
+   裝飾而已，紙上不印。 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* 設計稿 A 調整版（調淡後）的三顆圓：約四成透明、推到畫面邊緣，只露出一部分，不和卡片搶。
+     右上杏色 380px、左側蜂蜜色 220px、右下蜜桃色 300px。 */
+  background:
+    radial-gradient(circle 190px at 100% 230px, rgba(227, 162, 124, 0.38) 99.5%, transparent 100%),
+    radial-gradient(circle 110px at -40px 62%, rgba(238, 203, 126, 0.4) 99.5%, transparent 100%),
+    radial-gradient(
+      circle 150px at calc(100% + 50px) calc(100% - 10px),
+      rgba(227, 168, 137, 0.38) 99.5%,
+      transparent 100%
+    );
+
+  @media print {
+    display: none;
+  }
+}
+
 ::selection {
-  background: var(--mustard-marker);
-  color: var(--press-ink);
+  background: var(--honey);
+  color: var(--ink);
 }
 
 /* 只印在紙上的內容（抬頭的完整網址）：畫面上不顯示，讀屏也略過。 */

@@ -3,11 +3,10 @@
 
 // DESIGN.md「案例研究頁（閱讀頁）」的共用語彙，每個案例研究頁都用。
 
-// 紙片：米白、2px 墨線、Paper lift 硬陰影，不歪（長文字的閱讀頁）。
+// 閱讀卡片：幾乎不透明的玻璃，26px 圓角；長文要好讀，所以比主頁的卡片實（DESIGN.md Glass）。
 @mixin paper {
-  background: var(--paper-cream);
-  border: 2px solid var(--press-ink);
-  box-shadow: 4px 4px 0 var(--press-ink);
+  @include typography.glass($background: var(--glass-solid));
+  border-radius: var(--radius-lg);
   padding: var(--space-lg) 44px;
 
   @media (max-width: breakpoints.$mobile-max) {
@@ -28,10 +27,10 @@
   }
 }
 
-// 抬頭右欄的步驟列表（方法論、關卡流程）：只列名稱，Bungee 寫序號，左側 2px 墨線和標題區隔。
+// 抬頭右欄的步驟列表（方法論、關卡流程）：只列名稱，深赭粗體寫序號，左側細線和標題區隔。
 @mixin step-list {
   padding-left: var(--space-md);
-  border-left: 2px solid var(--press-ink);
+  border-left: 1px solid var(--line);
 
   ol {
     margin-top: 6px;
@@ -51,6 +50,7 @@
 
   li::before {
     content: counter(step);
+    color: var(--accent);
     font-family: var(--font-number);
     font-size: 18px;
   }
@@ -58,13 +58,15 @@
   @media (max-width: breakpoints.$mobile-max) {
     padding: var(--space-sm) 0 0;
     border-left: 0;
-    border-top: 2px dashed var(--press-ink);
+    border-top: 1px solid var(--line);
   }
 }
 
+// 抬頭上方的小標：深赭、字距拉開（DESIGN.md Typography Kicker）。
 @mixin kicker {
   @include typography.label;
-  color: var(--faded-ink);
+  color: var(--accent);
+  letter-spacing: 0.08em;
 }
 
 @mixin lede {
@@ -74,19 +76,19 @@
 }
 
 @mixin section-heading {
-  font-family: var(--font-serif);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: clamp(24px, 3vw, 32px);
   line-height: 1.3;
 }
 
-// 紙片內的小節以 2px 墨色虛線分隔，和成果卡展開列的語彙一致。
+// 卡片內的小節以細線分隔，和成果卡展開列的語彙一致。
 @mixin subsection-heading {
   margin-top: 28px;
   padding-top: var(--space-md);
-  border-top: 2px dashed var(--press-ink);
-  font-family: var(--font-serif);
-  font-weight: 900;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 19px;
   line-height: 1.4;
 }
@@ -96,16 +98,15 @@
   margin-top: var(--space-xs);
 }
 
-// 「示意」貼紙：芥末底、2px 墨框、Sticker lift，擺正（DESIGN.md 工作方式貼紙）。
+// 「示意」標籤：蜂蜜色小膠囊（DESIGN.md 工作方式膠囊）。
 @mixin sketch-tag {
   @include typography.label;
-  padding: 1px 8px;
-  border: 2px solid var(--press-ink);
-  background: var(--mustard-marker);
-  box-shadow: 3px 3px 0 var(--press-ink);
+  padding: 1px 9px;
+  border-radius: 10px;
+  background: var(--honey);
 }
 
-// 示意片段的說明列：「示意」貼紙接在說明文字前面。
+// 示意片段的說明列：「示意」標籤接在說明文字前面。
 @mixin sample-caption {
   display: flex;
   align-items: center;
@@ -115,60 +116,50 @@
   font-weight: 700;
 }
 
-// 示意片段放在墨色底上，太寬時在區塊內橫向捲動，不撐破紙片；橫向捲動區要能用鍵盤聚焦（template 加 tabindex）。
+// 示意片段放在暖色深底上，太寬時在區塊內橫向捲動，不撐破卡片；橫向捲動區要能用鍵盤聚焦（template 加 tabindex）。
 @mixin code-block {
   margin-top: 10px;
   padding: var(--space-sm) 16px;
   overflow-x: auto;
-  background: var(--press-ink);
-  color: var(--paper-cream);
+  border-radius: 18px;
+  background: var(--code-bg);
+  color: var(--code-ink);
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.6;
   tab-size: 2;
 }
 
-// 切換整張紙片的 tab（資料夾式）：方塊鈕貼在紙片上緣，選取的和紙片同色、底線拿掉連成一體，
-// 沒選的是米色底、褪墨字。
-// 紙片內的切換（Agent 關卡列、Demo 模式切換）維持墨底，那是另一種語彙。
-// 使用端負責讓 tab 列的下緣壓住紙片的上框線（例如 margin-bottom: -2px）。
+// 切換整張卡片的 tab：玻璃底的膠囊分段鈕，放在卡片上方；選取的那段是實心暖白。
+// 卡片內的切換（Agent 關卡列、Demo 模式切換）維持深色底，那是另一種語彙。
 @mixin page-tabs {
   position: relative;
   z-index: 1;
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
 }
 
 @mixin page-tab {
   @include typography.label;
   min-height: 44px;
-  padding: 0 22px;
-  border: 2px solid var(--press-ink);
-  background: var(--corkboard-sand);
-  color: var(--faded-ink);
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink-soft);
   font-size: 15px;
   cursor: pointer;
 
-  & + & {
-    border-left-width: 0;
-  }
-
-  // 選取的不畫底框線（米色底框和墨色側框會在角落斜接出缺口），用 padding 補回高度，文字位置不變；
-  // 米色條從側框內緣往下多蓋 2px，放大或非整數像素比時紙片的墨線才不會從縫隙透出成灰線。
   &[aria-selected='true'] {
-    position: relative;
-    padding-bottom: 2px;
-    border-bottom-width: 0;
-    background: var(--paper-cream);
-    color: var(--press-ink);
-
-    &::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      bottom: -2px;
-      left: 0;
-      height: 4px;
-      background: var(--paper-cream);
-    }
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: var(--soft-shadow);
   }
 }

@@ -49,7 +49,7 @@ export class ExperienceSection {
   private toAchievementView(achievement: Achievement): AchievementView {
     return {
       ...achievement,
-      summaryLines: achievement.summary.split('\n'),
+      summaryLines: achievement.summary.split('\n').filter((line) => line !== ''),
       talkViews: (achievement.talks ?? []).map((talk) => this.toTalkView(talk)),
     };
   }

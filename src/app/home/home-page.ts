@@ -23,7 +23,7 @@ import { TopBar } from './top-bar/top-bar';
     ContactSection,
   ],
   template: `
-    <app-top-bar [profile]="content.profile" [projects]="content.projects" />
+    <app-top-bar [projects]="content.projects" />
     <main class="wrap">
       <app-resume-header [profile]="content.profile" [experiences]="content.experiences" />
       <app-experience-section [experiences]="content.experiences" />

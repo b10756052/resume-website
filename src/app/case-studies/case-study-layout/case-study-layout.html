@@ -1,9 +1,22 @@
-<!-- 相對於 <base href> 的「./」就是主頁；整頁載入，和主頁連過來的方式一致。 -->
-<header class="top">
-  <div class="wrap bar">
-    <a class="back" href="./">回到履歷</a>
-    <span class="me">{{ profile.name }} {{ profile.englishName }}</span>
-  </div>
+<header class="wrap top">
+  <app-site-nav>
+    <!-- 相對於 <base href> 的「./」就是主頁；從履歷點進來時改用瀏覽器的上一頁，回到原本捲到的位置。 -->
+    <a siteNavStart class="back-button" href="./" aria-label="回到履歷" (click)="goBack($event)">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+    </a>
+  </app-site-nav>
 </header>
 <main class="wrap">
   <ng-content />

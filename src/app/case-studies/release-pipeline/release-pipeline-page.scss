@@ -2,7 +2,7 @@
 @use 'reading-page';
 @use 'typography';
 
-/* 閱讀頁：每段一張不歪的紙片（DESIGN.md「案例研究頁（閱讀頁）」）；標價籤在抬頭，一打開就看到結果。 */
+/* 閱讀頁：每段一張閱讀卡片（DESIGN.md「案例研究頁（閱讀頁）」）；數字牌在抬頭，一打開就看到結果。 */
 .card {
   @include reading-page.paper;
 }
@@ -35,7 +35,7 @@ h1 {
   }
 }
 
-/* 規模：一行排開，數字用 Bungee（DESIGN.md The Bungee Digits Only Rule）。 */
+/* 規模：一行排開，數字用粗體。 */
 .scale {
   display: flex;
   flex-wrap: wrap;
@@ -49,21 +49,21 @@ h1 {
 .scale-value {
   margin-right: 6px;
   font-family: var(--font-number);
-  font-weight: 400;
+  font-weight: 700;
   font-size: 20px;
 }
 
-/* tab：資料夾式，貼在紙片上緣（DESIGN.md 案例研究頁 tab）。 */
+/* tab：膠囊分段鈕，放在卡片上方（DESIGN.md 案例研究頁 tab）。 */
 .tabs {
   @include reading-page.page-tabs;
-  margin-bottom: -2px;
+  margin-bottom: 12px;
 }
 
 .tab {
   @include reading-page.page-tab;
 }
 
-/* 沒有 JavaScript（還沒切成 tab）時，每條 pipeline 的紙片依序排開。 */
+/* 沒有 JavaScript（還沒切成 tab）時，每條 pipeline 的卡片依序排開。 */
 .pipelines:not(.interactive) .panel + .panel {
   margin-top: var(--space-lg);
 }
@@ -85,7 +85,7 @@ h2 {
 .condition {
   @include typography.label;
   margin-top: var(--space-xs);
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 h3 {
@@ -114,7 +114,7 @@ h3 {
   }
 }
 
-/* 做法清單：每項一列，粗體標題接一兩句說明，列與列之間牛皮紙細線（和行事曆頁的做法清單同一種語彙）。 */
+/* 做法清單：每項一列，粗體標題接一兩句說明，列與列之間細線（和行事曆頁的做法清單同一種語彙）。 */
 .practices {
   padding: 0;
   list-style: none;
@@ -124,7 +124,7 @@ h3 {
   }
 
   > li + li {
-    border-top: 1px solid var(--kraft-rule);
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -136,7 +136,7 @@ h3 {
 
 .code-row {
   margin-top: var(--space-xs);
-  border-block: 1px solid var(--kraft-rule);
+  border-block: 1px solid var(--line);
 }
 
 .sample {
@@ -155,7 +155,7 @@ pre {
   @include reading-page.code-block;
 }
 
-/* 判斷的要點：粗體開頭的短句，列與列之間牛皮紙細線。 */
+/* 判斷的要點：粗體開頭的短句，列與列之間細線。 */
 .points {
   max-width: 44em;
   margin-top: var(--space-xs);
@@ -168,6 +168,6 @@ pre {
   }
 
   > li + li {
-    border-top: 1px solid var(--kraft-rule);
+    border-top: 1px solid var(--line);
   }
 }

@@ -27,15 +27,13 @@ h2 {
   }
 }
 
-/* 作品卡：擺正的紙片卡（DESIGN.md Elevation、The Straight Paper Rule）。 */
+/* 作品卡：玻璃卡片（DESIGN.md Elevation）。 */
 .card {
   @include card.paper;
 
   /* 紙上不加陰影（DESIGN.md Layout 列印）。 */
   @media print {
-    border-width: 1px;
     padding: 2.5mm 3.5mm;
-    box-shadow: none;
     break-inside: avoid;
   }
 

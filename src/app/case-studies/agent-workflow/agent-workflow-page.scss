@@ -3,7 +3,7 @@
 @use 'reading-page';
 @use 'typography';
 
-/* 閱讀頁：每段一張不歪的紙片，裝飾減到最少（DESIGN.md「案例研究頁（閱讀頁）」）。
+/* 閱讀頁：每段一張閱讀卡片，裝飾減到最少（DESIGN.md「案例研究頁（閱讀頁）」）。
    這頁沒有可驗證的數字，所以沒有標價籤，也不用紅色。 */
 .card {
   @include reading-page.paper;
@@ -33,13 +33,12 @@ h2 {
   @include reading-page.prose;
 }
 
-/* 關卡列：六格相連的 2px 墨框方塊鈕（和行事曆頁的 tab 同一種語彙），選取的墨底米白字；手機排成 3×2。
-   相鄰的框線用 -2px 外距疊成一條。 */
+/* 關卡列：六顆圓角鈕，選取的深赭底暖白字；手機排成 3×2。 */
 .gate-tabs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
   margin-top: var(--space-md);
-  padding: 0 2px 2px 0;
 
   @media (max-width: breakpoints.$mobile-max) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -52,31 +51,26 @@ h2 {
   justify-content: center;
   gap: 8px;
   min-height: 52px;
-  margin: 0 -2px -2px 0;
   padding: 0 8px;
-  border: 2px solid var(--press-ink);
-  background: var(--paper-cream);
-  color: var(--press-ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 
   &[aria-selected='true'] {
-    background: var(--press-ink);
-    color: var(--paper-cream);
-  }
-
-  /* 焦點框不被右邊、下面相鄰的鈕蓋住。 */
-  &:focus-visible {
-    position: relative;
-    z-index: 1;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--cream);
   }
 }
 
-/* 序號和抬頭以外的步驟列表一樣用 Bungee。 */
+/* 序號和抬頭的步驟列表一樣用粗體數字。 */
 .gate-number {
   font-family: var(--font-number);
-  font-weight: 400;
+  font-weight: 700;
   font-size: 18px;
 }
 
@@ -106,7 +100,7 @@ dl {
 dt {
   @include typography.label;
   padding-top: 2px;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 dd {
@@ -125,7 +119,7 @@ pre {
   @include reading-page.code-block;
 }
 
-/* 實戰紀錄：每個案例一列，情境粗體在上、效果在下，列與列之間牛皮紙細線；帶數字的案例緊接著虛框限制標籤。 */
+/* 實戰紀錄：每個案例一列，情境粗體在上、效果在下，列與列之間細線；帶數字的案例緊接著虛框限制標籤。 */
 .cases {
   max-width: 44em;
   margin-top: var(--space-xs);
@@ -137,7 +131,7 @@ pre {
   }
 
   > li + li {
-    border-top: 1px solid var(--kraft-rule);
+    border-top: 1px solid var(--line);
   }
 
   p {
@@ -146,7 +140,7 @@ pre {
   }
 }
 
-/* 持續優化對照表：表頭墨線，列與列之間牛皮紙細線。 */
+/* 持續優化對照表：表頭與列之間都是細線。 */
 .origins {
   width: 100%;
   margin-top: var(--space-sm);
@@ -164,12 +158,12 @@ pre {
   thead th {
     @include typography.label;
     padding-top: 0;
-    border-bottom: 2px solid var(--press-ink);
-    color: var(--faded-ink);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
   }
 
   tbody tr + tr {
-    border-top: 1px solid var(--kraft-rule);
+    border-top: 1px solid var(--line);
   }
 
   tbody th {
@@ -177,8 +171,8 @@ pre {
   }
 }
 
-/* 附註是旁支：虛框、不加陰影，和正文的紙片區隔。 */
+/* 附註是旁支：虛框、不加陰影，和正文的卡片區隔。 */
 .note {
-  border-style: dashed;
+  border: 1px dashed var(--ink-soft);
   box-shadow: none;
 }

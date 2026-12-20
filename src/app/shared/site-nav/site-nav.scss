@@ -1,0 +1,46 @@
+@use 'typography';
+
+:host {
+  display: block;
+
+  /* 頂欄只是網站導覽，紙上不印。 */
+  @media print {
+    display: none;
+  }
+}
+
+/* 設計稿 A 調整版的導覽膠囊：56px 高、圓角 28px、左 18px 右 6px 內距、玻璃 0.62、很淡的陰影。
+   position: relative 讓履歷頁手機的目錄卡片以膠囊定位。 */
+.pill {
+  @include typography.glass($background: var(--glass-nav), $shadow: var(--nav-shadow));
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--top-bar-height);
+  padding: 0 6px 0 18px;
+  border-radius: 28px;
+}
+
+.me {
+  /* 把右側的連結與按鈕推到右邊。 */
+  margin-right: auto;
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 手機寬度只留中文名，右邊的連結與按鈕才放得下。 */
+.en {
+  @media (max-width: 400px) {
+    display: none;
+  }
+}
+
+.me:hover {
+  color: var(--accent-strong);
+}

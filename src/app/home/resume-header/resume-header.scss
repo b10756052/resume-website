@@ -2,7 +2,7 @@
 @use 'typography';
 
 .hero {
-  padding: 60px 0 56px;
+  padding: 28px 0 56px;
 
   /* 和工作經歷之間多留一點，抬頭自成一塊。 */
   @media print {
@@ -17,17 +17,25 @@
   display: grid;
   grid-template-columns: subgrid;
   align-items: start;
+  /* 抬頭卡（設計稿 A 首頁的英雄卡）：26px 24px 內距、圓角 26px、玻璃 0.5、模糊較重、陰影較深。 */
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  @include typography.glass(
+    $background: var(--glass-hero),
+    $shadow: var(--hero-shadow),
+    $blur: var(--glass-blur-hero)
+  );
 
   /* 手機版照片放在名牌左邊（和桌機同側），定位語與聯絡方式接在下方佔滿整列；沒照片時文字佔滿，不留空框。
      照片、欄距、姓名都跟著螢幕寬等比例放大：固定 28px 欄距、56px 姓名時，照片後的色塊和螢光筆塊只隔 18px，
-     螢幕越寬名字右邊越空；上限和桌機相同（照片 190px、姓名 96px）。
-     姓名取 17vw 與「文字欄放得下三個字」的較小值：cqi 是這個容器的寬，扣掉照片欄、欄距與螢光筆右側 6px（多留 2px），
+     螢幕越寬名字右邊越空；照片上限和桌機相同（190px），姓名上限 64px。
+     姓名取 15vw、64px 與「文字欄放得下三個字」的較小值：cqi 是這個容器的寬，扣掉照片欄、欄距與螢光筆右側 6px（多留 2px），
      任何寬度都排成一行。 */
   @media (width < breakpoints.$tablet-min) {
     container-type: inline-size;
     --photo-width: clamp(72px, 26vw, 190px);
     --column-gap: clamp(28px, 10vw, 56px);
-    --name-size: min(17vw, 96px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3);
+    --name-size: min(15vw, 64px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3);
 
     grid-template-columns: minmax(0, 1fr);
     gap: 0 var(--column-gap);
@@ -46,9 +54,12 @@
 
   /* A4 寬度落在手機斷點內：列印寫在手機規則後面，蓋回 subgrid；gap: normal 讓欄距沿用 .two 紙上的 5mm。
      container-type 也要關掉：容器的 layout containment 會讓 subgrid 失效，照片撐出時間欄。 */
+  /* 抬頭卡在紙上不畫框（玻璃 mixin 的紙上細框只給一般卡片）。 */
   @media print {
     container-type: normal;
     gap: normal;
+    padding: 0;
+    border: 0;
 
     &,
     &:has(> .frame) {
@@ -89,9 +100,9 @@ h1 {
   display: grid;
   grid-template-columns: subgrid;
   grid-template-rows: subgrid;
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: clamp(56px, 7vw, 96px);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 5.5vw, 72px);
   line-height: 1.05;
 
   @media (width < breakpoints.$tablet-min) {
@@ -101,7 +112,7 @@ h1 {
 
   /* 平板直放時文字欄比桌機窄，7vw 只有 56px，放大到 9vw，名字右邊才不會空一大塊。 */
   @media (breakpoints.$tablet-min <= width <= breakpoints.$mobile-max) {
-    font-size: clamp(56px, 9vw, 80px);
+    font-size: clamp(48px, 7vw, 64px);
   }
 
   @media print {
@@ -109,16 +120,11 @@ h1 {
   }
 }
 
-/* 芥末螢光筆塊佔字身 58%–92% 的高度（DESIGN.md Typography）。 */
+/* 蜂蜜色螢光筆塊佔字身 58%–92% 的高度（DESIGN.md Typography）。 */
 .name {
   grid-column: 1;
   grid-row: 1 / -1;
-  background: linear-gradient(
-    transparent 58%,
-    var(--mustard-marker) 58%,
-    var(--mustard-marker) 92%,
-    transparent 92%
-  );
+  background: linear-gradient(transparent 58%, var(--honey) 58%, var(--honey) 92%, transparent 92%);
   padding: 0 6px;
   margin-left: -6px;
 
@@ -154,6 +160,9 @@ h1 {
   grid-column: 2;
   grid-row: 2;
   margin-top: var(--space-xs);
+  /* 設計稿英雄卡的小標：13px、字距 0.08em。抬頭卡最透明，小字用深一階的深赭，對比才夠。 */
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
 
   @media print {
     margin-top: 2mm;
@@ -161,22 +170,22 @@ h1 {
   }
 }
 
-/* 桌機上定位語只有一句，拉滿右欄排成一行。 */
+/* 定位語：設計稿英雄卡的說明文字，行高 1.75、柔和的深棕。 */
 .pos {
-  margin-top: 20px;
-  font-size: 19px;
-  background: var(--paper-cream);
-  border: 2px solid var(--press-ink);
-  padding: var(--space-sm) 18px;
-  box-shadow: 4px 4px 0 var(--press-ink);
+  margin-top: 18px;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.75;
 
-  /* 紙上不加框與陰影（DESIGN.md Layout 列印）。 */
+  @media (width < breakpoints.$tablet-min) {
+    font-size: 15px;
+  }
+
   @media print {
     margin-top: 2mm;
+    color: inherit;
     font-size: 10pt;
-    border: 0;
-    padding: 0;
-    box-shadow: none;
+    line-height: inherit;
   }
 }
 
@@ -191,14 +200,14 @@ h1 {
   @include typography.label;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-md);
+  gap: 10px;
   margin-top: var(--space-md);
   padding: 0;
   list-style: none;
 
   /* 手機上 Email 與 GitHub 在 375px 寬排得下一行；更窄時換行，連結已有 44px 高，不再加列距。 */
   @media (width < breakpoints.$tablet-min) {
-    gap: 0 var(--space-sm);
+    gap: 10px;
   }
 
   /* 紙上印完整網址，一行一個。 */
@@ -209,22 +218,94 @@ h1 {
     font-size: 8.5pt;
   }
 
-  /* 連結的可點高度至少 44px（DESIGN.md Do's）；紙上不用點，回到一般行高。 */
+  /* 設計稿英雄卡的兩顆膠囊按鈕：48px 高、圓角 24px；Email 是深赭實心，GitHub 是白色玻璃。
+     紙上不用點，回到一般文字。 */
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px 0 18px;
+    border-radius: 24px;
+    background: var(--glass-button-soft);
+    border: 1px solid var(--glass-button-edge);
+    color: var(--ink);
+    font-size: 15px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--cream);
+      color: var(--accent-strong);
+    }
 
     @media print {
       min-height: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-size: inherit;
+    }
+  }
+
+  li:first-child a {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--accent-strong);
+      color: var(--on-accent);
+    }
+
+    @media print {
+      background: none;
+      color: inherit;
     }
   }
 }
 
-/* 紙上改印完整網址（.print-only），短的寫法只留在畫面上。 */
+/* 按鈕前的圖示：信封用線條、GitHub 用實心標誌，都跟著文字顏色；紙上不印。 */
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &.mark {
+    fill: currentcolor;
+    stroke: none;
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+/* 桌機與平板直接顯示信箱與 GitHub 帳號，想複製的人看得到；手機寬度放不下兩顆長按鈕，改成「Email」「GitHub」。
+   紙上改印完整地址與網址（.print-only）。 */
 .screen-label {
   @media print {
     display: none;
+  }
+}
+
+.short {
+  display: none;
+}
+
+@media (width < breakpoints.$tablet-min) {
+  .full {
+    display: none;
+  }
+
+  .short {
+    display: inline;
   }
 }
 
@@ -236,7 +317,7 @@ h1 {
   max-width: 190px;
   aspect-ratio: 3 / 4;
 
-  /* 照片後的鈷藍色塊與左下的橄欖圓，只露出一小截，讓姓名當第一眼；紙上不印裝飾。 */
+  /* 照片後的杏色圓與左下的蜂蜜色圓，只露出一小截，讓姓名當第一眼；紙上不印裝飾。 */
   &::before,
   &::after {
     @media print {
@@ -247,8 +328,12 @@ h1 {
   &::before {
     content: '';
     position: absolute;
-    inset: 4% -4% -3% 6%;
-    background: var(--cobalt-pin);
+    width: 70%;
+    aspect-ratio: 1;
+    top: -8%;
+    right: -14%;
+    border-radius: 50%;
+    background: var(--apricot);
   }
 
   &::after {
@@ -259,7 +344,7 @@ h1 {
     left: -6%;
     bottom: -4%;
     border-radius: 50%;
-    background: var(--olive-moss);
+    background: var(--honey);
   }
 
   /* 手機版放在名牌左邊，寬度跟著照片欄；下移姓名字級的 0.09 倍讓照片頂和中文名的字頂對齊（56px 時 5px）。 */
@@ -280,10 +365,13 @@ h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border: 2px solid var(--press-ink);
-  background: var(--paper-cream);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: var(--soft-shadow);
 
   @media print {
-    border-width: 1px;
+    border-color: var(--line);
+    box-shadow: none;
   }
 }

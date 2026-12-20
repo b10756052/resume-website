@@ -50,14 +50,22 @@ describe('主頁路由：抬頭', () => {
 
     const email = page.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
     expect(email?.getAttribute('href')).toBe('mailto:ming@example.com');
-    expect(email?.textContent?.trim()).toBe('ming@example.com');
+    // 畫面上桌機顯示完整地址、手機顯示「Email」；讀屏念完整地址；紙上印完整地址。
+    expect(email?.querySelector('.screen-label .full')?.textContent?.trim()).toBe(
+      'ming@example.com',
+    );
+    expect(email?.querySelector('.screen-label .short')?.textContent?.trim()).toBe('Email');
+    expect(email?.getAttribute('aria-label')).toBe('Email ming@example.com');
+    expect(email?.querySelector('.print-only')?.textContent?.trim()).toBe('ming@example.com');
 
     const github = page.querySelector<HTMLAnchorElement>('a[href*="github.com"]');
     expect(github?.getAttribute('href')).toBe('https://github.com/ming-wang');
-    // 畫面上顯示短的寫法；完整網址只印在紙上（見「只供列印的完整網址」）。
-    expect(github?.querySelector('.screen-label')?.textContent?.trim()).toBe(
+    // 畫面上桌機顯示短的帳號網址、手機顯示「GitHub」；完整網址只印在紙上（見「只供列印的完整網址」）。
+    expect(github?.querySelector('.screen-label .full')?.textContent?.trim()).toBe(
       'github.com/ming-wang',
     );
+    expect(github?.querySelector('.screen-label .short')?.textContent?.trim()).toBe('GitHub');
+    expect(github?.getAttribute('aria-label')).toBe('GitHub github.com/ming-wang');
   });
 
   it('有個人照時顯示圖片與替代文字', async () => {
@@ -91,7 +99,7 @@ describe('主頁路由：抬頭', () => {
     expect(link?.textContent?.trim()).toBe('https://ming.example.com/');
   });
 
-  // 紙上點不了連結，GitHub 印完整網址才打得出來；畫面上維持短的 github.com/帳號。
+  // 紙上點不了連結，GitHub 印完整網址才打得出來；畫面上是短的帳號網址或「GitHub」按鈕。
   it('抬頭的 GitHub 連結有一段只供列印的完整網址', async () => {
     const page = await openRoute('/', fakeSiteContent());
 

@@ -132,6 +132,14 @@ describe('案例研究路由：Agent 工作流', () => {
     expect(backLinks.every((link) => link.getAttribute('href') === './')).toBe(true);
   });
 
+  it('頂欄姓名左邊有返回箭頭，連回履歷', async () => {
+    const page = await openRoute(CASE_STUDY_URL, fakeSiteContent());
+
+    const back = page.querySelector('header a[aria-label="回到履歷"]');
+    expect(back?.getAttribute('href')).toBe('./');
+    expect(back?.nextElementSibling?.classList.contains('me')).toBe(true);
+  });
+
   it('分頁標題是案例研究名稱加上姓名', async () => {
     await openRoute(CASE_STUDY_URL, fakeSiteContent());
 

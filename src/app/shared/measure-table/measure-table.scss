@@ -1,0 +1,67 @@
+/* 量測表：沒有框線，只靠欄位對齊；數字用等寬數字，優化前後上下對得齊。 */
+:host {
+  display: block;
+
+  @media print {
+    display: none;
+  }
+}
+
+figure {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 6px 0 0 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+thead th {
+  padding-top: 0;
+  padding-bottom: 4px;
+  color: var(--ink-meta);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+thead th:first-child,
+tbody th {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* 量測名稱可以換行，數字欄不換行。 */
+tbody th {
+  padding-right: 8px;
+  color: var(--ink-body);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.before {
+  color: var(--ink-meta);
+  font-size: 14px;
+}
+
+.after {
+  padding-left: 12px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: var(--ink-meta);
+  font-size: 12px;
+  line-height: 1.6;
+}
