@@ -1,7 +1,7 @@
 @use 'breakpoints';
 @use 'typography';
 
-/* 流程圖：方塊是 2px 墨框紙片、3px 硬陰影；框起來的組用 2px 墨色虛線，左上角墨底標籤。
+/* 流程圖：方塊是細框圓角卡片、柔和陰影；框起來的組用虛線圓角框，左上角深色標籤。
    顏色只用全站色彩變數。 */
 :host {
   display: block;
@@ -36,28 +36,29 @@ ol {
 
 .entry-note {
   font-size: 12px;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 
   span {
     font-size: 14px;
-    color: var(--press-ink);
+    color: var(--ink);
   }
 }
 
 .step {
   padding: 7px 9px;
-  border: 2px solid var(--press-ink);
-  background: var(--paper-cream);
-  box-shadow: 3px 3px 0 var(--press-ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  box-shadow: var(--soft-shadow);
   font-weight: 700;
 
-  /* 發佈正式版：收不回的一步，墨底米白字。 */
+  /* 發佈正式版：收不回的一步，深褐底暖白字。 */
   &.release {
-    background: var(--press-ink);
-    color: var(--paper-cream);
+    background: var(--ink);
+    color: var(--cream);
 
     .step-note {
-      color: color-mix(in srgb, var(--paper-cream) 80%, transparent);
+      color: color-mix(in srgb, var(--cream) 80%, transparent);
     }
   }
 
@@ -72,14 +73,15 @@ ol {
   display: block;
   font-size: 12px;
   font-weight: 400;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 /* 框起來的組：標籤壓在虛線左上角。 */
 .group {
   position: relative;
   padding: 28px 10px 10px;
-  border: 2px dashed var(--press-ink);
+  border: 1px dashed var(--ink-soft);
+  border-radius: 16px;
 
   @media (max-width: breakpoints.$narrow-max) {
     padding-inline: 8px;
@@ -88,11 +90,12 @@ ol {
 
 .group-label {
   position: absolute;
-  top: -2px;
-  left: -2px;
-  padding: 0 8px;
-  background: var(--press-ink);
-  color: var(--paper-cream);
+  top: -1px;
+  left: -1px;
+  padding: 0 10px;
+  border-radius: 16px 0 10px;
+  background: var(--ink);
+  color: var(--cream);
   font-size: 12px;
   font-weight: 700;
 }
@@ -130,7 +133,7 @@ ol {
   margin-bottom: 4px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 /* 泳道裡由上而下的步驟，之間畫向下箭頭。 */

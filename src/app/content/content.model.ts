@@ -42,7 +42,7 @@ export interface ReleasePipelineCaseStudy {
   readonly judgement: PipelineJudgement;
 }
 
-/** 規模數字，例如「5 個共用套件」：數字用 Bungee，所以和說明分開存。 */
+/** 規模數字，例如「5 個共用套件」：數字用粗體大字，所以和說明分開存。 */
 export interface ScaleFigure {
   readonly value: string;
   readonly label: string;
@@ -219,12 +219,12 @@ export interface CalendarCaseStudy {
 
 /**
  * 行事曆案例研究「親手試試」tab 裡的 Demo：用 FullCalendar v6 和假資料重現優化前後，讀者自己切換、量測。
- * 數字依讀者的裝置而定，結果表標一張「示意」貼紙，不和案例研究的正式數字混在一起。
+ * 數字依讀者的裝置而定，結果表標一張「示意」標籤，不和案例研究的正式數字混在一起。
  */
 export interface CalendarDemoContent {
   /** 一句話說明怎麼操作，例如切換模式會重新量測、點日期會量回應。 */
   readonly instructions: string;
-  /** 結果表標題，接在「示意」貼紙後面，例如「量測結果（毫秒）」；後面由頁面接上約略筆數。 */
+  /** 結果表標題，接在「示意」標籤後面，例如「量測結果（毫秒）」；後面由頁面接上約略筆數。 */
   readonly resultCaption: string;
   /** 每天的行程筆數，依視窗寬度分開設定；目前桌機與手機都和案例研究一致（約 2,100 筆）。 */
   readonly eventsPerDay: Readonly<Record<DemoViewport, number>>;
@@ -300,7 +300,7 @@ export interface CodeSample {
   readonly code: string;
 }
 
-/** 一條工作方式：短標題做成貼紙，一句說明放在紙片上（撞色上只放短標籤）。 */
+/** 一條工作方式：短標題做成色塊膠囊，一句說明放在卡片上（色塊上只放短標籤）。 */
 export interface WorkingPrinciple {
   /** 例如「先量測再優化」。 */
   readonly title: string;
@@ -469,23 +469,38 @@ export interface Metric {
   readonly label: string;
   /** 例如「約 1 分鐘以上」。 */
   readonly before: string;
-  /** 優化後的數字用 Bungee 顯示，它只排得了數字，所以數值和單位分開存。 */
+  /** 優化後的數字用粗體大字顯示，單位縮小跟在後面，所以數值和單位分開存。 */
   readonly after: MetricValue;
   /** 幅度，例如「縮短約 96%」「每衝刺省下約 1 小時人力」。 */
   readonly change: string;
+  /**
+   * 優化後不適合寫成數字時的說法，例如發版從約 60 分鐘人工變成「一鍵觸發」：寫成大大的 0 分鐘像在誇大。
+   * 有填時，數字牌與量測表都用這段字取代 `after` 的數值與單位。
+   */
+  readonly afterText?: string;
 }
 
 export interface MetricValue {
-  /** 只放數字與標點；Bungee 沒有全形「～」，範圍用「–」，例如 `25–30`。 */
+  /** 只放數字與標點；範圍用半形「–」，和大字的字型一致，例如 `25–30`。 */
   readonly value: string;
-  /** 例如「秒」「毫秒」「分鐘」，用宋體顯示。 */
+  /** 例如「秒」「毫秒」「分鐘」，縮小顯示在數字後面。 */
   readonly unit: string;
 }
 
-/** 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。畫面上以「量測：條件；量測方式。」接在做法下面。 */
+export interface Headline {
+  readonly text: string;
+  readonly emphasis?: string;
+}
+
+/**
+ * 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。
+ * 畫面上在做法下面接成一句「量測：」加條件加量測方式，照寫的原樣連在一起，不另外加標點：
+ * 每段自己帶結尾的「。」或「，」，像一般中文那樣讀，不用「；」硬接。
+ */
 export interface Evidence {
-  /** 資料量或測試條件。 */
+  /** 資料量或測試條件，結尾自己帶「。」或「，」，例如「約兩千多筆行程。」。 */
   readonly condition: string;
+  /** 量測方式，結尾帶「。」，例如「用 DevTools Performance 量。」。 */
   readonly method: string;
   /**
    * 本人與團隊的分工界線，只在確實有團隊分工時填。
@@ -503,6 +518,11 @@ interface AchievementBase {
   /** 亮點排序：數字越小越前面，決定成果在工作經歷內的顯示順序；在全部成果中不重複。 */
   readonly highlightRank: number;
   readonly title: string;
+  /**
+   * 成果式標題：有填時，卡片大標改寫成這句成果，專案名稱 `title` 變成上方小字；紙上仍印專案名稱。
+   * `emphasis` 接在句尾、用強調色襯線字，放結果本身，例如「0.5 秒」「按一下」。
+   */
+  readonly headline?: Headline;
   /** 白話的結果摘要，顯示在標題下方；一張卡講兩種情境時用 `
 ` 換行，畫面上各自成段。 */
   readonly summary: string;

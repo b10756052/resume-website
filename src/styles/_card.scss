@@ -1,15 +1,19 @@
 @use 'breakpoints';
+@use 'typography';
 
-// DESIGN.md 的紙片卡（作品卡、成果卡、成長歷程卡、工作方式）：米白紙面、2px 墨線、Paper lift 硬陰影。
-// 紙片一律擺正（DESIGN.md The Straight Paper Rule）；成果卡的底板用 $shadow 換掉陰影。
+// DESIGN.md 的卡片（作品卡、成果卡、成長歷程卡、工作方式）：74% 暖白玻璃、小而柔的陰影、22px 圓角。
 // 內含 @media，各區塊自己的宣告寫在 include 之前。
-@mixin paper($shadow: 4px 4px 0 var(--press-ink)) {
-  background: var(--paper-cream);
-  border: 2px solid var(--press-ink);
+@mixin paper {
+  @include typography.glass($background: var(--glass-card), $shadow: var(--card-shadow));
+  border-radius: var(--radius);
   padding: 22px 26px;
-  box-shadow: $shadow;
 
   @media (max-width: breakpoints.$mobile-max) {
     padding: 18px;
+  }
+
+  /* 紙上是白紙加細線框，圓角縮小到 3mm，和網站同一種圓潤但不佔版面。 */
+  @media print {
+    border-radius: 3mm;
   }
 }

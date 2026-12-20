@@ -9,14 +9,14 @@
   padding: 1px 4px;
   font-size: 12px;
   line-height: 1.5;
-  color: var(--press-ink);
+  color: var(--ink);
 }
 
 .time {
   @include typography.label;
   flex: none;
   font-size: 12px;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 .text {

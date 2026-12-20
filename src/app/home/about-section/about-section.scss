@@ -33,14 +33,9 @@
   @include rail.what;
 }
 
-/* 成長歷程卡：紙片卡，上緣一道 10px 階段色。 */
+/* 成長歷程卡：玻璃卡片；階段色在時間軌節點與里程碑標籤的圓點上。 */
 .card {
   @include card.paper;
-}
-
-/* 紙片卡 mixin 會寫入 2px 墨框；上緣寫在另一條規則，才蓋得過它（mixin 內含 @media，宣告不能接在 include 後面）。 */
-.stage .card {
-  border-top: 10px solid var(--node);
 }
 
 h3 {
@@ -57,7 +52,7 @@ h3 {
   list-style: none;
   padding: 0;
   margin-top: 12px;
-  border-top: 2px dashed var(--press-ink);
+  border-top: 1px solid var(--line);
 
   /* 標籤在左、摘要在右；手機寬度不夠，標籤改放在摘要上方。 */
   li {
@@ -78,40 +73,50 @@ h3 {
     @include typography.label;
     margin-left: 6px;
     font-size: 12px;
-    color: var(--faded-ink);
+    color: var(--ink-soft);
     white-space: nowrap;
   }
 }
 
-/* 里程碑標籤：墨底米白字，左側 5px 階段色邊；字不直接放在橄欖等低對比色上（DESIGN.md 成長歷程里程碑標籤）。 */
+/* 里程碑標籤：淺赭底深赭字，前面一顆階段色圓點；字不直接放在苔綠等低對比色上（DESIGN.md 成長歷程里程碑標籤）。 */
 code {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 12.5px;
-  font-weight: 700;
   white-space: nowrap;
-  background: var(--press-ink);
-  color: var(--paper-cream);
-  padding: 1px 7px;
-  border-left: 5px solid var(--node);
+  background: var(--chip);
+  color: var(--accent-strong);
+  padding: 1px 9px;
+  border-radius: 10px;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--node);
+  }
 }
 
-/* 階段色依序橄欖、鈷藍、梅紫、墨（現在最重）；節點形狀圓→方→三角。 */
+/* 階段色依序苔綠、深赭、梅紫、墨（現在最重）；節點形狀圓→方→三角。 */
 .stage {
   &:nth-child(4n + 1) {
-    --node: var(--olive-moss);
+    --node: var(--moss);
   }
 
   &:nth-child(4n + 2) {
-    --node: var(--cobalt-pin);
+    --node: var(--accent-strong);
   }
 
   &:nth-child(4n + 3) {
-    --node: var(--plum-press);
+    --node: var(--plum);
   }
 
   &:nth-child(4n) {
-    --node: var(--press-ink);
+    --node: var(--ink);
   }
 
   &:nth-child(3n + 1) .when {
@@ -123,7 +128,7 @@ code {
   }
 }
 
-/* 工作方式：標題是撞色貼紙，說明放在同一張紙片上（DESIGN.md 工作方式貼紙、The Paper Under Words Rule）。 */
+/* 工作方式：標題是色塊膠囊，說明放在同一張玻璃卡片上（DESIGN.md 工作方式膠囊）。 */
 .principles {
   list-style: none;
   display: grid;
@@ -141,43 +146,42 @@ code {
   }
 }
 
-/* 貼紙底色依位置輪替：芥末、米白、墨、鈷藍、米白、梅紫；擺正，只有標價籤歪（DESIGN.md The Straight Paper Rule）。 */
+/* 膠囊底色依位置輪替：蜂蜜、淺赭、深赭、深褐、淺赭、梅紫。 */
 .sticker {
   display: inline-block;
   font-size: 18px;
   font-weight: 700;
   padding: 8px 16px;
-  border: 2px solid var(--press-ink);
-  box-shadow: 3px 3px 0 var(--press-ink);
+  border-radius: 18px;
   background: var(--sticker);
-  color: var(--sticker-ink, var(--press-ink));
+  color: var(--sticker-ink, var(--ink));
 }
 
 .principles > li {
   &:nth-child(6n + 1) {
-    --sticker: var(--mustard-marker);
+    --sticker: var(--honey);
   }
 
   &:nth-child(6n + 2) {
-    --sticker: var(--paper-cream);
+    --sticker: var(--chip);
   }
 
   &:nth-child(6n + 3) {
-    --sticker: var(--press-ink);
-    --sticker-ink: var(--paper-cream);
+    --sticker: var(--accent);
+    --sticker-ink: var(--cream);
   }
 
   &:nth-child(6n + 4) {
-    --sticker: var(--cobalt-pin);
-    --sticker-ink: var(--paper-cream);
+    --sticker: var(--accent-strong);
+    --sticker-ink: var(--cream);
   }
 
   &:nth-child(6n + 5) {
-    --sticker: var(--paper-cream);
+    --sticker: var(--chip);
   }
 
   &:nth-child(6n) {
-    --sticker: var(--plum-press);
-    --sticker-ink: var(--paper-cream);
+    --sticker: var(--plum);
+    --sticker-ink: var(--cream);
   }
 }

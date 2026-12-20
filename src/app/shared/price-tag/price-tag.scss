@@ -1,134 +1,166 @@
 @use 'breakpoints';
 
-/* 標價籤：紅底、2px 墨框、Tag lift，旋轉 2° 與 -1.5° 交錯；全頁唯一大面積的紅，也是唯一歪的東西（DESIGN.md The Straight Paper Rule）。 */
+/* 數字牌（襯線單欄）：一列一個指標，左邊名稱與「原本・幅度」小字，右邊深赭襯線大數字；上面一條粗線。
+   畫面上只出現在案例研究頁，履歷頁只在紙上印。 */
 :host {
-  display: block;
-  background: var(--result-red);
-  color: var(--paper-cream);
-  border: 2px solid var(--press-ink);
-  box-shadow: 5px 5px 0 var(--press-ink);
-  padding: 14px 20px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label after'
+    'meta after';
+  align-items: end;
+  gap: 4px 12px;
   min-width: 240px;
-  transform: rotate(2deg);
+  max-width: 360px;
+  padding: 12px 0;
+  /* 只畫上粗線，不畫底線：案例研究頁數字牌下面接著小節標題的細線，兩條線疊在一起很怪。 */
+  border-top: 2px solid var(--ink-body);
 
   @media (max-width: breakpoints.$mobile-max) {
     min-width: 0;
+    max-width: none;
   }
 
-  /* 紙上變成紅框紅字的單行：「名稱 優化前 → 優化後 幅度」，不歪、不加陰影，底色不印（DESIGN.md Layout 列印）。 */
+  /* 紙上變成強調色細框的單行：「名稱 優化前 → 優化後 幅度」，不加陰影，底色不印（DESIGN.md Layout 列印）。 */
   @media print {
     display: flex;
     align-items: baseline;
     gap: 1.5mm;
     inline-size: fit-content;
     min-width: 0;
+    margin: 0;
     padding: 0.5mm 2mm;
     background: none;
-    color: var(--result-red);
-    border: 1px solid var(--result-red);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 0;
     box-shadow: none;
-    transform: none;
     white-space: nowrap;
   }
 }
 
-:host(:nth-child(even)) {
-  transform: rotate(-1.5deg);
-
+.price-label {
+  grid-area: label;
+  align-self: start;
+  color: var(--ink-stage);
+  font-size: 13px;
   @media print {
-    transform: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-family: var(--font-sans);
+    font-size: 8pt;
+    line-height: inherit;
+    letter-spacing: 0;
   }
 }
 
-.price-label {
-  font-size: 13px;
+.price-after {
+  grid-area: after;
+  color: var(--accent);
+  font-family: var(--font-serif-number);
+  font-size: 40px;
+  line-height: 1;
   font-weight: 700;
+  white-space: nowrap;
 
+  /* 手機上縮一號，「25–30 秒」這種長數字旁邊的名稱才不會被擠成好幾行。 */
+  @media (max-width: breakpoints.$mobile-max) {
+    font-size: 34px;
+  }
+
+  /* 優化後寫成文字（例如「一鍵觸發」）時縮小，不像數字那麼搶。 */
+  .after-text {
+    font-size: 0.7em;
+
+    @media print {
+      font-size: inherit;
+    }
+  }
+
+  small {
+    margin-left: 0.15em;
+    font-family: var(--font-sans);
+    font-size: 16px;
+
+    @media print {
+      font-size: inherit;
+    }
+  }
+
+  &::before {
+    @media print {
+      content: '→ ' / '';
+    }
+  }
   @media print {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-family: var(--font-sans);
     font-size: 8pt;
+    line-height: inherit;
+    letter-spacing: 0;
+    font-weight: 700;
   }
 }
 
 .price-before {
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1.4;
-  margin-top: 4px;
+  display: inline;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--paper-cream) 88%, transparent);
 
+  &::before {
+    content: '原本 ';
+
+    @media print {
+      content: none;
+    }
+  }
   @media print {
-    margin-top: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    font-family: var(--font-sans);
     font-size: 8pt;
     line-height: inherit;
-    color: inherit;
-  }
-
-  s {
-    text-decoration-thickness: 2px;
-
-    @media print {
-      text-decoration-thickness: 1px;
-    }
-  }
-}
-
-/* Bungee 只寫數字，單位交給宋體（DESIGN.md The Bungee Digits Only Rule）。 */
-.price-after {
-  font-family: var(--font-number);
-  font-size: 76px;
-  line-height: 1;
-  white-space: nowrap;
-  text-shadow: 4px 4px 0 var(--press-ink);
-
-  small {
-    font-family: var(--font-serif);
-    font-weight: 900;
-    font-size: 0.4em;
-    margin-left: 0.1em;
-    text-shadow: none;
-
-    @media print {
-      font-size: 0.75em;
-    }
-  }
-
-  @media (max-width: breakpoints.$mobile-max) {
-    font-size: 52px;
-  }
-
-  @media print {
-    font-size: 11pt;
-    text-shadow: none;
-  }
-
-  /* 單行裡的「→」只是視覺提示，讀屏已經念「優化前／優化後」。 */
-  &::before {
-    @media print {
-      content: '→ ' / '';
-      font-family: var(--font-sans);
-      font-size: 8pt;
-    }
+    letter-spacing: 0;
   }
 }
 
 .price-change {
-  display: inline-block;
-  margin-top: 8px;
-  background: var(--paper-cream);
-  color: var(--press-ink);
-  border: 2px solid var(--press-ink);
-  padding: 1px 8px;
-  font-size: 13.5px;
-  font-weight: 700;
+  display: inline;
 
+  &::before {
+    content: '\00a0·\00a0';
+
+    @media print {
+      content: none;
+    }
+  }
   @media print {
-    margin-top: 0;
+    margin: 0;
     padding: 0;
     border: 0;
-    background: none;
     color: inherit;
+    font-family: var(--font-sans);
     font-size: 8pt;
+    line-height: inherit;
+    letter-spacing: 0;
+  }
+}
+
+/* 原本與幅度：一段 12px 小字，幅度接在後面、太長就照一般文字換行。 */
+.price-meta {
+  grid-area: meta;
+  color: var(--ink-meta);
+  font-size: 12px;
+  line-height: 1.6;
+
+  @media print {
+    display: contents;
   }
 }
 

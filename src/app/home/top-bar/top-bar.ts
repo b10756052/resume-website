@@ -7,7 +7,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Profile, Project } from '../../content/content.model';
+import { Project } from '../../content/content.model';
+import { SiteNav } from '../../shared/site-nav/site-nav';
 
 /** 主頁各區塊的錨點 id，和各區塊 template 上的 `id` 一致（路由測試檢查每個連結都找得到區塊）。 */
 enum SectionId {
@@ -26,9 +27,10 @@ interface SectionLink {
 
 type SectionLinkView = SectionLink & { readonly href: string };
 
-/** sticky 頂欄：左側姓名，右側區塊導覽；手機（≤860px）把導覽收進「目錄」按鈕展開的目錄紙片。 */
+/** 履歷頁的浮動頂欄：全站導覽膠囊裡多放一排區塊連結；手機（≤860px）把區塊連結收進「目錄」按鈕展開的目錄卡片。 */
 @Component({
   selector: 'app-top-bar',
+  imports: [SiteNav],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './top-bar.html',
   styleUrl: './top-bar.scss',
@@ -48,7 +50,6 @@ export class TopBar {
     { id: SectionId.Contact, label: '聯絡' },
   ];
 
-  readonly profile = input.required<Profile>();
   readonly projects = input.required<readonly Project[]>();
 
   // 沒有作品時作品區塊整個不出現，連結也一起拿掉，導覽才不會指向不存在的區塊。

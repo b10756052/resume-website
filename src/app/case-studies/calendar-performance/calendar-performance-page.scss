@@ -2,7 +2,7 @@
 @use 'reading-page';
 @use 'typography';
 
-/* 案例研究是要讀完的頁面：抬頭、每個階段、判斷各一張不歪的紙片，一次讀一個階段；
+/* 案例研究是要讀完的頁面：抬頭、每個階段、判斷各一張閱讀卡片，一次讀一個階段；
    視覺重點只留各階段的標價籤與圖解，其餘裝飾減到最少。 */
 .card {
   @include reading-page.paper;
@@ -28,17 +28,17 @@ h1 {
   @include reading-page.step-list;
 }
 
-/* tab：資料夾式，貼在下面紙片的上緣（DESIGN.md 案例研究頁 tab）。main 的間距是 40px，往下拉 40px 再壓住 2px 框線。 */
+/* tab：膠囊分段鈕，放在下面卡片上方 12px（DESIGN.md 案例研究頁 tab）；main 的間距是 40px，往上收回 28px。 */
 .tabs {
   @include reading-page.page-tabs;
-  margin-bottom: calc(-1 * var(--space-lg) - 2px);
+  margin-bottom: calc(-1 * var(--space-lg) + 12px);
 }
 
 .tab {
   @include reading-page.page-tab;
 }
 
-/* tab 的內容：紙片一張接一張；[hidden] 時不能被 display: grid 蓋掉。 */
+/* tab 的內容：卡片一張接一張；[hidden] 時不能被 display: grid 蓋掉。 */
 .panel:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -46,7 +46,7 @@ h1 {
 }
 
 .loading {
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 /* 階段卡的開頭：左邊標題與測試條件，右邊這個階段的標價籤；手機上下排。 */
@@ -72,7 +72,7 @@ h2 {
 .condition {
   @include typography.label;
   margin-top: var(--space-xs);
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 h3 {
@@ -101,7 +101,7 @@ h3 {
   margin-top: var(--space-sm);
 }
 
-/* 做法清單：每項一列，列首是可控／不可控的標籤，列與列之間是牛皮紙細線。 */
+/* 做法清單：每項一列，列首是可控／不可控的標籤，列與列之間是細線。 */
 .fixes {
   padding: 0;
   list-style: none;
@@ -111,7 +111,7 @@ h3 {
   }
 
   li + li {
-    border-top: 1px solid var(--kraft-rule);
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -122,25 +122,26 @@ h3 {
   gap: 6px 10px;
 }
 
-/* 墨底是自己能根治的，米白虛框是只能降低成本的第三方；'third-party' 對應 FixScope.ThirdParty 的值。 */
+/* 深赭底是自己能根治的，暖白虛框是只能降低成本的第三方；'third-party' 對應 FixScope.ThirdParty 的值。 */
 .scope {
   @include typography.label;
-  padding: 1px 8px;
-  border: 2px solid var(--press-ink);
-  background: var(--press-ink);
-  color: var(--paper-cream);
+  padding: 1px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--cream);
 
   &[data-scope='third-party'] {
-    border-style: dashed;
-    background: var(--paper-cream);
-    color: var(--press-ink);
+    border: 1px dashed var(--ink-soft);
+    background: var(--cream);
+    color: var(--ink);
   }
 }
 
 .saving {
   font-size: 14px;
   font-weight: 700;
-  color: var(--faded-ink);
+  color: var(--ink-soft);
 }
 
 .fix-text {
@@ -151,7 +152,6 @@ h3 {
 
 .code-row {
   margin-top: var(--space-xs);
-  border-block: 1px solid var(--kraft-rule);
 }
 
 .sample {

@@ -73,6 +73,34 @@ describe('主頁路由：工作經歷', () => {
     expect(textsOf(achievementCard(page, '測試成果乙'), '.summary')).toEqual(['乙的摘要。']);
   });
 
+  // 成果式標題：招募者第一眼讀到的是結果，專案名稱退成上方小字；紙上仍印專案名稱（由樣式切換）。
+  it('有成果式標題時，大標寫成果、句尾的結果另外標出，專案名稱變成上方小字', async () => {
+    const content = fakeSiteContent();
+    const [experience] = content.experiences;
+    const page = await openRoute('/', {
+      ...content,
+      experiences: [
+        {
+          ...experience,
+          achievements: experience.achievements.map((achievement) =>
+            achievement.title === '測試成果乙'
+              ? { ...achievement, headline: { text: '測試載入從 20 秒變成', emphasis: '2 秒' } }
+              : achievement,
+          ),
+        },
+      ],
+    });
+
+    const [article] = experienceArticles(page);
+    const headline = article.querySelector('h3.headline');
+    expect(headline?.textContent?.replace(/\s+/g, ' ').trim()).toBe('測試載入從 20 秒變成 2 秒');
+    expect(headline?.querySelector('.emphasis')?.textContent?.trim()).toBe('2 秒');
+    expect(headline?.closest('li')?.querySelector('.project')?.textContent?.trim()).toBe(
+      '測試成果乙',
+    );
+    expect(textsOf(article, 'h3')).toContain('測試成果甲');
+  });
+
   // 成果依亮點排序而不是時間，時間欄寫日期看起來像排錯了；改放和成長歷程里程碑同一套的 commit 風格標籤。
   it('每項成果的時間欄顯示 commit 風格標籤，不顯示日期', async () => {
     const page = await openRoute('/', fakeSiteContent());
@@ -190,9 +218,23 @@ describe('主頁路由：怎麼做到的', () => {
   it('帶數字的成果展開後，做法下面多一行量測說明（條件與量測方式）', async () => {
     const page = await openRoute('/', fakeSiteContent());
 
-    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p')).toEqual([
+    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p, figcaption')).toEqual([
       '乙的做法說明。',
-      '量測：測試用條件：1,000 筆資料；測試用量測方式。',
+      '量測：測試用條件：1,000 筆資料。測試用量測方式。',
+    ]);
+  });
+
+  // 卡片上不放數字區，想查證的人展開後看量測表：優化前、優化後與量測說明。
+  it('帶數字的成果展開後有量測表，每個指標一列', async () => {
+    const page = await openRoute('/', fakeSiteContent());
+
+    const table = howItWasDonePanel(page, '測試成果乙').querySelector('table');
+    const rows = Array.from(table?.querySelectorAll('tbody tr') ?? [], (row) =>
+      Array.from(row.children, (cell) => cell.textContent?.trim()),
+    );
+    expect(rows).toEqual([
+      ['測試載入', '20 秒', '2 秒'],
+      ['測試互動', '900 毫秒', '90 毫秒'],
     ]);
   });
 
@@ -203,18 +245,18 @@ describe('主頁路由：怎麼做到的', () => {
       withHowItWasDone(fakeSiteContent(), '情境一：乙一。\n情境二：乙二。'),
     );
 
-    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p')).toEqual([
+    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p, figcaption')).toEqual([
       '情境一：乙一。',
       '情境二：乙二。',
-      '量測：測試用條件：1,000 筆資料；測試用量測方式。',
+      '量測：測試用條件：1,000 筆資料。測試用量測方式。',
     ]);
   });
 
   it('有團隊分工時，量測說明再加上團隊分工', async () => {
     const page = await openRoute('/', withTeamSplit(fakeSiteContent(), '測試用團隊分工'));
 
-    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p')).toContain(
-      '量測：測試用條件：1,000 筆資料；測試用量測方式；團隊分工：測試用團隊分工。',
+    expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p, figcaption')).toContain(
+      '量測：測試用條件：1,000 筆資料。測試用量測方式。團隊分工：測試用團隊分工。',
     );
   });
 

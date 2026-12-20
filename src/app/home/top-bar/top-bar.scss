@@ -1,11 +1,13 @@
 @use 'breakpoints';
 
-/* sticky 要放在 host：header 的父層只有它自己那麼高，貼在 header 上會黏不住。 */
+/* sticky 要放在 host：header 的父層只有它自己那麼高，貼在 header 上會黏不住。
+   膠囊離畫面上緣 --top-bar-inset，捲動時浮在內容上（設計稿 A 首頁的導覽）。 */
 :host {
   position: sticky;
-  top: 0;
+  top: var(--top-bar-inset);
   z-index: 9;
   display: block;
+  margin-top: var(--top-bar-inset);
 
   /* 頂欄只是網站導覽，紙上不印。 */
   @media print {
@@ -13,30 +15,7 @@
   }
 }
 
-/* 米色半透明加模糊，底部 2px 墨線（DESIGN.md Layout 頂欄）。手機的目錄紙片以它定位。 */
-.top {
-  position: relative;
-  background: color-mix(in srgb, var(--corkboard-sand) 95%, transparent);
-  backdrop-filter: blur(6px);
-  border-bottom: 2px solid var(--press-ink);
-}
-
-.bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-sm);
-  /* 扣掉 .top 的 2px 底線，整條頂欄才是 --top-bar-height。 */
-  min-height: calc(var(--top-bar-height) - 2px);
-}
-
-.me {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 17px;
-}
-
-/* 手機「目錄」按鈕（DESIGN.md Buttons（手機目錄））：44px 方塊只放圖示，桌機不出現。 */
+/* 手機「目錄」按鈕（DESIGN.md Buttons（手機目錄））：44px 圓形只放圖示，桌機不出現。 */
 .menu-button {
   display: none;
   justify-content: center;
@@ -46,11 +25,10 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 0;
-  background: var(--press-ink);
-  color: var(--paper-cream);
+  border-radius: 22px;
+  background: var(--glass-button);
+  color: var(--ink);
   cursor: pointer;
-  box-shadow: 3px 3px 0 var(--mustard-marker);
 
   @media (max-width: breakpoints.$mobile-max) {
     display: inline-flex;
@@ -59,12 +37,13 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       background-color 0.16s ease-out,
-      box-shadow 0.16s ease-out;
+      color 0.16s ease-out;
   }
 
+  &:hover,
   &[aria-expanded='true'] {
-    background: var(--cobalt-pin);
-    box-shadow: 3px 3px 0 var(--press-ink);
+    background: var(--cream);
+    color: var(--accent-strong);
   }
 }
 
@@ -115,18 +94,19 @@
   }
 }
 
-/* 桌機是頂欄右側的一排連結；手機變成頂欄下方的目錄紙片（DESIGN.md 目錄紙片），
-   收合時 visibility: hidden，鍵盤也跳不進去。 */
+/* 桌機是姓名右邊的一排連結；
+   手機變成膠囊下方 12px 的目錄卡片（DESIGN.md 目錄卡片），收合時 visibility: hidden，鍵盤也跳不進去。 */
 nav {
   @media (max-width: breakpoints.$mobile-max) {
     position: absolute;
-    /* .top 的定位框不含 2px 底線，底線之下再留 12px。 */
-    top: calc(100% + 2px + 12px);
-    left: 18px;
-    right: 18px;
-    background: var(--paper-cream);
-    border: 2px solid var(--press-ink);
-    box-shadow: 4px 4px 0 var(--press-ink);
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    background: var(--glass-solid);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius);
+    box-shadow: var(--soft-shadow);
     visibility: hidden;
     opacity: 0;
     transform: translateY(-8px);
@@ -157,7 +137,7 @@ nav {
 nav ol {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 2px;
   padding: 0;
   list-style: none;
   font-size: 14px;
@@ -171,7 +151,7 @@ nav ol {
 
 nav li + li {
   @media (max-width: breakpoints.$mobile-max) {
-    border-top: 1px solid var(--kraft-rule);
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -180,26 +160,28 @@ nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 8px;
+  color: var(--ink-soft);
   text-decoration: none;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
 
-  &:hover {
-    text-decoration-line: underline;
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-strong);
   }
 
   @media (max-width: breakpoints.$mobile-max) {
     display: flex;
     min-height: 52px;
     padding: 0 20px;
-    font-family: var(--font-serif);
-    font-weight: 900;
+    font-family: var(--font-display);
+    font-weight: 700;
     font-size: 20px;
+
+    color: var(--ink);
 
     &:hover,
     &:focus-visible {
-      background: var(--corkboard-sand);
-      text-decoration-line: none;
+      background: var(--sand);
     }
   }
 }

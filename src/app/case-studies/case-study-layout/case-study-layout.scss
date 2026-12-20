@@ -5,28 +5,32 @@
   padding-bottom: var(--space-xl);
 }
 
-/* 頂欄：和主頁一樣 sticky、米色半透明、底部 2px 墨線；左側是回到履歷的連結。 */
+/* 導覽膠囊：離畫面上緣 --top-bar-inset，捲動時浮在內容上（和主頁一樣）。 */
 .top {
   position: sticky;
-  top: 0;
+  top: var(--top-bar-inset);
   z-index: 9;
-  background: color-mix(in srgb, var(--corkboard-sand) 95%, transparent);
-  backdrop-filter: blur(6px);
-  border-bottom: 2px solid var(--press-ink);
+  margin-top: var(--top-bar-inset);
 }
 
-.bar {
-  display: flex;
-  justify-content: space-between;
+/* 返回箭頭：和頂欄的圓形按鈕同一種 44px 白色玻璃圓鈕，放在姓名左邊；拉近膠囊左緣，左右留白才對稱。 */
+.back-button {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
   align-items: center;
-  gap: var(--space-sm);
-  min-height: calc(var(--top-bar-height) - 2px);
-}
+  width: 44px;
+  height: 44px;
+  margin: 0 4px 0 -12px;
+  border-radius: 22px;
+  background: var(--glass-button);
+  color: var(--ink);
 
-.me {
-  font-family: var(--font-serif);
-  font-weight: 900;
-  font-size: 17px;
+  &:hover,
+  &:focus-visible {
+    background: var(--cream);
+    color: var(--accent-strong);
+  }
 }
 
 /* 可點高度至少 44px；「←」只是視覺提示。 */
@@ -51,7 +55,7 @@
 
 main {
   display: grid;
-  /* minmax(0, …)：展開的程式碼不會用最長的一行撐寬紙片，改在區塊內橫向捲動。 */
+  /* minmax(0, …)：展開的程式碼不會用最長的一行撐寬卡片，改在區塊內橫向捲動。 */
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-lg);
   padding-top: 56px;

@@ -1,19 +1,6 @@
-<header class="top">
-  <div class="wrap bar">
-    <span class="me">{{ profile().name }} {{ profile().englishName }}</span>
-    <!-- 只在手機出現；原生 button，Enter 與空白鍵就能開合。只有圖示，名稱放在 aria-label。 -->
-    <button
-      #menuButton
-      type="button"
-      class="menu-button"
-      [attr.aria-label]="menuButtonLabel()"
-      [attr.aria-expanded]="menuOpen()"
-      aria-controls="section-menu"
-      (click)="toggleMenu()"
-    >
-      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
-    <!-- 桌機是一排連結，手機是按鈕展開的目錄紙片：同一份連結清單，只換樣式。 -->
+<header class="wrap">
+  <app-site-nav>
+    <!-- 桌機是姓名右邊的一排區塊連結，手機是目錄按鈕展開的目錄卡片：同一份連結清單，只換樣式。 -->
     <nav #menu id="section-menu" aria-label="區塊" [class.open]="menuOpen()">
       <ol>
         @for (link of links(); track link.id) {
@@ -23,5 +10,18 @@
         }
       </ol>
     </nav>
-  </div>
+    <!-- 只在手機出現；原生 button，Enter 與空白鍵就能開合。只有圖示，名稱放在 aria-label。 -->
+    <button
+      #menuButton
+      siteNavEnd
+      type="button"
+      class="menu-button"
+      [attr.aria-label]="menuButtonLabel()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="section-menu"
+      (click)="toggleMenu()"
+    >
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </app-site-nav>
 </header>

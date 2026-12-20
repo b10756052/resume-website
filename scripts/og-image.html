@@ -1,10 +1,11 @@
 <!doctype html>
 <!--
-  連結預覽的分享圖（og:image）原稿，1200×630。輸出成 public/og-image.png，全站四個路由共用。
-  成果數字取自 site-content.ts；數字或姓名、職稱改了要重產：
+  連結預覽的分享圖（og:image）原稿，1200×630，A 暖陽玻璃。輸出成 public/og-image.png，全站共用。
+  成果數字取自 site-content.ts；數字或姓名、職稱改了要重產（要有瀏覽器的電腦）：
     npm run shots -- file:///<repo 絕對路徑>/scripts/og-image.html <輸出資料夾> --selector .og
   再把輸出的 desktop.png 複製成 public/og-image.png。
-  版面：人當主角（姓名置中最大），成果收成紙片上的一排「前 → 後」佐證；只有優化後的數字用結果紅（DESIGN.md）。
+  版面：暖沙底與三顆光斑上一張玻璃卡；小標是職稱，姓名置中最大（深褐字加蜂蜜色螢光筆塊），
+  下方三張白色玻璃小卡寫成果的「前 → 後」，只有優化後的數字用深赭（DESIGN.md）。
   主元素收在中央，LinkedIn／WhatsApp 裁成正方形時姓名仍完整。
 -->
 <html lang="zh-Hant-TW">
@@ -13,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@700&family=Noto+Serif+TC:wght@900&family=Space+Mono:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
     />
     <style>
       * {
@@ -22,113 +23,143 @@
         padding: 0;
       }
       body {
-        font-family: 'Noto Sans TC', system-ui, sans-serif;
-        color: #1e1b18;
+        font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+        color: #2b211b;
         font-synthesis: none;
       }
       .og {
+        position: relative;
         width: 1200px;
         height: 630px;
-        background: #ebe1cb;
+        overflow: hidden;
+        background: #f6ede2;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+      }
+      .apricot {
+        width: 500px;
+        height: 500px;
+        left: 860px;
+        top: -180px;
+        background: rgba(235, 165, 124, 0.84);
+      }
+      .honey {
+        width: 320px;
+        height: 320px;
+        left: -90px;
+        top: 360px;
+        background: rgba(242, 203, 126, 0.86);
+      }
+      .peach {
+        width: 380px;
+        height: 380px;
+        left: 870px;
+        top: 470px;
+        background: rgba(232, 180, 154, 0.84);
+      }
+      .card {
+        position: absolute;
+        inset: 64px 110px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding-top: 78px;
+        border-radius: 44px;
+        background: rgba(255, 250, 244, 0.55);
+        backdrop-filter: blur(28px);
+        border: 2px solid rgba(255, 255, 255, 0.78);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.92),
+          0 14px 52px rgba(120, 60, 20, 0.16);
       }
-      /* 姓名：墨字加芥末螢光筆塊（字身 58%–92%），和網站抬頭同一手法。 */
-      .name {
-        font-family: 'Noto Serif TC', serif;
-        font-weight: 900;
-        font-size: 150px;
-        line-height: 1.05;
-        background: linear-gradient(transparent 58%, #e2a824 58%, #e2a824 92%, transparent 92%);
-        padding: 0 8px;
+      .kicker {
+        margin-top: 58px;
+        color: #a9461f;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
       }
-      .sub {
+      .nameplate {
         display: flex;
         align-items: baseline;
-        gap: 24px;
-        margin-top: 14px;
+        gap: 26px;
+        margin-top: 4px;
+        font-weight: 700;
+      }
+      /* 蜂蜜色螢光筆塊佔字身 58%–92% 的高度，和網站抬頭同一手法。 */
+      .name {
+        padding: 0 8px;
+        font-size: 128px;
+        line-height: 1.15;
+        background: linear-gradient(transparent 58%, #f2cb7e 58%, #f2cb7e 92%, transparent 92%);
       }
       .en {
-        font-family: 'Noto Serif TC', serif;
-        font-weight: 900;
-        font-size: 52px;
-      }
-      .role {
-        font-family: 'Space Mono', ui-monospace, monospace;
-        font-weight: 700;
-        font-size: 26px;
-        letter-spacing: 0.02em;
+        font-size: 46px;
       }
       .results {
-        margin-top: 48px;
-        display: grid;
-        grid-template-columns: repeat(3, auto);
-        background: #f7f0e1;
-        border: 3px solid #1e1b18;
-        box-shadow: 6px 6px 0 #1e1b18;
+        display: flex;
+        gap: 16px;
+        margin-top: 22px;
       }
       .result {
-        padding: 18px 28px 20px;
-        border-left: 2px solid #cdbf9f;
-      }
-      .result:first-child {
-        border-left: 0;
+        width: 296px;
+        height: 150px;
+        /* 左右 28px：最長的標籤（19px）到卡片邊還留約 26px。 */
+        padding: 22px 28px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.67);
+        border: 2px solid rgba(255, 255, 255, 0.9);
       }
       .label {
-        font-size: 18px;
+        color: #5e4a3d;
+        font-size: 19px;
         font-weight: 700;
-        color: #4f4a42;
-      }
-      .change {
-        font-size: 22px;
-        font-weight: 700;
-        margin-top: 4px;
-        white-space: nowrap;
       }
       .change s {
-        color: #4f4a42;
-        text-decoration-thickness: 2px;
+        color: #6b5547;
+        font-size: 19px;
       }
-      /* Bungee 只寫數字，單位交給宋體。 */
       .after {
-        font-family: 'Bungee', sans-serif;
+        color: #a9461f;
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      /* 優化後不是數字時（發版的「一鍵觸發」）：中文字縮小一點，和數字的高度接近。 */
+      .after.text {
         font-size: 40px;
-        color: #be3e2b;
-        margin-left: 6px;
       }
       .unit {
-        font-family: 'Noto Serif TC', serif;
-        font-weight: 900;
-        font-size: 20px;
-        color: #be3e2b;
-        margin-left: 2px;
+        margin-left: 6px;
+        font-size: 22px;
       }
     </style>
   </head>
   <body>
     <div class="og">
-      <div class="name">蘇志傑</div>
-      <div class="sub"><span class="en">Jay Su</span><span class="role">Angular 前端工程師</span></div>
-      <div class="results">
-        <div class="result">
-          <p class="label">行事曆初始載入</p>
-          <p class="change">
-            <s>15 秒</s> → <span class="after">0.5</span><span class="unit">秒</span>
-          </p>
-        </div>
-        <div class="result">
-          <p class="label">每次發版的人工投入</p>
-          <p class="change">
-            <s>約 60 分鐘</s> → <span class="after">0</span><span class="unit">分鐘</span>
-          </p>
-        </div>
-        <div class="result">
-          <p class="label">App 改碼後的建置＋壓縮</p>
-          <p class="change">
-            <s>約 1 分鐘以上</s> → <span class="after">25–30</span><span class="unit">秒</span>
-          </p>
+      <div class="glow apricot"></div>
+      <div class="glow honey"></div>
+      <div class="glow peach"></div>
+      <div class="card">
+        <p class="kicker">ANGULAR 前端工程師</p>
+        <div class="nameplate"><span class="name">蘇志傑</span><span class="en">Jay Su</span></div>
+        <div class="results">
+          <div class="result">
+            <p class="label">行事曆初始載入</p>
+            <p class="change"><s>15 秒</s></p>
+            <p class="after">0.5<span class="unit">秒</span></p>
+          </div>
+          <div class="result">
+            <p class="label">發版人工時間</p>
+            <p class="change"><s>約 60 分鐘</s></p>
+            <p class="after text">一鍵觸發</p>
+          </div>
+          <div class="result">
+            <p class="label">App 改碼後建置</p>
+            <p class="change"><s>1 分鐘以上</s></p>
+            <p class="after">25–30<span class="unit">秒</span></p>
+          </div>
         </div>
       </div>
     </div>

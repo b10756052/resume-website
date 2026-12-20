@@ -1,4 +1,4 @@
-/* 展開列（DESIGN.md 成果展開列）：列高 46px，列首 14px 芥末方塊，展開時變墨色；列與列的分隔線由使用端決定。 */
+/* 展開列（DESIGN.md 成果展開列）：列高 46px，列首 14px 蜂蜜色圓點，展開時變深色；列與列的分隔線由使用端決定。 */
 :host {
   display: block;
 }
@@ -6,7 +6,7 @@
 button {
   font: inherit;
   font-weight: 700;
-  color: var(--press-ink);
+  color: var(--ink);
   width: 100%;
   min-height: 46px;
   display: flex;
@@ -23,8 +23,8 @@ button {
     flex: none;
     width: 14px;
     height: 14px;
-    background: var(--mustard-marker);
-    border: 2px solid var(--press-ink);
+    background: var(--honey);
+    border-radius: 50%;
   }
 
   /* 「＋／－」只是視覺提示，替代文字留空，讀屏只讀 aria-expanded。 */
@@ -35,7 +35,7 @@ button {
   }
 
   &[aria-expanded='true']::before {
-    background: var(--press-ink);
+    background: var(--ink);
   }
 
   &[aria-expanded='true']::after {

@@ -2,7 +2,9 @@
   @for (paragraph of paragraphs(); track $index) {
     <p>{{ paragraph }}</p>
   }
-  @if (measurement(); as measurement) {
+  @if (metrics(); as metrics) {
+    <app-measure-table class="table" [metrics]="metrics" [caption]="measurement()" />
+  } @else if (measurement(); as measurement) {
     <p class="measurement">{{ measurement }}</p>
   }
 </app-disclosure-row>
