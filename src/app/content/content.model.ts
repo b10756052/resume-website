@@ -487,12 +487,12 @@ export interface MetricValue {
   readonly unit: string;
 }
 
-/** 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。畫面上以「量測：條件；量測方式。」接在做法下面。 */
 export interface Headline {
   readonly text: string;
   readonly emphasis?: string;
 }
 
+/** 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。畫面上以「量測：條件；量測方式。」接在做法下面。 */
 export interface Evidence {
   /** 資料量或測試條件。 */
   readonly condition: string;

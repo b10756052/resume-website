@@ -74,7 +74,7 @@ h2 {
   font-size: 18px;
 }
 
-/* 沒有 JavaScript 時六個面板依序排開，每道以小節的虛線與關卡標題分隔；
+/* 沒有 JavaScript 時六個面板依序排開，每道以關卡標題分段；
    切成 tabs 後標題由選取的 tab 表達，不再顯示。 */
 .gate-panel {
   padding-top: var(--space-xs);

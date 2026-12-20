@@ -40,9 +40,9 @@ export const siteContent: SiteContent = {
           id: 'calendar-performance',
           highlightRank: 1,
           title: '行事曆效能優化與重構',
-          headline: { text: '2,100 筆行程的行事曆，打開從 15 秒變成', emphasis: '0.5 秒' },
+          headline: { text: '兩千多筆行程的行事曆，打開從 15 秒變成', emphasis: '0.5 秒' },
           summary:
-            '找出共用元件在每次變更偵測都逼瀏覽器重算版面；再用 OnPush 搭配 Signals 與閒置元件池，點日期格子從 1.75 秒降到 240 毫秒。',
+            '找出共用元件在每次變更偵測都逼瀏覽器重算版面的瓶頸並優化；再用 OnPush 搭配 Signals，讓點月曆日期格子後的反應時間從 1.75 秒縮到 240 毫秒。',
           label: 'perf(calendar)',
           howItWasDone:
             '把共用文字截斷元件讀取尺寸的判斷，移出變更偵測路徑；FullCalendar 內部的版面重算擋不掉，改用官方的 eventContent callback 降低每次的成本。之後再重構頁面與小月曆的 effect，釐清觸發時機與職責。',
@@ -62,9 +62,9 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '初始載入約 2,100 筆行程（每天約 70 筆 × 31 天），點選日期時約 3,100 筆',
+            condition: '初始載入約兩千多筆行程，點日期時約三千多筆',
             method:
-              '以 production build 用 DevTools Performance 量測，Chrome、Edge、Firefox 都能重現',
+              '用 production build 和 DevTools Performance 量，Chrome、Edge、Firefox 都能重現',
           },
         },
         {
@@ -74,11 +74,11 @@ export const siteContent: SiteContent = {
           title: '共用套件發版與 hotfix 自動化',
           headline: { text: '每個衝刺約 60 分鐘的手動發版，變成', emphasis: '按一下' },
           summary:
-            '用 Azure Pipelines 自動化 5 個共用套件的發版：要發哪些套件、升哪個版號，都由 pipeline 依規則判斷。\nhotfix：升版、發佈、裝進使用端專案、寫版本紀錄一鍵完成，每次也能省下約 60 分鐘。',
+            '用 Azure Pipelines 做了兩條發版流程，管理 5 個共用套件。\n例行發版：每個衝刺一次，要發哪些套件、升哪個版號，都由 pipeline 依規則判斷。\nhotfix：升版、發佈、更新到使用套件的專案、寫版本紀錄，按一下就完成。',
           label: 'ci(pipeline)',
           caseStudy: { path: CaseStudyPath.ReleasePipeline, label: '案例研究：看兩條流程' },
           howItWasDone:
-            '例行發版：沒有相依的步驟同時跑，5 個套件各約 10 分鐘的建置不用依序累加成約 50 分鐘。\nhotfix：各分支先同時預檢建置，全部通過才依序發佈；分支版號落後已發佈的版本就擋下，避免發出少了前一個修正的版本。',
+            '例行發版：沒有相依的套件同時建置。5 個套件各要約 10 分鐘，依序跑要將近 50 分鐘，現在 pipeline 在背景約 30 分鐘跑完，不需要人盯著。\nhotfix：各分支先同時檢查能不能建置，全部通過才依序發佈；如果分支的版號比已發佈的還舊就擋下，避免發出少了前一個修正的版本。',
           metrics: [
             {
               label: '發版人工時間',
@@ -89,8 +89,8 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '例行發版每個衝刺一次，hotfix 以一次發佈一個套件計',
-            method: '人工投入是需要有人操作或盯著的時間，一鍵觸發後就能處理其他工作',
+            condition: '人工時間只算需要有人操作或盯著的時間，按下去之後就能去做別的事',
+            method: '例行發版每個衝刺一次，hotfix 以一次發佈一個套件計',
           },
         },
         {
@@ -113,9 +113,8 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition:
-              'App 專案日常開發，從改完程式碼開始建置，到壓縮完成、能在模擬器或實機載入為止',
-            method: '本機開發環境用碼錶計時',
+            condition: '從改完程式碼到能在模擬器或手機上載入',
+            method: '在本機用碼錶計時',
           },
         },
         // skill 的 repo 維持私有，不附連結。
@@ -139,7 +138,7 @@ export const siteContent: SiteContent = {
           title: 'BPM 表單欄位溝通整合',
           headline: { text: '日後新增的表單元件，不用再跨好幾層傳屬性和事件' },
           summary:
-            '把 BPM 表單原本分散在兩種 Subject 的欄位屬性和事件溝通，整合成同一個溝通邏輯層：欄位、layout 和日後新增的元件都透過這一層收發，不用再繞經其他層。',
+            '表單欄位之間傳資料，原本分散在兩種 Subject、要繞過好幾層。我把它整合成一個共用的溝通層，欄位、layout 和之後新增的元件都只要接這一層。',
           label: 'refactor(form)',
           howItWasDone:
             '在表單 dialog 的進入點用裝飾器注入這一層，封裝 Subject 的發送與接收；原本要跨好幾層傳遞的屬性和事件，也能直接放進這一層管理。',
@@ -310,7 +309,7 @@ export const siteContent: SiteContent = {
         {
           kind: MilestoneKind.Metric,
           label: 'ci(pipeline)',
-          summary: '例行發版的人工投入：約 60 分鐘 → 0 分鐘',
+          summary: '例行發版的人工投入：約 60 分鐘 → 按一下',
           date: '2026-09～11',
           achievementId: 'release-branch-pipeline',
         },
@@ -359,7 +358,7 @@ export const siteContent: SiteContent = {
     stages: [
       {
         heading: '第一階段：初始渲染',
-        condition: '約 2,100 筆行程（約 70 筆 × 31 天）',
+        condition: '約兩千多筆行程',
         result: {
           label: '初始渲染',
           before: '約 15 秒',
@@ -440,11 +439,40 @@ checkTruncation(element: HTMLElement): void {
               },
             ],
           },
+          {
+            title: '閒置元件池',
+            scope: FixScope.Controllable,
+            text: '建立行程元件很花時間 → 先重用閒置的元件，不用每次透過 ViewContainerRef 新建；再次載入時再省下 400 多毫秒。',
+            codeSamples: [
+              {
+                caption: 'Before：每次進入 callback 都新建元件',
+                code: `eventContent: (arg) => {
+  const chip = this.viewContainer.createComponent(EventChip);
+  chip.setInput('event', arg.event);
+  // 節點直接交給套件，要先把內容畫好
+  chip.changeDetectorRef.detectChanges();
+  return { domNodes: [chip.location.nativeElement] };
+},`,
+              },
+              {
+                caption: 'After：先拿閒置的元件，沒有才新建',
+                code: `// 行程離開畫面時，元件放回 idleChips 等下次使用
+eventContent: (arg) => {
+  const chip = this.idleChips.pop()
+    ?? this.viewContainer.createComponent(EventChip);
+  chip.setInput('event', arg.event);
+  // 重用的元件也要先把新內容畫好，才交給套件
+  chip.changeDetectorRef.detectChanges();
+  return { domNodes: [chip.location.nativeElement] };
+},`,
+              },
+            ],
+          },
         ],
       },
       {
         heading: '第二階段：點選日期的卡頓',
-        condition: '約 3,100 筆行程，點選日期格子',
+        condition: '約三千多筆行程，點選日期格子',
         result: {
           label: '點選日期的回應',
           before: '約 1.75 秒',
@@ -461,31 +489,6 @@ checkTruncation(element: HTMLElement): void {
             title: '不重複設定行事曆選項',
             scope: FixScope.Controllable,
             text: '重設選項會讓套件重新渲染 → 只在需要時才設定。',
-          },
-          {
-            title: '閒置元件池',
-            scope: FixScope.Controllable,
-            text: 'eventContent 被頻繁呼叫、每次都新建元件 → 先重用閒置的元件；首次渲染再省下 400 多毫秒。',
-            codeSamples: [
-              {
-                caption: 'Before：每次進入 callback 都新建元件',
-                code: `eventContent: (arg) => {
-  const chip = this.viewContainer.createComponent(EventChip);
-  chip.setInput('event', arg.event);
-  return { domNodes: [chip.location.nativeElement] };
-},`,
-              },
-              {
-                caption: 'After：先拿閒置的元件，沒有才新建',
-                code: `// 行程離開畫面時，元件放回 idleChips 等下次使用
-eventContent: (arg) => {
-  const chip = this.idleChips.pop()
-    ?? this.viewContainer.createComponent(EventChip);
-  chip.setInput('event', arg.event);
-  return { domNodes: [chip.location.nativeElement] };
-},`,
-              },
-            ],
           },
         ],
       },
@@ -758,7 +761,8 @@ eventContent: (arg) => {
   - stage: ReleasePackageD
     dependsOn: BumpPackageD
   - stage: WaitForRelease
-    dependsOn: [ReleaseChangedPackages, ReleasePackageD]
+    # 要讀 BumpPackageD 的輸出，就得直接相依它
+    dependsOn: [ReleaseChangedPackages, ReleasePackageD, BumpPackageD]
     variables:
       # 前面 stage 輸出的版號要到執行時才知道，用 runtime expression 讀
       Version: $[ stageDependencies.BumpPackageD.Bump.outputs['SetVersion.Version'] ]`,

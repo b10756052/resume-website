@@ -82,11 +82,9 @@
   line-height: 1.3;
 }
 
-// 卡片內的小節以細線分隔，和成果卡展開列的語彙一致。
+// 小節標題上方只留白、不畫線：卡片裡的線已經夠多，留白就分得出段落。
 @mixin subsection-heading {
-  margin-top: 28px;
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--line);
+  margin-top: var(--space-lg);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 19px;
