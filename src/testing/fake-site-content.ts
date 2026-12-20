@@ -91,8 +91,8 @@ export function fakeSiteContent(): SiteContent {
               },
             ],
             evidence: {
-              condition: '測試用條件：1,000 筆資料',
-              method: '測試用量測方式',
+              condition: '測試用條件：1,000 筆資料。',
+              method: '測試用量測方式。',
             },
           },
         ],

@@ -220,7 +220,7 @@ describe('主頁路由：怎麼做到的', () => {
 
     expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p, figcaption')).toEqual([
       '乙的做法說明。',
-      '量測：測試用條件：1,000 筆資料；測試用量測方式。',
+      '量測：測試用條件：1,000 筆資料。測試用量測方式。',
     ]);
   });
 
@@ -248,7 +248,7 @@ describe('主頁路由：怎麼做到的', () => {
     expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p, figcaption')).toEqual([
       '情境一：乙一。',
       '情境二：乙二。',
-      '量測：測試用條件：1,000 筆資料；測試用量測方式。',
+      '量測：測試用條件：1,000 筆資料。測試用量測方式。',
     ]);
   });
 
@@ -256,7 +256,7 @@ describe('主頁路由：怎麼做到的', () => {
     const page = await openRoute('/', withTeamSplit(fakeSiteContent(), '測試用團隊分工'));
 
     expect(textsOf(howItWasDonePanel(page, '測試成果乙'), 'p, figcaption')).toContain(
-      '量測：測試用條件：1,000 筆資料；測試用量測方式；團隊分工：測試用團隊分工。',
+      '量測：測試用條件：1,000 筆資料。測試用量測方式。團隊分工：測試用團隊分工。',
     );
   });
 

@@ -24,6 +24,10 @@ describe('真實內容完整性', () => {
     '「%s」的證據（條件、量測方式，有團隊分工時含分工）與每組數字都有填',
     (_title, achievement) => {
       expect(emptyFields({ ...achievement.evidence })).toEqual([]);
+      // 量測說明照原樣接成一句：條件結尾帶「。」或「，」，量測方式結尾帶「。」，不用「；」硬接。
+      expect(achievement.evidence.condition).toMatch(/[。，]$/);
+      expect(achievement.evidence.method).toMatch(/。$/);
+      expect(`${achievement.evidence.condition}${achievement.evidence.method}`).not.toContain('；');
 
       for (const { after, ...metric } of achievement.metrics) {
         expect(emptyFields({ ...metric, ...after })).toEqual([]);

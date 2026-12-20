@@ -34,11 +34,9 @@ export class HowItWasDonePanel {
   });
 
   private measurementText({ condition, method, teamSplit }: Evidence): string {
-    const parts = [condition, method];
+    // 條件與量測方式各自帶結尾標點，照原樣接起來（見 Evidence 的說明）。
     // 只有確實有團隊分工時才寫；本人獨立完成的不標。
-    if (teamSplit) {
-      parts.push(`團隊分工：${teamSplit}`);
-    }
-    return `量測：${parts.join('；')}。`;
+    const team = teamSplit ? `團隊分工：${teamSplit}。` : '';
+    return `量測：${condition}${method}${team}`;
   }
 }

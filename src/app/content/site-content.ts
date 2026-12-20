@@ -62,9 +62,9 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '初始載入約兩千多筆行程，點日期時約三千多筆',
+            condition: '初始載入約兩千多筆行程，點日期時約三千多筆。',
             method:
-              '用 production build 和 DevTools Performance 量，Chrome、Edge、Firefox 都能重現',
+              '用 production build 和 DevTools Performance 量，Chrome、Edge、Firefox 都能重現。',
           },
         },
         {
@@ -89,8 +89,8 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '人工時間只算需要有人操作或盯著的時間，按下去之後就能去做別的事',
-            method: '例行發版每個衝刺一次，hotfix 以一次發佈一個套件計',
+            condition: '人工時間只算需要有人操作或盯著的時間，按下去之後就能去做別的事。',
+            method: '例行發版每個衝刺一次，hotfix 以一次發佈一個套件計。',
           },
         },
         {
@@ -113,8 +113,8 @@ export const siteContent: SiteContent = {
             },
           ],
           evidence: {
-            condition: '從改完程式碼到能在模擬器或手機上載入',
-            method: '在本機用碼錶計時',
+            condition: '從改完程式碼到能在模擬器或手機上載入，',
+            method: '在本機用碼錶計時。',
           },
         },
         // skill 的 repo 維持私有，不附連結。

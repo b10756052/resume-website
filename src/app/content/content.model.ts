@@ -492,10 +492,15 @@ export interface Headline {
   readonly emphasis?: string;
 }
 
-/** 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。畫面上以「量測：條件；量測方式。」接在做法下面。 */
+/**
+ * 支撐數字的證據；優化前後的數值在 `MetricAchievement.metrics`。
+ * 畫面上在做法下面接成一句「量測：」加條件加量測方式，照寫的原樣連在一起，不另外加標點：
+ * 每段自己帶結尾的「。」或「，」，像一般中文那樣讀，不用「；」硬接。
+ */
 export interface Evidence {
-  /** 資料量或測試條件。 */
+  /** 資料量或測試條件，結尾自己帶「。」或「，」，例如「約兩千多筆行程。」。 */
   readonly condition: string;
+  /** 量測方式，結尾帶「。」，例如「用 DevTools Performance 量。」。 */
   readonly method: string;
   /**
    * 本人與團隊的分工界線，只在確實有團隊分工時填。
