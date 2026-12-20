@@ -173,7 +173,7 @@ export const siteContent: SiteContent = {
           highlightRank: 7,
           title: '往後端延伸',
           summary:
-            '開始參與 C# 後端議題，修改既有商業邏輯並排查問題；也把後端的 SmartProxy 串接方式整理成文件，讓前端夥伴在本機串接後端多一種選擇。',
+            '開始參與 C# 後端議題，修改既有商業邏輯並排查問題；並從後端的角度整理出更方便的本機串接方式，寫成文件分享給前端夥伴。',
           label: 'feat(backend)',
         },
       ],
