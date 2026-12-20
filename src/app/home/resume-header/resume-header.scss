@@ -30,12 +30,14 @@
      照片、欄距、姓名都跟著螢幕寬等比例放大：固定 28px 欄距、56px 姓名時，照片後的色塊和螢光筆塊只隔 18px，
      螢幕越寬名字右邊越空；照片上限和桌機相同（190px），姓名上限 64px。
      姓名取 15vw、64px 與「文字欄放得下三個字」的較小值：cqi 是這個容器的寬，扣掉照片欄、欄距與螢光筆右側 6px（多留 2px），
-     任何寬度都排成一行。 */
+     任何寬度都排成一行。姓名改成粗襯線後整體再乘 0.92，字身較大的襯線字才不顯得擠（DESIGN.md Typography）。 */
   @media (width < breakpoints.$tablet-min) {
     container-type: inline-size;
     --photo-width: clamp(72px, 26vw, 190px);
     --column-gap: clamp(28px, 10vw, 56px);
-    --name-size: min(15vw, 64px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3);
+    --name-size: calc(
+      min(15vw, 64px, (100cqi - var(--photo-width) - var(--column-gap) - 8px) / 3) * 0.92
+    );
 
     grid-template-columns: minmax(0, 1fr);
     gap: 0 var(--column-gap);
@@ -102,7 +104,8 @@ h1 {
   grid-template-rows: subgrid;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(48px, 5.5vw, 72px);
+  /* 原本 clamp(48px, 5.5vw, 72px)，換粗襯線後乘 0.92。 */
+  font-size: clamp(44px, 5.06vw, 66px);
   line-height: 1.05;
 
   @media (width < breakpoints.$tablet-min) {
@@ -110,9 +113,9 @@ h1 {
     font-size: var(--name-size);
   }
 
-  /* 平板直放時文字欄比桌機窄，7vw 只有 56px，放大到 9vw，名字右邊才不會空一大塊。 */
+  /* 平板直放時文字欄比桌機窄，放大到 6.44vw（原 7vw 乘 0.92），名字右邊才不會空一大塊。 */
   @media (breakpoints.$tablet-min <= width <= breakpoints.$mobile-max) {
-    font-size: clamp(48px, 7vw, 64px);
+    font-size: clamp(44px, 6.44vw, 59px);
   }
 
   @media print {
@@ -120,13 +123,15 @@ h1 {
   }
 }
 
-/* 蜂蜜色螢光筆塊佔字身 58%–92% 的高度（DESIGN.md Typography）。 */
+/* 姓名用最粗的襯線字（Noto Serif TC 900），底下壓一條蜂蜜色細底線，佔字身 72%–94% 的高度，只蓋住字的下緣（DESIGN.md Typography）。 */
 .name {
   grid-column: 1;
   grid-row: 1 / -1;
-  background: linear-gradient(transparent 58%, var(--honey) 58%, var(--honey) 92%, transparent 92%);
-  padding: 0 6px;
-  margin-left: -6px;
+  font-family: var(--font-serif-number);
+  font-weight: 900;
+  background: linear-gradient(transparent 72%, var(--honey) 72%, var(--honey) 94%, transparent 94%);
+  padding: 0 4px;
+  margin-left: -4px;
 
   /* 螢光筆塊是裝飾，紙上不印。 */
   @media print {
@@ -142,7 +147,11 @@ h1 {
   grid-row: 1;
   display: block;
   margin-top: 0.1em;
-  font-size: 0.42em;
+  /* 英文名降一級：0.34em、600、內文深棕，維持無襯線，不跟著中文名換襯線。 */
+  font-family: var(--font-sans);
+  font-size: 0.34em;
+  font-weight: 600;
+  color: var(--ink-body);
   white-space: nowrap;
 
   /* 手機上英文名在中文名下方，和上下的間距都約 15px。 */
@@ -162,6 +171,7 @@ h1 {
   margin-top: var(--space-xs);
   /* 設計稿英雄卡的小標：13px、字距 0.08em。抬頭卡最透明，小字用深一階的深赭，對比才夠。 */
   letter-spacing: 0.08em;
+  font-weight: 500;
   color: var(--accent-strong);
 
   @media print {

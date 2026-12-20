@@ -125,7 +125,7 @@ export const siteContent: SiteContent = {
           title: 'AI Agent 前端開發流程',
           headline: { text: '把 Story 到交付拆成六道關卡，讓 Agent 一關一關走' },
           summary:
-            '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 的 skill。過去需求靠人工描述給 Agent，現在用 Azure DevOps MCP 直接讀取 Story 與 API 文件。Agent 先產出規格與實作計畫，經人核准才改程式碼。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
+            '把公司從 Azure DevOps Story 到交付的前端開發流程，寫成 AI Agent 的 skill。過去需求靠人工描述給 Agent，現在用 Azure DevOps MCP 直接讀取 Story 與 API 文件。Agent 先產出規格與實作計畫，經人核准才改程式碼，不會因為誤解需求就直接改錯地方。程式規範也寫成審查關卡，每次交付都用同一套標準檢查。已用在日常的 Story 與 Bug 開發，並分享給團隊試用。',
           label: 'feat(agent)',
           caseStudy: { path: CaseStudyPath.AgentWorkflow, label: '案例研究：看設計導覽' },
           howItWasDone:
@@ -138,7 +138,7 @@ export const siteContent: SiteContent = {
           title: 'BPM 表單欄位溝通整合',
           headline: { text: '日後新增的表單元件，不用再跨好幾層傳屬性和事件' },
           summary:
-            '表單欄位之間傳資料，原本分散在兩種 Subject、要繞過好幾層。我把它整合成一個共用的溝通層，欄位、layout 和之後新增的元件都只要接這一層。',
+            '表單欄位之間傳資料，原本分散在兩種 Subject、要繞過好幾層，新增一個欄位常常要跟著改中間經過的元件。我把它整合成一個共用的溝通層，欄位、layout 和之後新增的元件都只要接這一層，中間的元件不用再幫忙轉傳。',
           label: 'refactor(form)',
           howItWasDone:
             '在表單 dialog 的進入點用裝飾器注入這一層，封裝 Subject 的發送與接收，原本要跨好幾層傳遞的屬性和事件，也能直接放進這一層管理。',

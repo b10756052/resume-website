@@ -1,0 +1,21 @@
+@use 'typography';
+
+:host {
+  display: block;
+
+  @media print {
+    display: none;
+  }
+}
+
+/* 站上最安靜的小字：13px、一般字重、淡一階的棕色，靠左和上方內容對齊。 */
+footer {
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-lg);
+}
+
+p {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-meta);
+}
