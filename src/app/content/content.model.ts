@@ -514,7 +514,7 @@ interface AchievementBase {
   readonly highlightRank: number;
   readonly title: string;
   /**
-   * 成果式標題（試做中）：有填時，卡片大標改寫成這句成果，專案名稱 `title` 變成上方小字；紙上仍印專案名稱。
+   * 成果式標題：有填時，卡片大標改寫成這句成果，專案名稱 `title` 變成上方小字；紙上仍印專案名稱。
    * `emphasis` 接在句尾、用強調色襯線字，放結果本身，例如「0.5 秒」「按一下」。
    */
   readonly headline?: Headline;

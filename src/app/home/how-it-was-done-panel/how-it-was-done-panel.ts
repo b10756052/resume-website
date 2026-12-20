@@ -18,7 +18,7 @@ export class HowItWasDonePanel {
   readonly text = input.required<string>();
   /** 只有帶數字的成果有。 */
   readonly evidence = input<Evidence>();
-  /** 試做：卡片上不放數字時，把量測表收進這裡，量測說明變成表格下的說明列。 */
+  /** 卡片上不放數字，把量測表收進這裡，量測說明變成表格下的說明列。 */
   readonly metrics = input<readonly Metric[]>();
   /** 只用來組 `aria-controls` 的 id；成果 id 在全部成果中不重複，id 才不會撞。 */
   readonly achievementId = input.required<string>();

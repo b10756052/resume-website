@@ -16,9 +16,9 @@ import { SiteNav } from '../../shared/site-nav/site-nav';
 export class CaseStudyLayout {
   private readonly document = inject(DOCUMENT);
 
-  // 從本站的頁面點進來時回上一頁，瀏覽器會還原原本捲到的段落；直接打開網址時照連結回履歷。
+  // 從本站（<base href> 底下）的頁面點進來時回上一頁；同網域的其他網站不算，瀏覽器會還原原本捲到的段落；直接打開網址時照連結回履歷。
   protected goBack(event: MouseEvent): void {
-    if (!this.document.referrer.startsWith(this.document.location.origin)) {
+    if (!this.document.referrer.startsWith(this.document.baseURI)) {
       return;
     }
     event.preventDefault();

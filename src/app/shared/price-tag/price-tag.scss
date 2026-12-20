@@ -1,7 +1,7 @@
 @use 'breakpoints';
 
-/* 數字牌（試做：襯線單欄）：一列一個指標，左邊名稱與「原本・幅度」小字，右邊深赭襯線大數字；上粗線、每列下細線。
-   線畫在數字牌自己身上，履歷與案例研究頁才長得一樣。 */
+/* 數字牌（襯線單欄）：一列一個指標，左邊名稱與「原本・幅度」小字，右邊深赭襯線大數字；上面一條粗線。
+   畫面上只出現在案例研究頁，履歷頁只在紙上印。 */
 :host {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -13,8 +13,8 @@
   min-width: 240px;
   max-width: 360px;
   padding: 12px 0;
+  /* 只畫上粗線，不畫底線：案例研究頁數字牌下面接著小節標題的細線，兩條線疊在一起很怪。 */
   border-top: 2px solid var(--ink-body);
-  border-bottom: 1px solid var(--line);
 
   @media (max-width: breakpoints.$mobile-max) {
     min-width: 0;

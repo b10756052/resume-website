@@ -152,7 +152,8 @@ h3 {
 
 .code-row {
   margin-top: var(--space-xs);
-  border-block: 1px solid var(--line);
+  /* 只畫上線：下一項的上線（li + li）只隔 14px，兩條都畫會像雙線。 */
+  border-top: 1px solid var(--line);
 }
 
 .sample {
