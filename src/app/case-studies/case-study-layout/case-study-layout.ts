@@ -1,15 +1,16 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SiteFooter } from '../../shared/site-footer/site-footer';
 import { SiteNav } from '../../shared/site-nav/site-nav';
 
 /**
- * 案例研究頁共用的外框：全站的浮動導覽膠囊（姓名左邊多一顆返回箭頭）→ 頁面內容（卡片一張接一張）→ 頁尾回到履歷。
+ * 案例研究頁共用的外框：全站的浮動導覽膠囊（姓名左邊多一顆返回箭頭）→ 頁面內容（卡片一張接一張）→ 頁尾回到履歷 → 全站的版權小字。
  * 頁面把自己的卡片放進來；卡片的樣式由各頁自己決定。
  */
 @Component({
   selector: 'app-case-study-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SiteNav],
+  imports: [SiteNav, SiteFooter],
   templateUrl: './case-study-layout.html',
   styleUrl: './case-study-layout.scss',
 })

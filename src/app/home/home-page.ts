@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SITE_CONTENT } from '../content/site-content.token';
+import { SiteFooter } from '../shared/site-footer/site-footer';
 import { AboutSection } from './about-section/about-section';
 import { ContactSection } from './contact-section/contact-section';
 import { CredentialsSection } from './credentials-section/credentials-section';
@@ -21,6 +22,7 @@ import { TopBar } from './top-bar/top-bar';
     CredentialsSection,
     AboutSection,
     ContactSection,
+    SiteFooter,
   ],
   template: `
     <app-top-bar [projects]="content.projects" />
@@ -39,6 +41,7 @@ import { TopBar } from './top-bar/top-bar';
       />
       <app-contact-section [profile]="content.profile" />
     </main>
+    <app-site-footer />
   `,
 })
 export class HomePage {
