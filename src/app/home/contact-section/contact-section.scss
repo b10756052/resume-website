@@ -1,5 +1,4 @@
 @use 'breakpoints';
-@use 'typography';
 
 /* 抬頭已經有聯絡方式，紙上不再印一次頁尾聯絡區塊。 */
 :host {
@@ -13,44 +12,78 @@ section {
   padding-bottom: var(--space-xl);
 }
 
+/* 精簡版聯絡區：小標「歡迎來信」比其他區塊大標小，主角是完整信箱，用和抬頭姓名同一套粗襯線加蜂蜜色細底線收尾。
+   不放色塊和大按鈕：主要按鈕全站只留抬頭那一顆（DESIGN.md Layout 聯絡）。 */
 h2 {
-  @include typography.headline;
-  margin-bottom: var(--space-md);
-}
-
-/* 深赭大卡：強調色上只放兩行短連結（DESIGN.md Colors）。 */
-.links {
-  max-width: 34em;
-  padding: 30px 36px;
-  list-style: none;
-  background: var(--accent);
-  color: var(--cream);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--soft-shadow);
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
 
   @media (max-width: breakpoints.$mobile-max) {
-    padding: 24px 20px;
+    margin-bottom: 14px;
+    font-size: 22px;
+  }
+}
+
+/* 桌機上信箱和「GitHub ↗」同一行、對齊基線；放不下時 GitHub 換到下一行。 */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 28px;
+
+  @media (max-width: breakpoints.$mobile-max) {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 6px;
+  }
+}
+
+/* 信箱：Noto Serif TC 900 加細底線（字身 72%–94%），點了開信、長按可選取。
+   字級用實際字型量過：26px 時信箱寬約 314px，390px 寬的手機一行放得下；更窄的手機跟著螢幕寬縮到 22px。 */
+.email {
+  padding: 0 4px;
+  margin-left: -4px;
+  font-family: var(--font-serif-number);
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  user-select: text;
+  background: linear-gradient(transparent 72%, var(--honey) 72%, var(--honey) 94%, transparent 94%);
+
+  @media (max-width: breakpoints.$mobile-max) {
+    font-size: clamp(22px, 6.8vw, 26px);
   }
 
-  /* 手機字級 22px 時，可點高度仍至少 44px（DESIGN.md Do's）。
-     桌機上限 36px：Email 與 GitHub 網址才能各佔一行，不從字中間折斷。 */
-  a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(24px, 3.6vw, 36px);
-    line-height: 1.35;
-    text-decoration: none;
-    overflow-wrap: anywhere;
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-strong);
+  }
+}
 
-    @media (max-width: breakpoints.$mobile-max) {
-      font-size: 22px;
-    }
+/* GitHub：小小的次要連結，可點高度仍有 44px。 */
+.github {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
 
-    &:hover {
-      color: var(--honey);
-    }
+  @media (max-width: breakpoints.$mobile-max) {
+    font-size: 14px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
