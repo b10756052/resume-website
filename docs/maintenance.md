@@ -12,7 +12,7 @@
 ## 連結預覽
 
 - 每個路由的 description 與 OG／Twitter 標籤由 `src/app/share-preview-title-strategy.ts` 依路由設定寫入。
-- 分享圖 `public/og-image.png` 由 `scripts/og-image.html` 截圖產生。成果數字、姓名或職稱改了要重產，做法寫在該檔開頭。
+- 分享圖 `public/og-image.png` 由 `scripts/og-image.html` 截圖產生。定位語、姓名或職稱改了要重產，做法寫在該檔開頭。
 - favicon 是 `public/favicon.svg`，`favicon.ico` 是給不支援 SVG favicon 的瀏覽器的備援。
 
 ## 畫面驗證腳本
