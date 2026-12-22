@@ -103,7 +103,8 @@ nav {
     left: 0;
     right: 0;
     overflow: hidden;
-    background: var(--glass-solid);
+    /* 實底：半透明時後面的字會透進選單。 */
+    background: var(--cream);
     border: 1px solid var(--glass-edge);
     border-radius: var(--radius);
     box-shadow: var(--soft-shadow);

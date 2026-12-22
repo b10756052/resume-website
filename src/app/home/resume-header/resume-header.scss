@@ -17,14 +17,10 @@
   display: grid;
   grid-template-columns: subgrid;
   align-items: start;
-  /* 抬頭卡（設計稿 A 首頁的英雄卡）：26px 24px 內距、圓角 26px、玻璃 0.5、模糊較重、陰影較深。 */
+  /* 抬頭卡（設計稿 A 首頁的英雄卡）：26px 24px 內距、圓角 26px、玻璃 0.36、陰影較深。 */
   padding: 26px 24px;
   border-radius: var(--radius-lg);
-  @include typography.glass(
-    $background: var(--glass-hero),
-    $shadow: var(--hero-shadow),
-    $blur: var(--glass-blur-hero)
-  );
+  @include typography.glass($background: var(--glass-hero), $shadow: var(--hero-shadow));
 
   /* 手機版照片放在名牌左邊（和桌機同側），定位語與聯絡方式接在下方佔滿整列；沒照片時文字佔滿，不留空框。
      照片、欄距、姓名都跟著螢幕寬等比例放大：固定 28px 欄距、56px 姓名時，照片後的色塊和螢光筆塊只隔 18px，

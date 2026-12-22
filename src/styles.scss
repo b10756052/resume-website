@@ -27,26 +27,26 @@
   --stage-growing: #d9822b;
   --stage-evergreen: #5e8a4e;
 
-  /* 玻璃：數值照設計稿 A。卡片與頂欄 0.55、抬頭卡 0.5；長文的底實很多，光斑透過來也不影響閱讀。 */
+  /* 玻璃：同一種暖白、同一種模糊，只差在底色濃淡。浮在上面的導覽與抬頭較透，放內文的卡片較實；長文的底實很多，光斑透過來也不影響閱讀。 */
   --glass: rgba(255, 250, 244, 0.55);
-  --glass-hero: rgba(255, 250, 244, 0.5);
-  /* 履歷的卡片（成果、作品、成長歷程、工作方式）與頂欄：設計稿 A 調整版的調淡後數值，底較實。 */
-  --glass-card: rgba(255, 250, 244, 0.74);
-  --glass-nav: rgba(255, 250, 244, 0.62);
+  --glass-hero: rgba(255, 250, 244, 0.36);
+  /* 履歷的卡片（成果、作品、成長歷程、工作方式）0.66，頂欄 0.42、抬頭卡 0.36：和卡片的差距不拉太大，整頁看起來是同一套玻璃。 */
+  --glass-card: rgba(255, 250, 244, 0.66);
+  --glass-nav: rgba(255, 250, 244, 0.42);
   --glass-chip: rgba(255, 250, 244, 0.6);
   --glass-reading: rgba(255, 250, 244, 0.82);
   --glass-solid: rgba(255, 250, 244, 0.93);
   --glass-edge: rgba(255, 255, 255, 0.75);
   --glass-edge-strong: rgba(255, 255, 255, 0.8);
   /* 頂欄的圓形按鈕、次要按鈕、反向連結列：更白的玻璃。 */
-  --glass-button: rgba(255, 255, 255, 0.75);
+  --glass-button: rgba(255, 255, 255, 0.5);
   --glass-button-soft: rgba(255, 255, 255, 0.65);
   --glass-row: rgba(255, 255, 255, 0.6);
   --glass-button-edge: rgba(255, 255, 255, 0.9);
   /* 上緣一道白色高光。 */
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --glass-blur: blur(18px) saturate(140%);
-  --glass-blur-hero: blur(22px) saturate(150%);
+  /* 全站玻璃共用一種模糊。 */
+  --glass-blur: blur(14px) saturate(160%);
   /* 卡片、頂欄、抬頭卡三種深淺的暖色陰影。 */
   --soft-shadow: 0 10px 26px rgba(120, 60, 20, 0.08);
   --nav-shadow: 0 4px 14px rgba(120, 60, 20, 0.06);

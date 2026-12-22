@@ -9,7 +9,7 @@
   }
 }
 
-/* 設計稿 A 調整版的導覽膠囊：56px 高、圓角 28px、左 18px 右 6px 內距、玻璃 0.62、很淡的陰影。
+/* 設計稿 A 調整版的導覽膠囊：56px 高、圓角 28px、左 18px 右 6px 內距、玻璃 0.42、很淡的陰影。
    position: relative 讓履歷頁手機的目錄卡片以膠囊定位。 */
 .pill {
   @include typography.glass($background: var(--glass-nav), $shadow: var(--nav-shadow));

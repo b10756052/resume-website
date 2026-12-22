@@ -1,7 +1,7 @@
 @use 'breakpoints';
 @use 'typography';
 
-// DESIGN.md 的卡片（作品卡、成果卡、成長歷程卡、工作方式）：74% 暖白玻璃、小而柔的陰影、22px 圓角。
+// DESIGN.md 的卡片（作品卡、成果卡、成長歷程卡、工作方式）：66% 暖白玻璃、小而柔的陰影、22px 圓角。
 // 內含 @media，各區塊自己的宣告寫在 include 之前。
 @mixin paper {
   @include typography.glass($background: var(--glass-card), $shadow: var(--card-shadow));
